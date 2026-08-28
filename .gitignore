@@ -1,0 +1,13 @@
+# Support-pack / screenshot archives — too large for GitHub (333 MB / 81 MB).
+# archive.zip lives on Kaggle as the "Biohub Tracking Support Pack V1" dataset;
+# archive1.zip is unrelated screenshots (see CLAUDE.md).
+archive.zip
+archive1.zip
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Model checkpoints — fetched from the support pack, never committed
+*.pth
+*.ckpt

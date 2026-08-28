@@ -1,0 +1,2 @@
+variant,config,overrides,tierA_n,tierA_score,tierA_adj_edge_jaccard,tierA_edge_jaccard,tierA_division_jaccard,tierA_division_tp,tierA_division_fp,tierA_division_fn,tierA_node_recall,tierB_n,tierB_score,tierB_adj_edge_jaccard,tierB_edge_jaccard,tierB_division_jaccard,tierB_division_tp,tierB_division_fp,tierB_division_fn,tierB_node_recall
+ilp_a0_d15,baseline,{},4,0.8961571841934878,0.8961571841934878,0.8928098808998677,0.0,0,2,3,0.981771056528196,24,0.88928881205576,0.8883542326165077,0.8855072943200238,0.009345794392523364,1,69,37,0.9801953269751981

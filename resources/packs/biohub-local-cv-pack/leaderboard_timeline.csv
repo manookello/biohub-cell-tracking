@@ -1,0 +1,4 @@
+read_utc,board_teams,frozen_0915_fork_rank,bronze_rank,bronze_display_score,block_0915_rank_min,block_0915_rank_max,block_0915_teams,source
+2026-08-19T06:00Z,2514,360,251,0.916,,,,full-leaderboard CSV pull (campaign ledger)
+2026-08-20T15:30Z,2576,421,,0.917,,,,full-leaderboard CSV pull (campaign ledger)
+2026-08-20T20:16Z,2580,531,258,0.917,332,574,243,public_leaderboard_2026-08-20.csv (included)

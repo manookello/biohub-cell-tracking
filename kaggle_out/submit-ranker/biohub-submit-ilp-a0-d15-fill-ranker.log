@@ -1,0 +1,206 @@
+[{"stream_name":"stderr","time":7.928364962,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.9284376519999995,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.92844508,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.928449552,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.606453076,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.60649192,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.606497767,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.606502168,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.923615978,"data":"BIOHUB_PRESET: public_0902_motion_division_calibration\n"}
+,{"stream_name":"stdout","time":9.923673435,"data":"BIOHUB_SCORE_AXIS: 0.902 public LB: motion bonus 1.0, sister radius 8.5, min track length 6\n"}
+,{"stream_name":"stdout","time":10.847712678,"data":"Biohub learned UNet + node-transformer + ILP submission\n"}
+,{"stream_name":"stdout","time":10.847753608,"data":"COMP_DIR: /kaggle/input/competitions/biohub-cell-tracking-during-development exists: True\n"}
+,{"stream_name":"stdout","time":10.847759633,"data":"TEST_DIR: /kaggle/input/competitions/biohub-cell-tracking-during-development/test exists: True\n"}
+,{"stream_name":"stdout","time":10.847764403,"data":"{\n"}
+,{"stream_name":"stdout","time":10.847768665,"data":"  \"adaptive_short_track_rescue\": false,\n"}
+,{"stream_name":"stdout","time":10.847773308,"data":"  \"allow_artifact_fallback\": false,\n"}
+,{"stream_name":"stdout","time":10.847778967,"data":"  \"allow_pip_install\": false,\n"}
+,{"stream_name":"stdout","time":10.847783862,"data":"  \"deepcenter_checkpoint_default\": \"/kaggle/input/biohub-deepcenter-unet3d-center-prior-v1/weights/full_frame_center/checkpoint_last.pt\",\n"}
+,{"stream_name":"stdout","time":10.847788861,"data":"  \"deepcenter_expected_epoch\": 0,\n"}
+,{"stream_name":"stdout","time":10.847792921,"data":"  \"deepcenter_gap_add_gate\": false,\n"}
+,{"stream_name":"stdout","time":10.847797174,"data":"  \"deepcenter_gap_confirm_min_span_um\": 8.0,\n"}
+,{"stream_name":"stdout","time":10.847801554,"data":"  \"deepcenter_gap_threshold\": 0.2,\n"}
+,{"stream_name":"stdout","time":10.847805995,"data":"  \"deepcenter_safe_div_add_gate\": false,\n"}
+,{"stream_name":"stdout","time":10.847810404,"data":"  \"deepcenter_safe_div_threshold\": 0.12,\n"}
+,{"stream_name":"stdout","time":10.84781522,"data":"  \"det_threshold\": 0.97,\n"}
+,{"stream_name":"stdout","time":10.847820613,"data":"  \"div_drop_to_single_if_bad\": true,\n"}
+,{"stream_name":"stdout","time":10.847825615,"data":"  \"div_parent_max_um\": 10.5,\n"}
+,{"stream_name":"stdout","time":10.847830628,"data":"  \"div_sister_max_um\": 8.0,\n"}
+,{"stream_name":"stdout","time":10.847834795,"data":"  \"experiment_tag\": \"public_0902_motion_division_calibration\",\n"}
+,{"stream_name":"stdout","time":10.847838993,"data":"  \"gap2_frame_frac_cap\": 0.006,\n"}
+,{"stream_name":"stdout","time":10.847842803,"data":"  \"gap2_max_links_abs\": 180,\n"}
+,{"stream_name":"stdout","time":10.847847451,"data":"  \"gap2_max_links_frac\": 0.0045,\n"}
+,{"stream_name":"stdout","time":10.847851983,"data":"  \"gap2_max_step_um\": 4.4,\n"}
+,{"stream_name":"stdout","time":10.847872095,"data":"  \"gap2_max_total_um\": 10.2,\n"}
+,{"stream_name":"stdout","time":10.847878278,"data":"  \"gap2_require_context\": true,\n"}
+,{"stream_name":"stdout","time":10.847886395,"data":"  \"gap_close_effective_max_gap\": 1,\n"}
+,{"stream_name":"stdout","time":10.84788912,"data":"  \"gap_close_max_added_abs\": 2000,\n"}
+,{"stream_name":"stdout","time":10.847891728,"data":"  \"gap_close_max_added_frac\": 0.05,\n"}
+,{"stream_name":"stdout","time":10.847894341,"data":"  \"gap_close_max_gap\": 2,\n"}
+,{"stream_name":"stdout","time":10.84789691,"data":"  \"gap_close_reuse_existing\": true,\n"}
+,{"stream_name":"stdout","time":10.84789956,"data":"  \"gap_close_reuse_um\": 3.2,\n"}
+,{"stream_name":"stdout","time":10.847902578,"data":"  \"gap_close_um\": 6.0,\n"}
+,{"stream_name":"stdout","time":10.847905193999999,"data":"  \"gap_refine_max_shift_um\": 3.2,\n"}
+,{"stream_name":"stdout","time":10.847907859,"data":"  \"gap_refine_synthetic\": true,\n"}
+,{"stream_name":"stdout","time":10.847910508,"data":"  \"gap_refine_win_yx\": 3,\n"}
+,{"stream_name":"stdout","time":10.847913074000001,"data":"  \"gap_refine_win_z\": 1,\n"}
+,{"stream_name":"stdout","time":10.847915655,"data":"  \"ilp_appearance_weight\": 0.0,\n"}
+,{"stream_name":"stdout","time":10.847918296,"data":"  \"ilp_disappearance_weight\": 1.5,\n"}
+,{"stream_name":"stdout","time":10.847920967,"data":"  \"ilp_division_weight\": 1.0,\n"}
+,{"stream_name":"stdout","time":10.847923548,"data":"  \"ilp_edge_weight\": -1.0,\n"}
+,{"stream_name":"stdout","time":10.847926133,"data":"  \"method\": \"unet_transformer\",\n"}
+,{"stream_name":"stdout","time":10.84792889,"data":"  \"motion_relink_learned_bonus\": 1.0,\n"}
+,{"stream_name":"stdout","time":10.847931656,"data":"  \"motion_relink_max_frame_nodes\": 2600,\n"}
+,{"stream_name":"stdout","time":10.847934288,"data":"  \"motion_relink_relaxed_um\": 10.0,\n"}
+,{"stream_name":"stdout","time":10.847936955,"data":"  \"motion_relink_tight_um\": 6.0,\n"}
+,{"stream_name":"stdout","time":10.847939545,"data":"  \"motion_relink_velocity_weight\": 0.5,\n"}
+,{"stream_name":"stdout","time":10.84794228,"data":"  \"output_division_geometry_filter\": false,\n"}
+,{"stream_name":"stdout","time":10.847983598,"data":"  \"output_edge_max_um\": 14.0,\n"}
+,{"stream_name":"stdout","time":10.84798832,"data":"  \"output_enforce_next_frame\": true,\n"}
+,{"stream_name":"stdout","time":10.847992716,"data":"  \"output_filter_short_tracks\": true,\n"}
+,{"stream_name":"stdout","time":10.847996808,"data":"  \"output_gap2_recovery\": false,\n"}
+,{"stream_name":"stdout","time":10.84800125,"data":"  \"output_gap_close\": true,\n"}
+,{"stream_name":"stdout","time":10.848005835,"data":"  \"output_keep_division_components\": true,\n"}
+,{"stream_name":"stdout","time":10.848013068,"data":"  \"output_linefit_smooth\": true,\n"}
+,{"stream_name":"stdout","time":10.848017031,"data":"  \"output_linefit_weight\": 0.8,\n"}
+,{"stream_name":"stdout","time":10.84803045,"data":"  \"output_linefit_window\": 2,\n"}
+,{"stream_name":"stdout","time":10.848040929,"data":"  \"output_min_track_len\": 6,\n"}
+,{"stream_name":"stdout","time":10.848043935,"data":"  \"output_motion_relink\": true,\n"}
+,{"stream_name":"stdout","time":10.848046676,"data":"  \"output_prune_isolated\": true,\n"}
+,{"stream_name":"stdout","time":10.848049252,"data":"  \"output_safe_divisions\": true,\n"}
+,{"stream_name":"stdout","time":10.848051913,"data":"  \"output_single_child_repair\": false,\n"}
+,{"stream_name":"stdout","time":10.848054544,"data":"  \"output_single_parent_repair\": true,\n"}
+,{"stream_name":"stdout","time":10.848061973,"data":"  \"primary_artifact_manifest\": \"/kaggle/input/datasets/pilkwang/biohub-tracking-support-pack-50ep-v1/ARTIFACT_MANIFEST.json\",\n"}
+,{"stream_name":"stdout","time":10.848065121,"data":"  \"run_visual_eda\": false,\n"}
+,{"stream_name":"stdout","time":10.848068406,"data":"  \"safe_div_existing_child_max_um\": 7.65,\n"}
+,{"stream_name":"stdout","time":10.848088841,"data":"  \"safe_div_frame_frac_cap\": 0.0076,\n"}
+,{"stream_name":"stdout","time":10.848093636,"data":"  \"safe_div_global_frac_cap\": 0.00375,\n"}
+,{"stream_name":"stdout","time":10.848098295,"data":"  \"safe_div_max_um\": 4.66,\n"}
+,{"stream_name":"stdout","time":10.848102794,"data":"  \"safe_div_sister_max_um\": 8.5,\n"}
+,{"stream_name":"stdout","time":10.848107479,"data":"  \"short_track_rescue_max_mean_edge_dist_um\": 3.25,\n"}
+,{"stream_name":"stdout","time":10.84811166,"data":"  \"short_track_rescue_max_nodes_abs\": 180,\n"}
+,{"stream_name":"stdout","time":10.848115609,"data":"  \"short_track_rescue_max_nodes_frac\": 0.018,\n"}
+,{"stream_name":"stdout","time":10.848120152,"data":"  \"short_track_rescue_min_len\": 4,\n"}
+,{"stream_name":"stdout","time":10.848140491,"data":"  \"short_track_rescue_min_mean_edge_prob\": 0.82,\n"}
+,{"stream_name":"stdout","time":10.848149201,"data":"  \"short_track_rescue_trigger_removed_frac\": 0.1,\n"}
+,{"stream_name":"stdout","time":10.848153224,"data":"  \"slice\": \"\",\n"}
+,{"stream_name":"stdout","time":10.848157239,"data":"  \"target_artifact_slug\": \"biohub-tracking-support-pack-50ep-v1\",\n"}
+,{"stream_name":"stdout","time":10.848161376,"data":"  \"unet_batch_size\": 4,\n"}
+,{"stream_name":"stdout","time":10.848165276,"data":"  \"use_deepcenter_add_only_gate\": false,\n"}
+,{"stream_name":"stdout","time":10.848169199,"data":"  \"use_ilp\": true,\n"}
+,{"stream_name":"stdout","time":10.84817517,"data":"  \"weights\": \"weights/unet_transformer/split_0/edge_predictor_best.pth\"\n"}
+,{"stream_name":"stdout","time":10.848179506,"data":"}\n"}
+,{"stream_name":"stdout","time":11.046633675,"data":"ARTIFACTS: /kaggle/input/datasets/pilkwang/biohub-tracking-support-pack-50ep-v1\n"}
+,{"stream_name":"stdout","time":11.249306254,"data":"Has offline wheels: True\n"}
+,{"stream_name":"stdout","time":11.249339621,"data":"Artifact name: biohub-tracking-support-pack-400ep-snapshot-v1\n"}
+,{"stream_name":"stdout","time":11.249346353,"data":"Weight sha256: 12f6881ee3620a831697ca098ff8f48e687a24225f4e048b538deec3562fe771\n"}
+,{"stream_name":"stdout","time":11.249351499,"data":"Weight path: weights/unet_transformer/split_0/edge_predictor_best.pth\n"}
+,{"stream_name":"stdout","time":11.981389601,"data":"Installing missing packages from offline package dirs: ['polars']\n"}
+,{"stream_name":"stdout","time":11.981421831,"data":"Dependency resolver is disabled with --no-deps to avoid replacing Kaggle numpy/scipy in a live kernel.\n"}
+,{"stream_name":"stdout","time":11.981428473,"data":"Offline package dirs: ['/kaggle/input/datasets/pilkwang/biohub-tracking-support-pack-50ep-v1/wheels']\n"}
+,{"stream_name":"stdout","time":18.920996189,"data":"Offline dependency install succeeded.\n"}
+,{"stream_name":"stdout","time":18.921068779,"data":"Installing missing packages from offline package dirs: ['tracksdata', 'zarr', 'pyscipopt', 'geff', 'geff_spec', 'ilpy', 'imagecodecs', 'rustworkx', 'numcodecs', 'donfig', 'bidict']\n"}
+,{"stream_name":"stdout","time":18.921076109,"data":"Dependency resolver is disabled with --no-deps to avoid replacing Kaggle numpy/scipy in a live kernel.\n"}
+,{"stream_name":"stdout","time":18.921080719,"data":"Offline package dirs: ['/kaggle/input/datasets/pilkwang/biohub-tracking-support-pack-50ep-v1/wheels']\n"}
+,{"stream_name":"stdout","time":46.651676161,"data":"Offline dependency install succeeded.\n"}
+,{"stream_name":"stderr","time":55.050811976,"data":"/usr/local/lib/python3.12/dist-packages/dask/array/image.py:7: FutureWarning: `find_available_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":55.050850366,"data":"  from skimage.io import imread as sk_imread\n"}
+,{"stream_name":"stderr","time":55.050857939,"data":"/usr/lib/python3.12/importlib/__init__.py:90: FutureWarning: `reset_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":55.050864114,"data":"  return _bootstrap._gcd_import(name[level:], package, level)\n"}
+,{"stream_name":"stderr","time":55.050869271,"data":"\n"}
+,{"stream_name":"stderr","time":55.050874197,"data":"/usr/local/lib/python3.12/dist-packages/dask/array/image.py:7: FutureWarning: `find_available_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":55.05088,"data":"  from skimage.io import imread as sk_imread\n"}
+,{"stream_name":"stderr","time":55.050890959,"data":"/usr/lib/python3.12/importlib/__init__.py:90: FutureWarning: `reset_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":55.050895867,"data":"  return _bootstrap._gcd_import(name[level:], package, level)\n"}
+,{"stream_name":"stdout","time":55.1766653,"data":"Required graph/Zarr/ILP packages import successfully.\n"}
+,{"stream_name":"stdout","time":55.176705387,"data":"Inference repo: /kaggle/working/tracking_repo\n"}
+,{"stream_name":"stdout","time":55.176713091,"data":"Weights: /kaggle/working/tracking_repo/weights/unet_transformer/split_0/edge_predictor_best.pth\n"}
+,{"stream_name":"stdout","time":55.300986161,"data":"TTA patch applied (400ep spatial D4-style)\n"}
+,{"stream_name":"stdout","time":55.301026528,"data":"Found 4 test videos\n"}
+,{"stream_name":"stdout","time":55.301034256,"data":"['44b6_0113de3b', '44b6_0b24845f', '6bba_05b6850b', '6bba_05db0fb1']\n"}
+,{"stream_name":"stdout","time":55.301044978,"data":"/usr/bin/python3 scripts/predict_unet_transformer.py --data-dir /kaggle/input/competitions/biohub-cell-tracking-during-development/test --splits kaggle_test_splits_50ep.json --split 0 --weights weights/unet_transformer/split_0/edge_predictor_best.pth --unet-batch-size 4 --det-threshold 0.97 --ilp-edge-weight -1.0 --ilp-appearance-weight 0.0 --ilp-disappearance-weight 1.5 --ilp-division-weight 1.0 --use-ilp\n"}
+,{"stream_name":"stderr","time":63.105583662,"data":"/usr/local/lib/python3.12/dist-packages/dask/array/image.py:7: FutureWarning: `find_available_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":63.105626398,"data":"  from skimage.io import imread as sk_imread\n"}
+,{"stream_name":"stderr","time":63.11128294,"data":"/usr/lib/python3.12/importlib/__init__.py:90: FutureWarning: `reset_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":63.111354888,"data":"  return _bootstrap._gcd_import(name[level:], package, level)\n"}
+,{"stream_name":"stderr","time":63.308130416,"data":"/usr/local/lib/python3.12/dist-packages/dask/array/image.py:7: FutureWarning: `find_available_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":63.308169653,"data":"  from skimage.io import imread as sk_imread\n"}
+,{"stream_name":"stderr","time":63.308175517,"data":"/usr/lib/python3.12/importlib/__init__.py:90: FutureWarning: `reset_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":63.308187352,"data":"  return _bootstrap._gcd_import(name[level:], package, level)\n"}
+,{"stream_name":"stderr","time":63.30819068,"data":"\n"}
+,{"stream_name":"stderr","time":63.308193419,"data":"/usr/local/lib/python3.12/dist-packages/dask/array/image.py:7: FutureWarning: `find_available_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":63.308196667,"data":"  from skimage.io import imread as sk_imread\n"}
+,{"stream_name":"stderr","time":63.308199335,"data":"/usr/lib/python3.12/importlib/__init__.py:90: FutureWarning: `reset_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":63.308202647,"data":"  return _bootstrap._gcd_import(name[level:], package, level)\n"}
+,{"stream_name":"stdout","time":63.939967835,"data":"Fold 0: 4 datasets | weights=weights/unet_transformer/split_0/edge_predictor_best.pth | device=cuda | window_size=2 | pool_kernel_um=3.0\n"}
+,{"stream_name":"stdout","time":64.142626836,"data":"Fold 0: 4 datasets | weights=weights/unet_transformer/split_0/edge_predictor_best.pth | device=cuda | window_size=2 | pool_kernel_um=3.0\n"}
+,{"stream_name":"stdout","time":655.127470887,"data":"Saved 4 predictions to /kaggle/working/tracking_repo/predictions/unknown/unet_transformer/split_0\n"}
+,{"stream_name":"stdout","time":655.340464468,"data":"Saved 4 predictions to /kaggle/working/tracking_repo/predictions/unknown/unet_transformer/split_0\n"}
+,{"stream_name":"stdout","time":659.489851459,"data":"Prediction completed in 10.07 minutes\n"}
+,{"stream_name":"stdout","time":1044.324980608,"data":"Local association ranker root: /kaggle/input/datasets/pilkwang/biohub-local-association-ranker-unet300-v1\n"}
+,{"stream_name":"stdout","time":1044.325036057,"data":"Local association ranker checkpoint: /kaggle/input/datasets/pilkwang/biohub-local-association-ranker-unet300-v1/model/local_association_ranker.pt\n"}
+,{"stream_name":"stdout","time":1044.32504425,"data":"Local association ranker input dim: 22\n"}
+,{"stream_name":"stdout","time":1044.325050106,"data":"Local association feature source: artifact_metadata\n"}
+,{"stream_name":"stdout","time":1044.325056361,"data":"Local association feature names: ['edge_prob', 'has_learned_edge', 'source_out_degree', 'target_in_degree', 'source_frame_count', 'target_frame_count', 'source_density_7um', 'target_density_7um', 'candidate_rank_dist', 'candidate_count', 'edge_dz_um', 'edge_dy_um', 'edge_dx_um', 'edge_dist_um', 'edge_xy_um', 'edge_abs_z_um', 'motion_dist_um', 'motion_gain_um', 'source_has_prev', 'target_has_next', 'target_best_next_prob', 't_norm']\n"}
+,{"stream_name":"stdout","time":1044.325077333,"data":"Local association semantic feature preflight: PASS\n"}
+,{"stream_name":"stdout","time":1044.325082083,"data":"DeepCenter add-only repair gate disabled by configuration.\n"}
+,{"stream_name":"stdout","time":1044.325086776,"data":"Found 4 prediction graphs\n"}
+,{"stream_name":"stderr","time":1069.57225488,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":1069.572295445,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":1069.572303122,"data":"  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":1069.572455121,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":1069.57257074,"data":"  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":1069.572711257,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":1069.573089671,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":1069.573103884,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":1069.573150219,"data":"Exception encountered at \"In [6]\":\n"}
+,{"stream_name":"stderr","time":1069.573157186,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":1069.573163291,"data":"NameError                                 Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":1069.573169469,"data":"/tmp/ipykernel_23/1790409580.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":1069.573174968,"data":"   2215 \n"}
+,{"stream_name":"stderr","time":1069.573180191,"data":"   2216         raw_node_count = len(nodes_by_id)\n"}
+,{"stream_name":"stderr","time":1069.573185312,"data":"-\u003e 2217         nodes_by_id, edges, filter_stats = filter_output_graph(nodes_by_id, raw_edges, dataset=dataset, deepcenter_bundle=DEEPCENTER_VETO_DETECTOR)\n"}
+,{"stream_name":"stderr","time":1069.573191047,"data":"   2218         if not nodes_by_id:\n"}
+,{"stream_name":"stderr","time":1069.573198035,"data":"   2219             raise AssertionError(f\"{dataset}: post-processing removed every node\")\n"}
+,{"stream_name":"stderr","time":1069.573206728,"data":"\n"}
+,{"stream_name":"stderr","time":1069.573210049,"data":"/tmp/ipykernel_23/1790409580.py in filter_output_graph(nodes_by_id, raw_edges, dataset, deepcenter_bundle)\n"}
+,{"stream_name":"stderr","time":1069.573213639,"data":"   1261                 key = (int(edge[\"source_id\"]), int(edge[\"target_id\"]))\n"}
+,{"stream_name":"stderr","time":1069.573217484,"data":"   1262                 learned_edge_probs[key] = max(learned_edge_probs.get(key, float(\"-inf\")), prob)\n"}
+,{"stream_name":"stderr","time":1069.573221464,"data":"-\u003e 1263         motion_edges = motion_relink_edges(nodes_by_id, stats, learned_edge_probs)\n"}
+,{"stream_name":"stderr","time":1069.573225471,"data":"   1264         if motion_edges:\n"}
+,{"stream_name":"stderr","time":1069.573228802,"data":"   1265             stats[\"motion_relink_replaced_raw_edges\"] = len(edges)\n"}
+,{"stream_name":"stderr","time":1069.573246371,"data":"\n"}
+,{"stream_name":"stderr","time":1069.573252201,"data":"/tmp/ipykernel_23/1790409580.py in motion_relink_edges(nodes_by_id, stats, learned_edge_probs)\n"}
+,{"stream_name":"stderr","time":1069.573258091,"data":"   2093             for (s, t), p in (learned_edge_probs or {}).items()\n"}
+,{"stream_name":"stderr","time":1069.573264076,"data":"   2094         ]\n"}
+,{"stream_name":"stderr","time":1069.573281659,"data":"-\u003e 2095         ranker_evidence = scorer(nodes_by_id, reconstructed, stats)\n"}
+,{"stream_name":"stderr","time":1069.573286084,"data":"   2096     stats[\"assoc_ranker_pairs_used\"] = len(ranker_evidence)\n"}
+,{"stream_name":"stderr","time":1069.573290132,"data":"   2097 \n"}
+,{"stream_name":"stderr","time":1069.573294734,"data":"\n"}
+,{"stream_name":"stderr","time":1069.573298661,"data":"/tmp/ipykernel_23/1790409580.py in ranker_edge_evidence(nodes_by_id, raw_edges, stats)\n"}
+,{"stream_name":"stderr","time":1069.57330329,"data":"   1939     nodes_by_id_global_for_ranker = nodes_by_id\n"}
+,{"stream_name":"stderr","time":1069.573307762,"data":"   1940 \n"}
+,{"stream_name":"stderr","time":1069.573319576,"data":"-\u003e 1941     context = _ranker_context(nodes_by_id, raw_edges)\n"}
+,{"stream_name":"stderr","time":1069.573323448,"data":"   1942     position_um = context[\"position_um\"]\n"}
+,{"stream_name":"stderr","time":1069.573328085,"data":"   1943     ids_by_t = context[\"ids_by_t\"]\n"}
+,{"stream_name":"stderr","time":1069.573332805,"data":"\n"}
+,{"stream_name":"stderr","time":1069.573336955,"data":"/tmp/ipykernel_23/1790409580.py in _ranker_context(nodes_by_id, raw_edges)\n"}
+,{"stream_name":"stderr","time":1069.57334173,"data":"   1838             continue\n"}
+,{"stream_name":"stderr","time":1069.573345141,"data":"   1839         points = np.stack([position_um[node_id] for node_id in ids], axis=0)\n"}
+,{"stream_name":"stderr","time":1069.573349562,"data":"-\u003e 1840         tree = cKDTree(points)\n"}
+,{"stream_name":"stderr","time":1069.573353963,"data":"   1841         counts = tree.query_ball_point(points, r=7.0, return_length=True)\n"}
+,{"stream_name":"stderr","time":1069.57335864,"data":"   1842         for node_id, count in zip(ids, counts):\n"}
+,{"stream_name":"stderr","time":1069.573363352,"data":"\n"}
+,{"stream_name":"stderr","time":1069.573367777,"data":"NameError: name 'cKDTree' is not defined\n"}
+,{"stream_name":"stderr","time":1069.573371701,"data":"\n"}
+,{"stream_name":"stderr","time":1072.338369649,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1072.338413318,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1072.495426593,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1072.495465491,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1073.316710005,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1073.703786436,"data":"[NbConvertApp] Writing 791236 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1076.768485249,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1078.379543064,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":1078.379617073,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":1078.38060835,"data":"[NbConvertApp] Writing 948608 bytes to __results__.html\n"}
+]

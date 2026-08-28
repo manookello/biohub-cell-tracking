@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(ConvertTo-Json *)",
+      "PowerShell(Add-Type -AssemblyName System.IO.Compression.FileSystem; foreach \\($f in @\\(\"archive.zip\",\"archive1.zip\"\\)\\) { $p = Join-Path \"C:\\\\Users\\\\OKELLO\\\\Desktop\\\\Biohub Prediction\" $f; $z = [System.IO.Compression.ZipFile]::OpenRead\\($p\\); \"=== $f : $\\($z.Entries.Count\\) entries ===\"; $z.Entries | Select-Object -First 40 | ForEach-Object { \"{0,12}  {1}\" -f $_.Length, $_.FullName }; $z.Dispose\\(\\) })",
+      "PowerShell(Add-Type -AssemblyName System.IO.Compression.FileSystem; $z = [System.IO.Compression.ZipFile]::OpenRead\\(\"C:\\\\Users\\\\OKELLO\\\\Desktop\\\\Biohub Prediction\\\\archive.zip\"\\); $z.Entries | Select-Object -Skip 40 | ForEach-Object { \"{0,12}  {1}\" -f $_.Length, $_.FullName }; $z.Dispose\\(\\))",
+      "PowerShell($out = \"C:\\\\Users\\\\OKELLO\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-OKELLO-Desktop-Biohub-Prediction\\\\1f321bd9-ee88-4650-ad96-db4d94a9b2e6\\\\scratchpad\\\\nb_source.py\"; $nb = Get-Content \"C:\\\\Users\\\\OKELLO\\\\Desktop\\\\Biohub Prediction\\\\biohub-0-902-motion-division-calibration.ipynb\" -Raw | ConvertFrom-Json; $sb = New-Object System.Text.StringBuilder; $i=0; foreach \\($c in $nb.cells\\) { $i++; [void]$sb.AppendLine\\(\"##### CELL $i [$\\($c.cell_type\\)] #####\"\\); [void]$sb.AppendLine\\(\\($c.source -join \"\"\\)\\) }; [System.IO.File]::WriteAllText\\($out, $sb.ToString\\(\\)\\); \\(Get-Content $out | Measure-Object -Line\\).Lines)",
+      "PowerShell(Get-ChildItem *)",
+      "PowerShell(Get-Content *)",
+      "PowerShell($d=\"C:\\\\Users\\\\OKELLO\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-OKELLO-Desktop-Biohub-Prediction\\\\1f321bd9-ee88-4650-ad96-db4d94a9b2e6\\\\scratchpad\\\\pack\"; foreach \\($f in @\\(\"repo\\\\src\\\\biohub_tracking\\\\models\\\\temporal_unet.py\",\"repo\\\\src\\\\biohub_tracking\\\\models\\\\simple_node_transformer.py\",\"repo\\\\src\\\\biohub_tracking\\\\img_proc.py\",\"repo\\\\src\\\\biohub_tracking\\\\division_metrics.py\",\"repo\\\\scripts\\\\augmentations.py\",\"source_scripts\\\\train_full_frame_center_detector.py\"\\)\\) { \"===== $f\"; Get-Content \"$d\\\\$f\" -TotalCount 22 })",
+      "PowerShell(Select-String -Path \"C:\\\\Users\\\\OKELLO\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-OKELLO-Desktop-Biohub-Prediction\\\\1f321bd9-ee88-4650-ad96-db4d94a9b2e6\\\\scratchpad\\\\nb_source.py\" -Pattern \"min\\\\\\(GAP_CLOSE_MAX_GAP|max_gap\" | ForEach-Object { \"$\\($_.LineNumber\\): $\\($_.Line.Trim\\(\\)\\)\" })",
+      "PowerShell(try { $r = & kaggle competitions list -s biohub 2>&1 | Out-String; $r.Substring\\(0, [Math]::Min\\(600, $r.Length\\)\\) } catch { \"ERR: \" + $_.Exception.Message })",
+      "PowerShell(\"=== my kernels ===\"; \\(& kaggle kernels list --user amosokello451 2>&1 | Out-String\\); \"=== my datasets ===\"; \\(& kaggle datasets list --user amosokello451 2>&1 | Out-String\\))",
+      "PowerShell($k = Join-Path $env:USERPROFILE \".kaggle\\\\kaggle.json\"; \"kaggle.json exists: \" + \\(Test-Path $k\\); $c = Get-Command kaggle -ErrorAction SilentlyContinue; if \\($c\\) { \"kaggle CLI: \" + $c.Source } else { \"kaggle CLI: not found\" }; if \\($env:KAGGLE_USERNAME\\) { \"KAGGLE_USERNAME env: set\" } else { \"KAGGLE_USERNAME env: not set\" })",
+      "PowerShell(\"KAGGLE_CONFIG_DIR: [$env:KAGGLE_CONFIG_DIR]\"; foreach \\($p in @\\(\"$env:USERPROFILE\\\\.kaggle\", \"$env:APPDATA\\\\kaggle\", \"$env:USERPROFILE\\\\.cache\\\\kagglehub\"\\)\\) { \"$p exists: \" + \\(Test-Path $p\\) }; try { & kaggle competitions list -p 1 --csv 2>$null | Select-Object -First 3 } catch { \"CLI auth call failed\" })"
+    ]
+  }
+}
