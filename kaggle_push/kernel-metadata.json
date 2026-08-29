@@ -1,22 +1,22 @@
 {
-  "id": "amosokello451/biohub-submit-ilp-a0-d15-fill-ranker",
-  "title": "Biohub submit ilp a0 d15 fill ranker",
-  "code_file": "biohub-submit-ilp-a0-d15-fill-ranker.ipynb",
+  "id": "amosokello451/biohub-sweep-assoc",
+  "title": "Biohub sweep assoc",
+  "code_file": "biohub-sweep-assoc.ipynb",
   "language": "python",
   "kernel_type": "notebook",
   "is_private": true,
-  "enable_gpu": true,
-  "machine_shape": "NvidiaTeslaT4",
+  "enable_gpu": false,
   "enable_tpu": false,
   "enable_internet": false,
   "dataset_sources": [
     "pilkwang/biohub-tracking-support-pack-50ep-v1",
     "pilkwang/pilkwang-public-dataset-for-notebooks-figures",
-    "pilkwang/biohub-temporal-unet3d-seed314159-v1",
-    "pilkwang/biohub-local-association-ranker-unet300-v1"
+    "pilkwang/biohub-temporal-unet3d-seed314159-v1"
   ],
   "competition_sources": [
     "biohub-cell-tracking-during-development"
   ],
-  "kernel_sources": []
+  "kernel_sources": [
+    "amosokello451/biohub-cache-div"
+  ]
 }

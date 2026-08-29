@@ -4,6 +4,10 @@
 archive.zip
 archive1.zip
 
+# Downloaded Kaggle kernel output (GT + prediction .geff). Re-pull with
+# `kaggle kernels output amosokello451/biohub-cache-div -p cache`.
+cache/
+
 # Python bytecode
 __pycache__/
 *.py[cod]
