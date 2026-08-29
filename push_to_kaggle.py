@@ -116,6 +116,14 @@ SUBMIT_NOTEBOOKS = {
     "biohub-submit-dual-seed.ipynb": (
         "biohub-submit-dual-seed", "Biohub submit dual seed", "gpu",
     ),
+    # dual_seed x fill. Our two best-measured ingredients have never been
+    # combined: dual_seed scored 0.912 (still our best) with the shipped
+    # 'replace' association, and `fill` was only ever submitted on top of
+    # ilp_a0_d15 (0.908). The assoc sweep of 2026-08-29 confirms `fill` is the
+    # best association mode on tier B for every cached variant it was tried on.
+    "biohub-submit-dual-seed-fill.ipynb": (
+        "biohub-submit-dual-seed-fill", "Biohub submit dual seed fill", "gpu",
+    ),
     "biohub-submit-bidir20.ipynb": (
         "biohub-submit-bidir20", "Biohub submit bidir20", "gpu",
     ),
