@@ -126,8 +126,16 @@ SUBMIT_NOTEBOOKS = {
     ),
     # dual_seed + the DeepCenter center-prior veto. Exactly one change from our
     # best submission (dual_seed, 0.912), so the delta is attributable.
+    # Title must slugify to the id -- Kaggle creates the kernel at the title's
+    # slug and ignores the id, so "deepcenter" here would orphan the ref.
     "biohub-submit-dual-seed-dc.ipynb": (
-        "biohub-submit-dual-seed-dc", "Biohub submit dual seed deepcenter", "gpu",
+        "biohub-submit-dual-seed-dc", "Biohub submit dual seed dc", "gpu",
+    ),
+    # dual_seed + DeepCenter + the adoptable half of the public harmonic_0935
+    # preset, mounting the same input set as that notebook.
+    "biohub-submit-dual-seed-dc-harmonic.ipynb": (
+        "biohub-submit-dual-seed-dc-harmonic",
+        "Biohub submit dual seed dc harmonic", "gpu",
     ),
     "biohub-submit-bidir20.ipynb": (
         "biohub-submit-bidir20", "Biohub submit bidir20", "gpu",
@@ -147,6 +155,16 @@ DATASET_SOURCES = {
     # no-op -- which is why the branch was recorded as gating zero nodes.
     "biohub-submit-dual-seed-dc.ipynb": [
         "pilkwang/biohub-deepcenter-unet3d-center-prior-v1",
+    ],
+    # The same input set as anhadmahajan06/biohub-track-your-cells-development.
+    # DeepCenter is load-bearing. The other two are weight packs that notebook
+    # mounts but never references; carried here so the input set matches, and
+    # so they are already attached if we write a loader for them. The banner
+    # image dataset it also mounts is decoration and is not carried.
+    "biohub-submit-dual-seed-dc-harmonic.ipynb": [
+        "pilkwang/biohub-deepcenter-unet3d-center-prior-v1",
+        "muhanqiu/biohub-ft-weights-v1",
+        "xiaoleilian/biohub-unet3d-weights",
     ],
 }
 

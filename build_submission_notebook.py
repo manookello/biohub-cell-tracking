@@ -72,27 +72,80 @@ DEEPCENTER_ENV: dict[str, str] = {
 
 DEEPCENTER_DATASET = "pilkwang/biohub-deepcenter-unet3d-center-prior-v1"
 
+# The post-processing half of anhadmahajan06/biohub-track-your-cells-development
+# (preset `harmonic_0935_breakthrough_gap2_rescue_v1`), restricted to knobs our
+# baseline actually binds -- checked key by key against cell 5, not copied
+# wholesale. Their remaining settings need code we do not have (density-adaptive
+# gap closing, relink momentum, a divergence test) and are deliberately omitted
+# rather than set and silently ignored.
+#
+# The interesting part is the division radii: they run SAFE_DIV_MAX_UM at 8.0um
+# against our 4.66, and sister at 11.0 against our 8.5 -- far more permissive
+# than anything our own sweeps tolerated. That only makes sense *together with*
+# the DeepCenter veto, which rejects the bad candidates the wider radii admit.
+# Our 2026-08-29 assoc sweep showed the failure mode when you widen divisions
+# with no veto: division FP 69 -> 297 and edge Jaccard down 0.0045. So this
+# preset is paired with --deepcenter on purpose; running it alone would
+# reproduce that regression.
+HARMONIC_ENV: dict[str, str] = {
+    "DET_THRESHOLD": "0.96875",
+    "OUTPUT_FILTER_SHORT_TRACKS": "1",
+    "OUTPUT_MIN_TRACK_LEN": "6",
+    "OUTPUT_KEEP_DIVISION_COMPONENTS": "1",
+    "OUTPUT_GAP2_RECOVERY": "1",
+    "GAP_CLOSE_UM": "5.8",
+    "MOTION_RELINK_LEARNED_BONUS": "1.0",
+    # Division recovery, widened. Paired with the DeepCenter veto above.
+    "SAFE_DIV_MAX_UM": "8.0",
+    "SAFE_DIV_SISTER_MAX_UM": "11.0",
+    "SAFE_DIV_EXISTING_CHILD_MAX_UM": "10.0",
+    "SAFE_DIV_FRAME_FRAC_CAP": "0.0076",
+    "SAFE_DIV_GLOBAL_FRAC_CAP": "0.00375",
+    # Adaptive short-track rescue: put back components the length filter cut,
+    # when their mean edge probability and step distance say they were real.
+    "ADAPTIVE_SHORT_TRACK_RESCUE": "1",
+    "SHORT_TRACK_RESCUE_MIN_LEN": "4",
+    "SHORT_TRACK_RESCUE_MIN_MEAN_EDGE_PROB": "0.88",
+    "SHORT_TRACK_RESCUE_MAX_MEAN_EDGE_DIST_UM": "3.0",
+    "SHORT_TRACK_RESCUE_MAX_NODES_FRAC": "0.012",
+    "SHORT_TRACK_RESCUE_MAX_NODES_ABS": "120",
+    "SHORT_TRACK_RESCUE_TRIGGER_REMOVED_FRAC": "0.10",
+}
 
-def check_deepcenter_readable(config_source: str, filter_source: str) -> None:
-    """Refuse to emit a DeepCenter notebook whose gates nothing reads.
+# Every dataset that notebook mounts. The two weight packs are carried because
+# they were asked for, but note what inspection found: neither is referenced
+# anywhere in that notebook's own source, so mounting them changes nothing on
+# its own. `muhanqiu` holds fine-tuned edge predictors and `xiaoleilian` four
+# augmentation-variant UNet3D backbones -- both are real and potentially
+# useful, but wiring them in needs a loader we have not written.
+HARMONIC_DATASETS: list[str] = [
+    DEEPCENTER_DATASET,
+    "muhanqiu/biohub-ft-weights-v1",
+    "xiaoleilian/biohub-unet3d-weights",
+]
 
-    Same contract as `check_constants_exist`: a knob that no cell consumes
-    would ship a notebook labelled 'deepcenter' that behaves exactly like the
-    run before it -- which is how this branch got recorded as dead in the first
-    place.
+
+def check_env_readable(label: str, env: dict[str, str],
+                       config_source: str, filter_source: str) -> None:
+    """Refuse to emit a notebook whose gates nothing reads.
+
+    Same contract as `check_constants_exist`: a knob no cell consumes would
+    ship a notebook labelled with a mechanism that behaves exactly like the run
+    before it. That is how the DeepCenter branch came to be recorded as dead --
+    it was measured with its weights unmounted and every veto a no-op.
     """
     both = config_source + filter_source
-    missing = [k for k in DEEPCENTER_ENV if f"BIOHUB_{k}" not in both]
+    missing = [k for k in env if f"BIOHUB_{k}" not in both]
     if missing:
         raise SystemExit(
-            "--deepcenter sets gates no cell reads: "
-            f"{missing} -- the veto would be silently off"
+            f"{label} sets gates no cell reads: {missing} "
+            "-- those mechanisms would be silently off"
         )
 
 
 def render_preset(variant: str, assoc_mode: str = "replace",
                   assoc_max_out_degree: int = 1, ranker: bool = False,
-                  deepcenter: bool = False) -> str:
+                  deepcenter: bool = False, harmonic: bool = False) -> str:
     """The `os.environ` lines that select `variant`, plus a provenance banner."""
     overrides = VARIANTS[variant]
     lines = [
@@ -139,6 +192,18 @@ def render_preset(variant: str, assoc_mode: str = "replace",
             "# hard failure rather than a silent no-op.",
         ]
         for key, value in DEEPCENTER_ENV.items():
+            lines.append(f'os.environ["BIOHUB_{key}"] = "{value}"')
+    if harmonic:
+        lines += [
+            "",
+            "# --- harmonic post-processing preset -----------------------------------",
+            "# The adoptable half of anhadmahajan06/biohub-track-your-cells-development",
+            "# ('harmonic_0935_breakthrough_gap2_rescue_v1'). Only knobs cell 5 binds;",
+            "# their density-adaptive gap, relink momentum and divergence test need",
+            "# code we do not have and are left out rather than set and ignored.",
+            "# The widened division radii assume the DeepCenter veto is on.",
+        ]
+        for key, value in HARMONIC_ENV.items():
             lines.append(f'os.environ["BIOHUB_{key}"] = "{value}"')
     return "\n".join(lines) + "\n"
 
@@ -192,17 +257,21 @@ def check_constants_exist(config_source: str, variant: str) -> None:
 
 def build(baseline: Path, out: Path, variant: str,
           assoc_mode: str = "replace", assoc_max_out_degree: int = 1,
-          ranker: bool = False, deepcenter: bool = False) -> None:
+          ranker: bool = False, deepcenter: bool = False,
+          harmonic: bool = False) -> None:
     nb = json.loads(baseline.read_text(encoding="utf-8"))
     cells = nb["cells"]
 
     config_source = "".join(cells[CONFIG_CELL]["source"])
+    filter_probe = "".join(cells[FILTER_CELL]["source"])
     check_constants_exist(config_source, variant)
     if deepcenter:
-        check_deepcenter_readable(config_source, "".join(cells[FILTER_CELL]["source"]))
+        check_env_readable("--deepcenter", DEEPCENTER_ENV, config_source, filter_probe)
+    if harmonic:
+        check_env_readable("--harmonic", HARMONIC_ENV, config_source, filter_probe)
 
     preset = "".join(cells[PRESET_CELL]["source"]).rstrip("\n") + "\n" + render_preset(
-        variant, assoc_mode, assoc_max_out_degree, ranker, deepcenter)
+        variant, assoc_mode, assoc_max_out_degree, ranker, deepcenter, harmonic)
     try:
         compile(preset, "<preset>", "exec")
     except SyntaxError as exc:
@@ -265,7 +334,18 @@ def main(argv: list[str] | None = None) -> int:
                         help="enable the DeepCenter center-prior veto (needs "
                              f"{DEEPCENTER_DATASET} mounted). The branch only ever "
                              "measured inert because the weights were never attached")
+    parser.add_argument("--harmonic", action="store_true",
+                        help="apply the adoptable half of the public "
+                             "'harmonic_0935' preset (wider division radii, gap2 "
+                             "recovery, adaptive short-track rescue). Assumes "
+                             "--deepcenter: the radii need the veto to be safe")
     args = parser.parse_args(argv)
+
+    if args.harmonic and not args.deepcenter:
+        print("WARNING: --harmonic widens SAFE_DIV_MAX_UM 4.66 -> 8.0um with no "
+              "DeepCenter veto to reject the extra candidates. The 2026-08-29 "
+              "sweep measured exactly this as division FP 69 -> 297 and edge "
+              "Jaccard -0.0045. Add --deepcenter unless you mean to ablate it.")
 
     slug = args.variant.replace("_", "-")
     if args.assoc_mode != "replace":
@@ -276,15 +356,20 @@ def main(argv: list[str] | None = None) -> int:
         slug += "-ranker"
     if args.deepcenter:
         slug += "-dc"
+    if args.harmonic:
+        slug += "-harmonic"
     out = args.out or HERE / f"biohub-submit-{slug}.ipynb"
     print(f"variant '{args.variant}': {VARIANTS[args.variant] or '(baseline)'}")
     build(args.baseline, out, args.variant, args.assoc_mode,
-          args.assoc_max_out_degree, args.ranker, args.deepcenter)
+          args.assoc_max_out_degree, args.ranker, args.deepcenter, args.harmonic)
     if args.ranker:
         print("ATTACH the ranker dataset when pushing: "
               f"{local_ranker_src.PROVENANCE['artifact']}")
     if args.deepcenter:
         print(f"ATTACH the DeepCenter dataset when pushing: {DEEPCENTER_DATASET}")
+    if args.harmonic:
+        print("ATTACH the harmonic input set when pushing: "
+              + ", ".join(HARMONIC_DATASETS))
     return 0
 
 
