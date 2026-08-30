@@ -1,11 +1,12 @@
 {
-  "id": "amosokello451/biohub-sweep-assoc",
-  "title": "Biohub sweep assoc",
-  "code_file": "biohub-sweep-assoc.ipynb",
+  "id": "amosokello451/biohub-submit-dual-seed-fill",
+  "title": "Biohub submit dual seed fill",
+  "code_file": "biohub-submit-dual-seed-fill.ipynb",
   "language": "python",
   "kernel_type": "notebook",
   "is_private": true,
-  "enable_gpu": false,
+  "enable_gpu": true,
+  "machine_shape": "NvidiaTeslaT4",
   "enable_tpu": false,
   "enable_internet": false,
   "dataset_sources": [
@@ -16,7 +17,5 @@
   "competition_sources": [
     "biohub-cell-tracking-during-development"
   ],
-  "kernel_sources": [
-    "amosokello451/biohub-cache-div"
-  ]
+  "kernel_sources": []
 }

@@ -45,9 +45,54 @@ FILTER_CELL = 11
 # above it so they rewrite the same file before it is executed.
 PREDICT_ANCHOR = "def list_test_stems()"
 
+# DeepCenter center-prior veto. CLAUDE.md records this branch as "dead --
+# gated zero nodes even when enabled", but that conclusion was drawn with the
+# weights absent: our kernel-metadata never mounted
+# pilkwang/biohub-deepcenter-unet3d-center-prior-v1, so
+# `load_deepcenter_veto_detector()` found no checkpoint and every veto was a
+# no-op. The ~250 lines of loader and scoring code are already in the baseline
+# and already default to this exact path; only the mount and these gates were
+# missing. Values follow anhadmahajan06/biohub-track-your-cells-development,
+# which runs the same loader against the same artifact.
+#
+# REQUIRE_DEEPCENTER_VETO=1 matters most: it makes a missing checkpoint a hard
+# failure instead of a silent fallback to the behaviour we already have.
+DEEPCENTER_ENV: dict[str, str] = {
+    "USE_DEEPCENTER_VETO": "1",
+    "REQUIRE_DEEPCENTER_VETO": "1",
+    "DEEPCENTER_CHECKPOINT":
+        "/kaggle/input/biohub-deepcenter-unet3d-center-prior-v1"
+        "/weights/full_frame_center/best.pt",
+    "DEEPCENTER_EXPECTED_EPOCH": "2",
+    "DEEPCENTER_GAP_VETO": "1",
+    "DEEPCENTER_GAP_THRESHOLD": "0.25",
+    "DEEPCENTER_SAFE_DIV_VETO": "1",
+    "DEEPCENTER_GAP_CONFIRM_MIN_SPAN_UM": "8.5",
+}
+
+DEEPCENTER_DATASET = "pilkwang/biohub-deepcenter-unet3d-center-prior-v1"
+
+
+def check_deepcenter_readable(config_source: str, filter_source: str) -> None:
+    """Refuse to emit a DeepCenter notebook whose gates nothing reads.
+
+    Same contract as `check_constants_exist`: a knob that no cell consumes
+    would ship a notebook labelled 'deepcenter' that behaves exactly like the
+    run before it -- which is how this branch got recorded as dead in the first
+    place.
+    """
+    both = config_source + filter_source
+    missing = [k for k in DEEPCENTER_ENV if f"BIOHUB_{k}" not in both]
+    if missing:
+        raise SystemExit(
+            "--deepcenter sets gates no cell reads: "
+            f"{missing} -- the veto would be silently off"
+        )
+
 
 def render_preset(variant: str, assoc_mode: str = "replace",
-                  assoc_max_out_degree: int = 1, ranker: bool = False) -> str:
+                  assoc_max_out_degree: int = 1, ranker: bool = False,
+                  deepcenter: bool = False) -> str:
     """The `os.environ` lines that select `variant`, plus a provenance banner."""
     overrides = VARIANTS[variant]
     lines = [
@@ -84,6 +129,17 @@ def render_preset(variant: str, assoc_mode: str = "replace",
             'os.environ["BIOHUB_ASSOC_RANKER_WEIGHT"] = "0.85"',
             'os.environ["BIOHUB_ASSOC_RANKER_PRIMARY_WEIGHT"] = "0.15"',
         ]
+    if deepcenter:
+        lines += [
+            "",
+            "# --- DeepCenter center-prior veto --------------------------------------",
+            "# Read by cell 5 and by load_deepcenter_veto_detector() in the filter",
+            f"# cell. Needs {DEEPCENTER_DATASET}",
+            "# mounted; REQUIRE_DEEPCENTER_VETO=1 turns a missing checkpoint into a",
+            "# hard failure rather than a silent no-op.",
+        ]
+        for key, value in DEEPCENTER_ENV.items():
+            lines.append(f'os.environ["BIOHUB_{key}"] = "{value}"')
     return "\n".join(lines) + "\n"
 
 
@@ -136,15 +192,17 @@ def check_constants_exist(config_source: str, variant: str) -> None:
 
 def build(baseline: Path, out: Path, variant: str,
           assoc_mode: str = "replace", assoc_max_out_degree: int = 1,
-          ranker: bool = False) -> None:
+          ranker: bool = False, deepcenter: bool = False) -> None:
     nb = json.loads(baseline.read_text(encoding="utf-8"))
     cells = nb["cells"]
 
     config_source = "".join(cells[CONFIG_CELL]["source"])
     check_constants_exist(config_source, variant)
+    if deepcenter:
+        check_deepcenter_readable(config_source, "".join(cells[FILTER_CELL]["source"]))
 
     preset = "".join(cells[PRESET_CELL]["source"]).rstrip("\n") + "\n" + render_preset(
-        variant, assoc_mode, assoc_max_out_degree, ranker)
+        variant, assoc_mode, assoc_max_out_degree, ranker, deepcenter)
     try:
         compile(preset, "<preset>", "exec")
     except SyntaxError as exc:
@@ -203,6 +261,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--ranker", action="store_true",
                         help="score contested associations with the public local "
                              "association ranker (CPU; needs the artifact attached)")
+    parser.add_argument("--deepcenter", action="store_true",
+                        help="enable the DeepCenter center-prior veto (needs "
+                             f"{DEEPCENTER_DATASET} mounted). The branch only ever "
+                             "measured inert because the weights were never attached")
     args = parser.parse_args(argv)
 
     slug = args.variant.replace("_", "-")
@@ -212,13 +274,17 @@ def main(argv: list[str] | None = None) -> int:
             slug += f"-d{args.assoc_max_out_degree}"
     if args.ranker:
         slug += "-ranker"
+    if args.deepcenter:
+        slug += "-dc"
     out = args.out or HERE / f"biohub-submit-{slug}.ipynb"
     print(f"variant '{args.variant}': {VARIANTS[args.variant] or '(baseline)'}")
     build(args.baseline, out, args.variant, args.assoc_mode,
-          args.assoc_max_out_degree, args.ranker)
+          args.assoc_max_out_degree, args.ranker, args.deepcenter)
     if args.ranker:
         print("ATTACH the ranker dataset when pushing: "
               f"{local_ranker_src.PROVENANCE['artifact']}")
+    if args.deepcenter:
+        print(f"ATTACH the DeepCenter dataset when pushing: {DEEPCENTER_DATASET}")
     return 0
 
 

@@ -124,6 +124,11 @@ SUBMIT_NOTEBOOKS = {
     "biohub-submit-dual-seed-fill.ipynb": (
         "biohub-submit-dual-seed-fill", "Biohub submit dual seed fill", "gpu",
     ),
+    # dual_seed + the DeepCenter center-prior veto. Exactly one change from our
+    # best submission (dual_seed, 0.912), so the delta is attributable.
+    "biohub-submit-dual-seed-dc.ipynb": (
+        "biohub-submit-dual-seed-dc", "Biohub submit dual seed deepcenter", "gpu",
+    ),
     "biohub-submit-bidir20.ipynb": (
         "biohub-submit-bidir20", "Biohub submit bidir20", "gpu",
     ),
@@ -136,6 +141,12 @@ SUBMIT_NOTEBOOKS = {
 DATASET_SOURCES = {
     "biohub-submit-ilp-a0-d15-fill-ranker.ipynb": [
         "pilkwang/biohub-local-association-ranker-unet300-v1",
+    ],
+    # The DeepCenter loader in the filter cell defaults to a path under this
+    # dataset. Without the mount it finds no checkpoint and every veto is a
+    # no-op -- which is why the branch was recorded as gating zero nodes.
+    "biohub-submit-dual-seed-dc.ipynb": [
+        "pilkwang/biohub-deepcenter-unet3d-center-prior-v1",
     ],
 }
 
@@ -293,8 +304,17 @@ def stage(user: str, slug: str, private: bool, notebook: str, title: str | None,
     return kernel_id
 
 
-def push(kernel_id: str) -> None:
-    """Push the staged notebook, and actually verify that it landed.
+def push(kernel_id: str) -> str | None:
+    """Push the staged notebook, verify it landed, and return the new version.
+
+    The version matters: this is a *code competition*, so
+    `kaggle competitions submit -k <slug> -f submission.csv` without `-v` is
+    refused with "Code competition submissions require both the output file
+    name and the version number". That happened on 2026-08-29 after a
+    successful 46-minute GPU run -- the inference was fine, only the submit
+    step failed, and it had to be redone by hand. Kaggle prints the number in
+    "Kernel version N successfully pushed", so read it here rather than making
+    the caller remember `--version`.
 
     `kaggle kernels push` exits **0** when it refuses the push. It prints
     something like `Kernel push error: Maximum batch GPU session count of 2
@@ -319,6 +339,15 @@ def push(kernel_id: str) -> None:
                     "kernel to finish, then re-push -- nothing was created.")
         sys.exit(f"push was refused despite exit 0:\n  {blob}{hint}")
     print(f"pushed -> https://www.kaggle.com/code/{kernel_id}")
+
+    match = re.search(r"kernel version\s+(\d+)\s+successfully pushed", lowered)
+    if not match:
+        print("  WARNING: could not read the version from the push output; "
+              "pass --version explicitly or the submit step will be refused")
+        return None
+    version = match.group(1)
+    print(f"  kernel version: {version}")
+    return version
 
 
 def wait(kernel_id: str, poll: int, timeout_min: int) -> None:
@@ -422,7 +451,7 @@ def main() -> int:
     if stop_after == "stage":
         return 0
 
-    push(kernel_id)
+    pushed_version = push(kernel_id)
     if stop_after == "push":
         print("Notebook is uploaded and running. Re-run with --stop-after submit to finish.")
         return 0
@@ -432,7 +461,8 @@ def main() -> int:
         print(f"Run complete. Logs: kaggle kernels output {kernel_id} -p .")
         return 0
 
-    submit(kernel_id, args.version, args.message)
+    # An explicit --version wins; otherwise use the version this push created.
+    submit(kernel_id, args.version or pushed_version, args.message)
     return 0
 
 
