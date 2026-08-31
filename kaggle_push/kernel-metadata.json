@@ -1,7 +1,7 @@
 {
-  "id": "amosokello451/biohub-submit-dual-seed-dc-harmonic",
-  "title": "Biohub submit dual seed dc harmonic",
-  "code_file": "biohub-submit-dual-seed-dc-harmonic.ipynb",
+  "id": "amosokello451/biohub-0933-div05",
+  "title": "Biohub 0933 div05",
+  "code_file": "biohub-0933-div05.ipynb",
   "language": "python",
   "kernel_type": "notebook",
   "is_private": true,
@@ -13,9 +13,7 @@
     "pilkwang/biohub-tracking-support-pack-50ep-v1",
     "pilkwang/pilkwang-public-dataset-for-notebooks-figures",
     "pilkwang/biohub-temporal-unet3d-seed314159-v1",
-    "pilkwang/biohub-deepcenter-unet3d-center-prior-v1",
-    "muhanqiu/biohub-ft-weights-v1",
-    "xiaoleilian/biohub-unet3d-weights"
+    "pilkwang/biohub-deepcenter-unet3d-center-prior-v1"
   ],
   "competition_sources": [
     "biohub-cell-tracking-during-development"

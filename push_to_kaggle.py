@@ -103,6 +103,19 @@ RUN_ONLY = {
 # scored normally -- including a control resubmitted 40 minutes after the first
 # blank one, which scored 0.905. Until that is understood, submit from here.
 SUBMIT_NOTEBOOKS = {
+    # --- 0.933 lineage (baselines/baseline-0933-bidir30.ipynb) ---------------
+    # Phase 1 knob ladder: copies of the 0.933 baseline with exactly one knob
+    # moved, produced by make_0933_variant.py, which refuses to write unless
+    # the environ line AND the notebook's own _EXPECTED_* guard both changed.
+    # Title must slugify to the id or Kaggle orphans the kernel.
+    "biohub-0933-bidir40.ipynb": (
+        "biohub-0933-bidir40", "Biohub 0933 bidir40", "gpu",
+    ),
+    "biohub-0933-div05.ipynb": (
+        "biohub-0933-div05", "Biohub 0933 div05", "gpu",
+    ),
+
+    # --- 0.902 lineage (retired 2026-08-30, kept for provenance) -------------
     "biohub-submit-ilp-a0-d15-fill.ipynb": (
         "biohub-submit-ilp-a0-d15-fill", "Biohub submit ilp a0 d15 fill", "gpu",
     ),
@@ -161,6 +174,16 @@ DATASET_SOURCES = {
     # mounts but never references; carried here so the input set matches, and
     # so they are already attached if we write a loader for them. The banner
     # image dataset it also mounts is decoration and is not carried.
+    # The 0.933 lineage resolves DeepCenter from a hardcoded path under this
+    # slug and its secondary seed by SHA256 scan of /kaggle/input. The stage
+    # template already supplies the support pack and the seed314159 pack, so
+    # DeepCenter is the only extra it needs.
+    "biohub-0933-bidir40.ipynb": [
+        "pilkwang/biohub-deepcenter-unet3d-center-prior-v1",
+    ],
+    "biohub-0933-div05.ipynb": [
+        "pilkwang/biohub-deepcenter-unet3d-center-prior-v1",
+    ],
     "biohub-submit-dual-seed-dc-harmonic.ipynb": [
         "pilkwang/biohub-deepcenter-unet3d-center-prior-v1",
         "muhanqiu/biohub-ft-weights-v1",
