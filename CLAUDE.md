@@ -4,8 +4,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this directory is
 
-A Kaggle **code-competition** workspace for *Biohub Cell Tracking During Development*. It is not a
-git repo and contains no installable package — just the deliverable and its support artifact:
+A Kaggle **code-competition** workspace for *Biohub Cell Tracking During Development*.
+
+> **Baseline changed 2026-08-30 — read `baselines/README.md` first.**
+> `biohub-0-902-motion-division-calibration.ipynb` is no longer the reference. Two months of
+> tuning that lineage topped out at **0.912**; a different public lineage scores **0.932–0.933**
+> unmodified, and `baselines/baseline-0933-bidir30.ipynb` is now the notebook to fork.
+> The gap is the **code**, not the config or the mounted datasets — a run of the old lineage
+> with the winners' DeepCenter weights and preset still scored 0.912/0.910. Everything below
+> about the 0.902 notebook and its builders still describes that older lineage accurately; it
+> is now history rather than the working baseline.
+
+It is a git repo (`manookello/biohub-cell-tracking`, private) and contains no installable
+package — just the deliverables and their support artifact:
 
 - `biohub-0-902-motion-division-calibration.ipynb` — the internet-off inference notebook that
   produced a 0.902 public LB score. This is the primary artifact; all orchestration and all
