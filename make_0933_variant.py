@@ -53,9 +53,57 @@ def add_to_guard(cells: list[dict], key: str, value: str) -> int:
     return hits
 
 
-def apply_knob(cells: list[dict], key: str, value: str) -> tuple[int, int]:
-    """Rewrite `key` in both the environ line and the guard. Returns hit counts."""
+def sync_stale_literals(cells: list[dict], key: str, old: str, new: str,
+                        apply: bool) -> list[str]:
+    """Find (and optionally fix) other hardcoded copies of the old value.
+
+    The `_EXPECTED_NUMERIC` block is not the notebook's only guard. The
+    bidirectional weight has a *second* one that inlines its expected value
+    twice:
+
+        if not _bidirectional_math.isclose(_bidirectional_weight_guard, 0.30, ...)
+            raise ValueError({"expected_bidirectional_weight": 0.30, ...})
+
+    Changing only the environ line and `_EXPECTED_NUMERIC` gets you a run that
+    dies at cell 5 with a ValueError -- which is what happened to
+    `biohub-0933-bidir40` on 2026-08-31. Search is scoped to cells that mention
+    the key, so an unrelated 0.30 elsewhere is left alone. Every hit is printed.
+    """
+    lit = re.compile(rf'(?<![\w.]){re.escape(old)}(?![\w.])')
+    found: list[str] = []
+    for cell in cells:
+        if cell.get("cell_type") != "code":
+            continue
+        src = "".join(cell["source"])
+        # `key` already carries the BIOHUB_ prefix -- do not add a second one.
+        if key not in src:
+            continue
+        out_lines = []
+        changed = False
+        for line in src.splitlines(keepends=True):
+            if 'os.environ["BIOHUB_' in line or f'"{key}"' in line:
+                out_lines.append(line)          # already handled by apply_knob
+                continue
+            if lit.search(line):
+                found.append(line.strip())
+                if apply:
+                    line = lit.sub(new, line)
+                    changed = True
+            out_lines.append(line)
+        if changed:
+            cell["source"] = "".join(out_lines).splitlines(keepends=True)
+            cell["outputs"] = []
+            cell["execution_count"] = None
+    return found
+
+
+def apply_knob(cells: list[dict], key: str, value: str) -> tuple[int, int, str]:
+    """Rewrite `key` in both the environ line and the guard.
+
+    Returns (environ hits, guard hits, the previous environ value).
+    """
     env_hits = guard_hits = 0
+    old_value = ""
     env_pat = re.compile(rf'(os\.environ\["{re.escape(key)}"\]\s*=\s*)([\'"])([^\'"]*)\2')
     # guard entries are `"KEY": 0.30,` (numeric) or `"KEY": "text",`
     guard_pat = re.compile(rf'(^\s*"{re.escape(key)}"\s*:\s*)([^,\n]+)(,)', re.M)
@@ -64,6 +112,9 @@ def apply_knob(cells: list[dict], key: str, value: str) -> tuple[int, int]:
         if cell.get("cell_type") != "code":
             continue
         src = "".join(cell["source"])
+        seen = env_pat.search(src)
+        if seen:
+            old_value = seen.group(3)
         new, n_env = env_pat.subn(rf'\g<1>\g<2>{value}\g<2>', src)
         env_hits += n_env
 
@@ -80,7 +131,7 @@ def apply_knob(cells: list[dict], key: str, value: str) -> tuple[int, int]:
             cell["source"] = new.splitlines(keepends=True)
             cell["outputs"] = []
             cell["execution_count"] = None
-    return env_hits, guard_hits
+    return env_hits, guard_hits, old_value
 
 
 def main() -> int:
@@ -93,6 +144,10 @@ def main() -> int:
                     metavar="KEY",
                     help="insert KEY into the notebook's _EXPECTED_NUMERIC block "
                          "when the baseline does not already guard it")
+    ap.add_argument("--sync", action="store_true",
+                    help="also update other hardcoded copies of the old value in "
+                         "cells that reference the key (the notebook has a second, "
+                         "inline guard for at least one knob)")
     args = ap.parse_args()
 
     nb = json.loads(args.baseline.read_text(encoding="utf-8"))
@@ -111,8 +166,21 @@ def main() -> int:
                     f"{GUARD_ANCHOR!r} block, found {n}"
                 )
             print(f"{key}: inserted into the guard's numeric block")
-        env_hits, guard_hits = apply_knob(cells, key, value)
-        print(f"{key} -> {value}   environ lines={env_hits}  guard entries={guard_hits}")
+        env_hits, guard_hits, old_value = apply_knob(cells, key, value)
+        print(f"{key}: {old_value or '?'} -> {value}   "
+              f"environ lines={env_hits}  guard entries={guard_hits}")
+        if old_value:
+            stale = sync_stale_literals(cells, key, old_value, value, args.sync)
+            for line in stale:
+                verb = "synced" if args.sync else "STALE"
+                print(f"  {verb}: {line}")
+            if stale and not args.sync:
+                raise SystemExit(
+                    f"{len(stale)} hardcoded copies of {old_value!r} remain in cells "
+                    f"that reference {key}. The notebook has more than one guard; "
+                    "leaving these makes the run die mid-flight. Re-run with --sync "
+                    "to update them."
+                )
         if env_hits == 0:
             raise SystemExit(
                 f"{key} is not set by any os.environ line in the baseline -- "
