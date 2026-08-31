@@ -114,6 +114,9 @@ SUBMIT_NOTEBOOKS = {
     "biohub-0933-div05.ipynb": (
         "biohub-0933-div05", "Biohub 0933 div05", "gpu",
     ),
+    "biohub-0933-bidir50.ipynb": (
+        "biohub-0933-bidir50", "Biohub 0933 bidir50", "gpu",
+    ),
 
     # --- 0.902 lineage (retired 2026-08-30, kept for provenance) -------------
     "biohub-submit-ilp-a0-d15-fill.ipynb": (
@@ -182,6 +185,9 @@ DATASET_SOURCES = {
         "pilkwang/biohub-deepcenter-unet3d-center-prior-v1",
     ],
     "biohub-0933-div05.ipynb": [
+        "pilkwang/biohub-deepcenter-unet3d-center-prior-v1",
+    ],
+    "biohub-0933-bidir50.ipynb": [
         "pilkwang/biohub-deepcenter-unet3d-center-prior-v1",
     ],
     "biohub-submit-dual-seed-dc-harmonic.ipynb": [

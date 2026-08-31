@@ -599,6 +599,64 @@ def predict_video(
                 p_mask_src, p_mask_tgt,
             )  # (1, n_src, n_tgt)
 
+            _bidirectional_weight = float(
+                os.environ.get("BIOHUB_BIDIRECTIONAL_EDGE_WEIGHT", "0")
+            )
+            if _bidirectional_weight > 0.0:
+                reverse_logits_native = model.predict_edges(
+                    unet_feat_tgt, unet_feat_src,
+                    p_coords_tgt * ds_arr_t, p_coords_src * ds_arr_t,
+                    p_pos_tgt, p_pos_src,
+                    p_mask_tgt, p_mask_src,
+                )  # (1, n_tgt, n_src)
+                reverse_logits_pair = reverse_logits_native.transpose(1, 2)
+
+                forward_center = edge_logits_pair.mean(dim=1, keepdim=True)
+                forward_scale = edge_logits_pair.float().std(
+                    dim=1, keepdim=True, unbiased=False
+                ).clamp_min(1e-4)
+                reverse_center = reverse_logits_pair.mean(dim=1, keepdim=True)
+                reverse_scale = reverse_logits_pair.float().std(
+                    dim=1, keepdim=True, unbiased=False
+                ).clamp_min(1e-4)
+                reverse_scale_ratio = (forward_scale / reverse_scale).clamp(0.5, 2.0)
+                reverse_scale_ratio = reverse_scale_ratio.to(reverse_logits_pair.dtype)
+                reverse_aligned = (
+                    (reverse_logits_pair - reverse_center) * reverse_scale_ratio
+                    + forward_center
+                )
+                # Biohub 145: require mutual forward/reverse support in probability space.
+                # The harmonic mean penalizes a candidate when either temporal direction
+                # assigns it very low probability, while calibration preserves the forward
+                # logit scale used by the unchanged downstream candidate threshold and ILP.
+                forward_prob = torch.softmax(edge_logits_pair.float(), dim=1).clamp_min(1e-8)
+                reverse_prob = torch.softmax(reverse_aligned.float(), dim=1).clamp_min(1e-8)
+                harmonic_prob = 1.0 / (
+                    (1.0 - _bidirectional_weight) / forward_prob
+                    + _bidirectional_weight / reverse_prob
+                )
+                harmonic_prob = harmonic_prob / harmonic_prob.sum(
+                    dim=1, keepdim=True
+                ).clamp_min(1e-8)
+                harmonic_logits = torch.log(harmonic_prob.clamp_min(1e-8))
+                harmonic_center = harmonic_logits.mean(dim=1, keepdim=True)
+                harmonic_scale = harmonic_logits.std(
+                    dim=1, keepdim=True, unbiased=False
+                ).clamp_min(1e-4)
+                harmonic_scale_ratio = (forward_scale / harmonic_scale).clamp(0.5, 2.0)
+                edge_logits_pair = (
+                    (harmonic_logits - harmonic_center) * harmonic_scale_ratio
+                    + forward_center
+                ).to(reverse_aligned.dtype)
+                del (
+                    reverse_logits_native,
+                    reverse_logits_pair,
+                    reverse_aligned,
+                    forward_prob,
+                    reverse_prob,
+                    harmonic_prob,
+                    harmonic_logits,
+                )
             if secondary_model is not None:
                 if secondary_unet_out is None:
                     raise RuntimeError("Secondary model is loaded but its feature map is missing")
@@ -742,6 +800,46 @@ def predict_video(
     coords = coords.astype(np.float32)
     coords[:, 1:] *= ds_arr
     coords = coords.astype(np.int16)
+
+    # Label-free, pre-ILP detector-coordinate manifest. This executes inside
+    # predict_video, before build_graph and the ILP call in predict().
+    _coordinate_manifest_arm = os.environ.get(
+        "BIOHUB_DIAGNOSTIC_ARM", ""
+    ).strip()
+    if _coordinate_manifest_arm:
+        import hashlib as _coordinate_hashlib
+
+        _coordinate_shard = os.environ.get(
+            "BIOHUB_GPU_SHARD", "single"
+        ).replace("/", "_")
+        _coordinate_array = np.ascontiguousarray(
+            coords.astype("<i2", copy=False)
+        )
+        _coordinate_frame_counts = [
+            [int(_coordinate_t), int((_coordinate_array[:, 0] == _coordinate_t).sum())]
+            for _coordinate_t in np.unique(_coordinate_array[:, 0])
+        ]
+        _coordinate_record = {
+            "columns": ["t", "z", "y", "x"],
+            "coordinate_sha256": _coordinate_hashlib.sha256(
+                _coordinate_array.tobytes(order="C")
+            ).hexdigest(),
+            "dataset": ds_path.stem,
+            "dtype": "<i2",
+            "frame_counts": _coordinate_frame_counts,
+            "rows": int(len(_coordinate_array)),
+            "stage": "post_detection_pre_graph_pre_ilp",
+        }
+        _coordinate_manifest_path = (
+            Path("/kaggle/working")
+            / f"detector_coordinates_{_coordinate_manifest_arm}_"
+            f"{_coordinate_shard}.jsonl"
+        )
+        with _coordinate_manifest_path.open("a") as _coordinate_handle:
+            _coordinate_handle.write(
+                json.dumps(_coordinate_record, sort_keys=True) + "\n"
+            )
+
     return coords, all_edges
 
 

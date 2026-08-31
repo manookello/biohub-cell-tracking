@@ -1,0 +1,5 @@
+adjusted_edge_jaccard,div_fn,div_fp,div_jaccard,div_tp,edge_fn,edge_fp,edge_jaccard,edge_tp,edges_fragmented,edges_lost_to_detection,edges_recovered,missed_gt_nodes,spurious_pred_nodes,stem,t_pred,t_true,t_true_source,weight,wrong_association_edges
+0.9392310548923595,1,1,0.0,0,30,40,0.9138991389913899,743,22,8,743,6,41627,44b6_12dfb391,42409,58672.0,estimated_number_of_nodes,813,0
+0.809240414627956,1,0,0.0,0,23,34,0.8167202572347267,254,19,4,254,2,20604,44b6_267148e4,20882,19130.0,estimated_number_of_nodes,311,0
+0.9833079537854007,0,0,1.0,1,12,7,0.9790055248618784,886,5,7,886,7,4842,6bba_062c8d37,5765,6030.0,estimated_number_of_nodes,905,0
+0.8193585918570653,2,0,0.0,0,41,22,0.8283378746594006,304,9,32,304,26,23481,6bba_07e24132,23814,21485.0,estimated_number_of_nodes,367,0
