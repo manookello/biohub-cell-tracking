@@ -1,0 +1,625 @@
+[{"stream_name":"stderr","time":5.843770699,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":5.843859367,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":5.843865837,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":5.84386955,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":6.39697166,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.397014937,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.397020478,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.39702478,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":7.349708373,"data":"BIOHUB_PRESET: harmonic_v3_division_wide\n"}
+,{"stream_name":"stdout","time":7.349775512,"data":"BIOHUB_SCORE_AXIS: wide safe_div + gap2 + short_track_rescue + harmonic 0.15\n"}
+,{"stream_name":"stdout","time":7.371077209,"data":"Configuration guard: PASS\n"}
+,{"stream_name":"stdout","time":7.371116517,"data":"Baseline: fixed-90 dual-seed clean pipeline (public LB 0.913)\n"}
+,{"stream_name":"stdout","time":7.371120954,"data":"Single model-level change: harmonic mutual-support association fusion\n"}
+,{"stream_name":"stdout","time":7.371123791,"data":"Reverse-time association weight: 0.200\n"}
+,{"stream_name":"stdout","time":8.077397403,"data":"Biohub learned UNet + node-transformer + ILP submission\n"}
+,{"stream_name":"stdout","time":8.077426751,"data":"COMP_DIR: /kaggle/input/competitions/biohub-cell-tracking-during-development exists: True\n"}
+,{"stream_name":"stdout","time":8.077431378,"data":"TEST_DIR: /kaggle/input/competitions/biohub-cell-tracking-during-development/test exists: True\n"}
+,{"stream_name":"stdout","time":8.077435105,"data":"{\n"}
+,{"stream_name":"stdout","time":8.077438397,"data":"  \"adaptive_short_track_rescue\": true,\n"}
+,{"stream_name":"stdout","time":8.077442099,"data":"  \"allow_artifact_fallback\": false,\n"}
+,{"stream_name":"stdout","time":8.077463272,"data":"  \"allow_pip_install\": false,\n"}
+,{"stream_name":"stdout","time":8.077465963,"data":"  \"deepcenter_checkpoint_default\": \"/kaggle/input/biohub-deepcenter-unet3d-center-prior-v1/weights/full_frame_center/best.pt\",\n"}
+,{"stream_name":"stdout","time":8.077468678,"data":"  \"deepcenter_expected_epoch\": 500,\n"}
+,{"stream_name":"stdout","time":8.077471025,"data":"  \"deepcenter_gap_add_gate\": true,\n"}
+,{"stream_name":"stdout","time":8.077473392,"data":"  \"deepcenter_gap_confirm_min_span_um\": 8.5,\n"}
+,{"stream_name":"stdout","time":8.077475726,"data":"  \"deepcenter_gap_threshold\": 0.25,\n"}
+,{"stream_name":"stdout","time":8.077477988,"data":"  \"deepcenter_safe_div_add_gate\": false,\n"}
+,{"stream_name":"stdout","time":8.077504059,"data":"  \"deepcenter_safe_div_threshold\": 0.12,\n"}
+,{"stream_name":"stdout","time":8.077508174,"data":"  \"det_threshold\": 0.965,\n"}
+,{"stream_name":"stdout","time":8.077512122,"data":"  \"div_drop_to_single_if_bad\": true,\n"}
+,{"stream_name":"stdout","time":8.077515595,"data":"  \"div_parent_max_um\": 10.5,\n"}
+,{"stream_name":"stdout","time":8.077519683,"data":"  \"div_sister_max_um\": 8.0,\n"}
+,{"stream_name":"stdout","time":8.077523231,"data":"  \"experiment_tag\": \"selected_101_dual_seed_near_balanced_center_confirmed_synthetic_gap\",\n"}
+,{"stream_name":"stdout","time":8.077536638,"data":"  \"gap2_frame_frac_cap\": 0.006,\n"}
+,{"stream_name":"stdout","time":8.077540916,"data":"  \"gap2_max_links_abs\": 180,\n"}
+,{"stream_name":"stdout","time":8.077544041,"data":"  \"gap2_max_links_frac\": 0.0045,\n"}
+,{"stream_name":"stdout","time":8.0775472,"data":"  \"gap2_max_step_um\": 4.4,\n"}
+,{"stream_name":"stdout","time":8.077550457,"data":"  \"gap2_max_total_um\": 10.2,\n"}
+,{"stream_name":"stdout","time":8.077553582,"data":"  \"gap2_require_context\": true,\n"}
+,{"stream_name":"stdout","time":8.07755684,"data":"  \"gap_close_effective_max_gap\": 1,\n"}
+,{"stream_name":"stdout","time":8.077560048,"data":"  \"gap_close_max_added_abs\": 2000,\n"}
+,{"stream_name":"stdout","time":8.077563273,"data":"  \"gap_close_max_added_frac\": 0.05,\n"}
+,{"stream_name":"stdout","time":8.077566496,"data":"  \"gap_close_max_gap\": 2,\n"}
+,{"stream_name":"stdout","time":8.077570025,"data":"  \"gap_close_reuse_existing\": true,\n"}
+,{"stream_name":"stdout","time":8.07757438,"data":"  \"gap_close_reuse_um\": 3.2,\n"}
+,{"stream_name":"stdout","time":8.07757825,"data":"  \"gap_close_um\": 5.8,\n"}
+,{"stream_name":"stdout","time":8.07758222,"data":"  \"gap_density_adaptive\": true,\n"}
+,{"stream_name":"stdout","time":8.077585231,"data":"  \"gap_density_gain\": 0.04,\n"}
+,{"stream_name":"stdout","time":8.077588601,"data":"  \"gap_density_max_step_delta_um\": 0.125,\n"}
+,{"stream_name":"stdout","time":8.077591946,"data":"  \"gap_density_neighbors\": 3,\n"}
+,{"stream_name":"stdout","time":8.077595704,"data":"  \"gap_density_reference_um\": 6.5,\n"}
+,{"stream_name":"stdout","time":8.077598998,"data":"  \"gap_refine_max_shift_um\": 3.2,\n"}
+,{"stream_name":"stdout","time":8.077602888,"data":"  \"gap_refine_synthetic\": true,\n"}
+,{"stream_name":"stdout","time":8.077606087,"data":"  \"gap_refine_win_yx\": 3,\n"}
+,{"stream_name":"stdout","time":8.077609441,"data":"  \"gap_refine_win_z\": 1,\n"}
+,{"stream_name":"stdout","time":8.077612705,"data":"  \"ilp_appearance_weight\": 0.0,\n"}
+,{"stream_name":"stdout","time":8.077616043,"data":"  \"ilp_disappearance_weight\": 2.0,\n"}
+,{"stream_name":"stdout","time":8.077619289,"data":"  \"ilp_division_weight\": 1.2,\n"}
+,{"stream_name":"stdout","time":8.077622888,"data":"  \"ilp_edge_weight\": -1.0,\n"}
+,{"stream_name":"stdout","time":8.077626192,"data":"  \"method\": \"unet_transformer\",\n"}
+,{"stream_name":"stdout","time":8.077629596,"data":"  \"motion_relink_learned_bonus\": 1.0,\n"}
+,{"stream_name":"stdout","time":8.077632883,"data":"  \"motion_relink_max_frame_nodes\": 2600,\n"}
+,{"stream_name":"stdout","time":8.077636225,"data":"  \"motion_relink_relaxed_um\": 10.0,\n"}
+,{"stream_name":"stdout","time":8.077639705,"data":"  \"motion_relink_tight_um\": 6.0,\n"}
+,{"stream_name":"stdout","time":8.077642918,"data":"  \"motion_relink_velocity_weight\": 0.5,\n"}
+,{"stream_name":"stdout","time":8.077646998,"data":"  \"output_division_geometry_filter\": false,\n"}
+,{"stream_name":"stdout","time":8.077667301,"data":"  \"output_edge_max_um\": 14.0,\n"}
+,{"stream_name":"stdout","time":8.077673586,"data":"  \"output_enforce_next_frame\": true,\n"}
+,{"stream_name":"stdout","time":8.07767823,"data":"  \"output_filter_short_tracks\": true,\n"}
+,{"stream_name":"stdout","time":8.077682518,"data":"  \"output_gap2_recovery\": true,\n"}
+,{"stream_name":"stdout","time":8.077686498,"data":"  \"output_gap_close\": true,\n"}
+,{"stream_name":"stdout","time":8.077689911,"data":"  \"output_keep_division_components\": true,\n"}
+,{"stream_name":"stdout","time":8.077699362,"data":"  \"output_linefit_smooth\": true,\n"}
+,{"stream_name":"stdout","time":8.07770326,"data":"  \"output_linefit_weight\": 0.8,\n"}
+,{"stream_name":"stdout","time":8.077706883,"data":"  \"output_linefit_window\": 2,\n"}
+,{"stream_name":"stdout","time":8.077710755,"data":"  \"output_min_track_len\": 6,\n"}
+,{"stream_name":"stdout","time":8.077714345,"data":"  \"output_motion_relink\": true,\n"}
+,{"stream_name":"stdout","time":8.077718298,"data":"  \"output_prune_isolated\": true,\n"}
+,{"stream_name":"stdout","time":8.077722519,"data":"  \"output_safe_divisions\": true,\n"}
+,{"stream_name":"stdout","time":8.077726209,"data":"  \"output_single_child_repair\": false,\n"}
+,{"stream_name":"stdout","time":8.07772987,"data":"  \"output_single_parent_repair\": true,\n"}
+,{"stream_name":"stdout","time":8.0777337,"data":"  \"primary_artifact_manifest\": \"/kaggle/input/datasets/pilkwang/biohub-tracking-support-pack-50ep-v1/ARTIFACT_MANIFEST.json\",\n"}
+,{"stream_name":"stdout","time":8.077760079,"data":"  \"safe_div_existing_child_max_um\": 10.0,\n"}
+,{"stream_name":"stdout","time":8.077765528,"data":"  \"safe_div_frame_frac_cap\": 0.0076,\n"}
+,{"stream_name":"stdout","time":8.077770519,"data":"  \"safe_div_global_frac_cap\": 0.00375,\n"}
+,{"stream_name":"stdout","time":8.077774967,"data":"  \"safe_div_max_um\": 7.0,\n"}
+,{"stream_name":"stdout","time":8.077779412,"data":"  \"safe_div_sister_max_um\": 12.0,\n"}
+,{"stream_name":"stdout","time":8.077783502,"data":"  \"short_track_rescue_max_mean_edge_dist_um\": 3.0,\n"}
+,{"stream_name":"stdout","time":8.077787059,"data":"  \"short_track_rescue_max_nodes_abs\": 120,\n"}
+,{"stream_name":"stdout","time":8.077790553,"data":"  \"short_track_rescue_max_nodes_frac\": 0.012,\n"}
+,{"stream_name":"stdout","time":8.077794194,"data":"  \"short_track_rescue_min_len\": 4,\n"}
+,{"stream_name":"stdout","time":8.077797895,"data":"  \"short_track_rescue_min_mean_edge_prob\": 0.88,\n"}
+,{"stream_name":"stdout","time":8.077801813,"data":"  \"short_track_rescue_trigger_removed_frac\": 0.1,\n"}
+,{"stream_name":"stdout","time":8.077805367,"data":"  \"slice\": \"\",\n"}
+,{"stream_name":"stdout","time":8.077808924,"data":"  \"target_artifact_slug\": \"biohub-tracking-support-pack-50ep-v1\",\n"}
+,{"stream_name":"stdout","time":8.077812863,"data":"  \"unet_batch_size\": 4,\n"}
+,{"stream_name":"stdout","time":8.077817202,"data":"  \"use_deepcenter_add_only_gate\": true,\n"}
+,{"stream_name":"stdout","time":8.077820667,"data":"  \"use_ilp\": true,\n"}
+,{"stream_name":"stdout","time":8.077824283,"data":"  \"weights\": \"weights/unet_transformer/split_0/edge_predictor_best.pth\"\n"}
+,{"stream_name":"stdout","time":8.077828212,"data":"}\n"}
+,{"stream_name":"stdout","time":8.313029979,"data":"ARTIFACTS: /kaggle/input/datasets/pilkwang/biohub-tracking-support-pack-50ep-v1\n"}
+,{"stream_name":"stdout","time":8.313057215,"data":"Has offline wheels: True\n"}
+,{"stream_name":"stdout","time":8.313062507,"data":"Artifact name: biohub-tracking-support-pack-400ep-snapshot-v1\n"}
+,{"stream_name":"stdout","time":8.313066989,"data":"Weight sha256: 12f6881ee3620a831697ca098ff8f48e687a24225f4e048b538deec3562fe771\n"}
+,{"stream_name":"stdout","time":8.31307084,"data":"Weight path: weights/unet_transformer/split_0/edge_predictor_best.pth\n"}
+,{"stream_name":"stdout","time":9.00736058,"data":"Installing missing packages from offline package dirs: ['polars']\n"}
+,{"stream_name":"stdout","time":9.007392317,"data":"Dependency resolver is disabled with --no-deps to avoid replacing Kaggle numpy/scipy in a live kernel.\n"}
+,{"stream_name":"stdout","time":9.00741407,"data":"Offline package dirs: ['/kaggle/input/datasets/pilkwang/biohub-tracking-support-pack-50ep-v1/wheels']\n"}
+,{"stream_name":"stdout","time":14.406152374,"data":"Offline dependency install succeeded.\n"}
+,{"stream_name":"stdout","time":14.406190886,"data":"Installing missing packages from offline package dirs: ['tracksdata', 'zarr', 'pyscipopt', 'geff', 'geff_spec', 'ilpy', 'imagecodecs', 'rustworkx', 'numcodecs', 'donfig', 'bidict']\n"}
+,{"stream_name":"stdout","time":14.406195591,"data":"Dependency resolver is disabled with --no-deps to avoid replacing Kaggle numpy/scipy in a live kernel.\n"}
+,{"stream_name":"stdout","time":14.406198966,"data":"Offline package dirs: ['/kaggle/input/datasets/pilkwang/biohub-tracking-support-pack-50ep-v1/wheels']\n"}
+,{"stream_name":"stdout","time":35.052673145,"data":"Offline dependency install succeeded.\n"}
+,{"stream_name":"stderr","time":41.905905956,"data":"/usr/local/lib/python3.12/dist-packages/dask/array/image.py:7: FutureWarning: `find_available_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":41.905938246,"data":"  from skimage.io import imread as sk_imread\n"}
+,{"stream_name":"stderr","time":41.90594442,"data":"/usr/lib/python3.12/importlib/__init__.py:90: FutureWarning: `reset_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":41.905949832,"data":"  return _bootstrap._gcd_import(name[level:], package, level)\n"}
+,{"stream_name":"stderr","time":41.905954277,"data":"\n"}
+,{"stream_name":"stderr","time":41.905958559,"data":"/usr/local/lib/python3.12/dist-packages/dask/array/image.py:7: FutureWarning: `find_available_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":41.905972228,"data":"  from skimage.io import imread as sk_imread\n"}
+,{"stream_name":"stderr","time":41.905975816,"data":"/usr/lib/python3.12/importlib/__init__.py:90: FutureWarning: `reset_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":41.905979477,"data":"  return _bootstrap._gcd_import(name[level:], package, level)\n"}
+,{"stream_name":"stdout","time":42.124546482,"data":"Required graph/Zarr/ILP packages import successfully.\n"}
+,{"stream_name":"stdout","time":42.124583126,"data":"Inference repo: /kaggle/working/tracking_repo\n"}
+,{"stream_name":"stdout","time":42.124587324,"data":"Weights: /kaggle/working/tracking_repo/weights/unet_transformer/split_0/edge_predictor_best.pth\n"}
+,{"stream_name":"stdout","time":42.907454689,"data":"Support repo Python manifest SHA256: 978b626d1fd1e7397435a437dfe68691defe1572fc3c20e61012d7c9b52ed029\n"}
+,{"stream_name":"stdout","time":42.907493261,"data":"Primary materialized SHA256: 12f6881ee3620a831697ca098ff8f48e687a24225f4e048b538deec3562fe771\n"}
+,{"stream_name":"stdout","time":42.9074978,"data":"DeepCenter materialized SHA256: 8040999a92f6b7bbd98fa8cf458141e045c0f9ad7c936bdb3b18e1f7edafe2a0\n"}
+,{"stream_name":"stdout","time":311.27474424,"data":"Secondary artifact: /kaggle/input/datasets/pilkwang/biohub-temporal-unet3d-seed314159-v1\n"}
+,{"stream_name":"stdout","time":311.27478772,"data":"Secondary weight: /kaggle/working/secondary_seed_weights/unet_transformer/split_0/edge_predictor_best.pth\n"}
+,{"stream_name":"stdout","time":311.274799275,"data":"Secondary SHA256: 9bac2fa0dadc4a6fc1899e0caf187f4b553e0a7cd90ba1261a68b35ffe9e305f\n"}
+,{"stream_name":"stdout","time":311.274802091,"data":"Secondary edge-logit weight: 0.15\n"}
+,{"stream_name":"stdout","time":311.274804609,"data":"Runtime integrity receipt: /kaggle/working/bidirectional_production_runtime_integrity.json\n"}
+,{"stream_name":"stdout","time":315.149934952,"data":"CUDA device: Tesla T4\n"}
+,{"stream_name":"stdout","time":315.14996563,"data":"TTA patch applied (400ep spatial D4-style)\n"}
+,{"stream_name":"stdout","time":315.149971604,"data":"Calibrated dual-seed runtime patch applied\n"}
+,{"stream_name":"stdout","time":315.149976538,"data":"Frozen frame retention guard applied at 0.90\n"}
+,{"stream_name":"stdout","time":315.149981369,"data":"Bidirectional harmonic-probability association fusion applied | weight= 0.5\n"}
+,{"stream_name":"stdout","time":315.149986018,"data":"Pre-ILP detector-coordinate manifest hook applied\n"}
+,{"stream_name":"stdout","time":315.14999056,"data":"Found 4 test videos\n"}
+,{"stream_name":"stdout","time":315.149995012,"data":"['44b6_0113de3b', '44b6_0b24845f', '6bba_05b6850b', '6bba_05db0fb1']\n"}
+,{"stream_name":"stdout","time":315.149999355,"data":"Launching 2 independent video shards on CUDA devices ['0', '1']\n"}
+,{"stream_name":"stdout","time":315.150004324,"data":"GPU shard 0: CUDA_VISIBLE_DEVICES=0 | /usr/bin/python3 scripts/predict_unet_transformer.py --data-dir /kaggle/input/competitions/biohub-cell-tracking-during-development/test --splits kaggle_test_splits_50ep.json --split 0 --weights weights/unet_transformer/split_0/edge_predictor_best.pth --unet-batch-size 4 --det-threshold 0.965 --ilp-edge-weight -1.0 --ilp-appearance-weight 0.0 --ilp-disappearance-weight 2.0 --ilp-division-weight 1.2 --use-ilp --method unet_transformer_gpu0 --slice 0::2\n"}
+,{"stream_name":"stdout","time":315.151467596,"data":"GPU shard 1: CUDA_VISIBLE_DEVICES=1 | /usr/bin/python3 scripts/predict_unet_transformer.py --data-dir /kaggle/input/competitions/biohub-cell-tracking-during-development/test --splits kaggle_test_splits_50ep.json --split 0 --weights weights/unet_transformer/split_0/edge_predictor_best.pth --unet-batch-size 4 --det-threshold 0.965 --ilp-edge-weight -1.0 --ilp-appearance-weight 0.0 --ilp-disappearance-weight 2.0 --ilp-division-weight 1.2 --use-ilp --method unet_transformer_gpu1 --slice 1::2\n"}
+,{"stream_name":"stderr","time":320.354343794,"data":"/usr/local/lib/python3.12/dist-packages/dask/array/image.py:7: FutureWarning: `find_available_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":320.354379665,"data":"  from skimage.io import imread as sk_imread\n"}
+,{"stream_name":"stderr","time":320.358864076,"data":"/usr/lib/python3.12/importlib/__init__.py:90: FutureWarning: `reset_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":320.358888139,"data":"  return _bootstrap._gcd_import(name[level:], package, level)\n"}
+,{"stream_name":"stderr","time":320.380581709,"data":"/usr/local/lib/python3.12/dist-packages/dask/array/image.py:7: FutureWarning: `find_available_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":320.380603524,"data":"  from skimage.io import imread as sk_imread\n"}
+,{"stream_name":"stderr","time":320.38543329,"data":"/usr/lib/python3.12/importlib/__init__.py:90: FutureWarning: `reset_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":320.385450817,"data":"  return _bootstrap._gcd_import(name[level:], package, level)\n"}
+,{"stream_name":"stderr","time":320.557659772,"data":"/usr/local/lib/python3.12/dist-packages/dask/array/image.py:7: FutureWarning: `find_available_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":320.557746743,"data":"  from skimage.io import imread as sk_imread\n"}
+,{"stream_name":"stderr","time":320.557756367,"data":"/usr/lib/python3.12/importlib/__init__.py:90: FutureWarning: `reset_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":320.557761498,"data":"  return _bootstrap._gcd_import(name[level:], package, level)\n"}
+,{"stream_name":"stderr","time":320.55776508,"data":"/usr/local/lib/python3.12/dist-packages/dask/array/image.py:7: FutureWarning: `find_available_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":320.557769268,"data":"  from skimage.io import imread as sk_imread\n"}
+,{"stream_name":"stderr","time":320.557773248,"data":"/usr/lib/python3.12/importlib/__init__.py:90: FutureWarning: `reset_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":320.557777323,"data":"  return _bootstrap._gcd_import(name[level:], package, level)\n"}
+,{"stream_name":"stderr","time":320.557780803,"data":"\n"}
+,{"stream_name":"stderr","time":320.557784429,"data":"/usr/local/lib/python3.12/dist-packages/dask/array/image.py:7: FutureWarning: `find_available_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":320.557789058,"data":"  from skimage.io import imread as sk_imread\n"}
+,{"stream_name":"stderr","time":320.557792398,"data":"/usr/lib/python3.12/importlib/__init__.py:90: FutureWarning: `reset_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":320.557796787,"data":"  return _bootstrap._gcd_import(name[level:], package, level)\n"}
+,{"stream_name":"stderr","time":320.557801947,"data":"/usr/local/lib/python3.12/dist-packages/dask/array/image.py:7: FutureWarning: `find_available_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":320.557806135,"data":"  from skimage.io import imread as sk_imread\n"}
+,{"stream_name":"stderr","time":320.557809497,"data":"/usr/lib/python3.12/importlib/__init__.py:90: FutureWarning: `reset_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":320.557822443,"data":"  return _bootstrap._gcd_import(name[level:], package, level)\n"}
+,{"stream_name":"stdout","time":321.094246909,"data":"Secondary model: /kaggle/working/secondary_seed_weights/unet_transformer/split_0/edge_predictor_best.pth | edge weight=0.150 | detection weight=0.800 | link mode=low_margin_consensus | temperature=1.000 | low-margin max=0.350 | edge threshold=0.480\n"}
+,{"stream_name":"stdout","time":321.094283272,"data":"Fold 0: 2 datasets | weights=weights/unet_transformer/split_0/edge_predictor_best.pth | device=cuda | window_size=2 | pool_kernel_um=3.0\n"}
+,{"stream_name":"stdout","time":321.095667549,"data":"Secondary model: /kaggle/working/secondary_seed_weights/unet_transformer/split_0/edge_predictor_best.pth | edge weight=0.150 | detection weight=0.800 | link mode=low_margin_consensus | temperature=1.000 | low-margin max=0.350 | edge threshold=0.480\n"}
+,{"stream_name":"stdout","time":321.095685979,"data":"Fold 0: 2 datasets | weights=weights/unet_transformer/split_0/edge_predictor_best.pth | device=cuda | window_size=2 | pool_kernel_um=3.0\n"}
+,{"stream_name":"stdout","time":321.296227997,"data":"Secondary model: /kaggle/working/secondary_seed_weights/unet_transformer/split_0/edge_predictor_best.pth | edge weight=0.150 | detection weight=0.800 | link mode=low_margin_consensus | temperature=1.000 | low-margin max=0.350 | edge threshold=0.480\n"}
+,{"stream_name":"stdout","time":321.296261922,"data":"Fold 0: 2 datasets | weights=weights/unet_transformer/split_0/edge_predictor_best.pth | device=cuda | window_size=2 | pool_kernel_um=3.0\n"}
+,{"stream_name":"stdout","time":321.296266914,"data":"Secondary model: /kaggle/working/secondary_seed_weights/unet_transformer/split_0/edge_predictor_best.pth | edge weight=0.150 | detection weight=0.800 | link mode=low_margin_consensus | temperature=1.000 | low-margin max=0.350 | edge threshold=0.480\n"}
+,{"stream_name":"stdout","time":321.29627193,"data":"Fold 0: 2 datasets | weights=weights/unet_transformer/split_0/edge_predictor_best.pth | device=cuda | window_size=2 | pool_kernel_um=3.0\n"}
+,{"stream_name":"stdout","time":323.87807167,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 387, \"dataset\": \"44b6_0b24845f\", \"frame\": 0, \"minimum_retention\": 0.9, \"primary_candidates\": 465, \"retention\": 0.832258064516129, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":323.879646541,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 391, \"dataset\": \"44b6_0b24845f\", \"frame\": 1, \"minimum_retention\": 0.9, \"primary_candidates\": 444, \"retention\": 0.8806306306306306, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":324.080878814,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 387, \"dataset\": \"44b6_0b24845f\", \"frame\": 0, \"minimum_retention\": 0.9, \"primary_candidates\": 465, \"retention\": 0.832258064516129, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":324.080919324,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 391, \"dataset\": \"44b6_0b24845f\", \"frame\": 1, \"minimum_retention\": 0.9, \"primary_candidates\": 444, \"retention\": 0.8806306306306306, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":328.568654975,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 333, \"dataset\": \"44b6_0b24845f\", \"frame\": 2, \"minimum_retention\": 0.9, \"primary_candidates\": 390, \"retention\": 0.8538461538461538, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":328.771486517,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 333, \"dataset\": \"44b6_0b24845f\", \"frame\": 2, \"minimum_retention\": 0.9, \"primary_candidates\": 390, \"retention\": 0.8538461538461538, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":330.434134817,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 362, \"dataset\": \"44b6_0b24845f\", \"frame\": 3, \"minimum_retention\": 0.9, \"primary_candidates\": 421, \"retention\": 0.8598574821852731, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":330.637368524,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 362, \"dataset\": \"44b6_0b24845f\", \"frame\": 3, \"minimum_retention\": 0.9, \"primary_candidates\": 421, \"retention\": 0.8598574821852731, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":332.304076851,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 341, \"dataset\": \"44b6_0b24845f\", \"frame\": 4, \"minimum_retention\": 0.9, \"primary_candidates\": 404, \"retention\": 0.844059405940594, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":332.506777964,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 341, \"dataset\": \"44b6_0b24845f\", \"frame\": 4, \"minimum_retention\": 0.9, \"primary_candidates\": 404, \"retention\": 0.844059405940594, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":334.201319726,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 326, \"dataset\": \"44b6_0b24845f\", \"frame\": 5, \"minimum_retention\": 0.9, \"primary_candidates\": 383, \"retention\": 0.8511749347258486, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":334.404061471,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 326, \"dataset\": \"44b6_0b24845f\", \"frame\": 5, \"minimum_retention\": 0.9, \"primary_candidates\": 383, \"retention\": 0.8511749347258486, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":336.059978059,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 333, \"dataset\": \"44b6_0b24845f\", \"frame\": 6, \"minimum_retention\": 0.9, \"primary_candidates\": 403, \"retention\": 0.826302729528536, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":336.26357095,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 333, \"dataset\": \"44b6_0b24845f\", \"frame\": 6, \"minimum_retention\": 0.9, \"primary_candidates\": 403, \"retention\": 0.826302729528536, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":337.972684448,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 309, \"dataset\": \"44b6_0b24845f\", \"frame\": 7, \"minimum_retention\": 0.9, \"primary_candidates\": 390, \"retention\": 0.7923076923076923, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":338.17541962,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 309, \"dataset\": \"44b6_0b24845f\", \"frame\": 7, \"minimum_retention\": 0.9, \"primary_candidates\": 390, \"retention\": 0.7923076923076923, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":339.905955782,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 378, \"dataset\": \"44b6_0b24845f\", \"frame\": 8, \"minimum_retention\": 0.9, \"primary_candidates\": 443, \"retention\": 0.8532731376975169, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":340.108468664,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 378, \"dataset\": \"44b6_0b24845f\", \"frame\": 8, \"minimum_retention\": 0.9, \"primary_candidates\": 443, \"retention\": 0.8532731376975169, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":341.795770222,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 362, \"dataset\": \"44b6_0b24845f\", \"frame\": 9, \"minimum_retention\": 0.9, \"primary_candidates\": 429, \"retention\": 0.8438228438228438, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":342.009728767,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 362, \"dataset\": \"44b6_0b24845f\", \"frame\": 9, \"minimum_retention\": 0.9, \"primary_candidates\": 429, \"retention\": 0.8438228438228438, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":343.718164093,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 331, \"dataset\": \"44b6_0b24845f\", \"frame\": 10, \"minimum_retention\": 0.9, \"primary_candidates\": 419, \"retention\": 0.7899761336515513, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":343.92094735,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 331, \"dataset\": \"44b6_0b24845f\", \"frame\": 10, \"minimum_retention\": 0.9, \"primary_candidates\": 419, \"retention\": 0.7899761336515513, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":345.674788737,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 376, \"dataset\": \"44b6_0b24845f\", \"frame\": 11, \"minimum_retention\": 0.9, \"primary_candidates\": 441, \"retention\": 0.8526077097505669, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":345.878067479,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 376, \"dataset\": \"44b6_0b24845f\", \"frame\": 11, \"minimum_retention\": 0.9, \"primary_candidates\": 441, \"retention\": 0.8526077097505669, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":347.574876546,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 304, \"dataset\": \"44b6_0b24845f\", \"frame\": 12, \"minimum_retention\": 0.9, \"primary_candidates\": 361, \"retention\": 0.8421052631578947, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":347.778121417,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 304, \"dataset\": \"44b6_0b24845f\", \"frame\": 12, \"minimum_retention\": 0.9, \"primary_candidates\": 361, \"retention\": 0.8421052631578947, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":349.507517971,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 314, \"dataset\": \"44b6_0b24845f\", \"frame\": 13, \"minimum_retention\": 0.9, \"primary_candidates\": 382, \"retention\": 0.8219895287958116, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":349.710255665,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 314, \"dataset\": \"44b6_0b24845f\", \"frame\": 13, \"minimum_retention\": 0.9, \"primary_candidates\": 382, \"retention\": 0.8219895287958116, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":351.436229144,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 330, \"dataset\": \"44b6_0b24845f\", \"frame\": 14, \"minimum_retention\": 0.9, \"primary_candidates\": 378, \"retention\": 0.873015873015873, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":351.638978451,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 330, \"dataset\": \"44b6_0b24845f\", \"frame\": 14, \"minimum_retention\": 0.9, \"primary_candidates\": 378, \"retention\": 0.873015873015873, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":362.915209171,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 285, \"dataset\": \"44b6_0b24845f\", \"frame\": 20, \"minimum_retention\": 0.9, \"primary_candidates\": 317, \"retention\": 0.8990536277602523, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":363.117525727,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 285, \"dataset\": \"44b6_0b24845f\", \"frame\": 20, \"minimum_retention\": 0.9, \"primary_candidates\": 317, \"retention\": 0.8990536277602523, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":364.88582324,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 265, \"dataset\": \"44b6_0b24845f\", \"frame\": 21, \"minimum_retention\": 0.9, \"primary_candidates\": 325, \"retention\": 0.8153846153846154, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":365.088503972,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 265, \"dataset\": \"44b6_0b24845f\", \"frame\": 21, \"minimum_retention\": 0.9, \"primary_candidates\": 325, \"retention\": 0.8153846153846154, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":366.794466975,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 286, \"dataset\": \"44b6_0b24845f\", \"frame\": 22, \"minimum_retention\": 0.9, \"primary_candidates\": 326, \"retention\": 0.8773006134969326, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":366.997235621,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 286, \"dataset\": \"44b6_0b24845f\", \"frame\": 22, \"minimum_retention\": 0.9, \"primary_candidates\": 326, \"retention\": 0.8773006134969326, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":370.70606373,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 261, \"dataset\": \"44b6_0b24845f\", \"frame\": 24, \"minimum_retention\": 0.9, \"primary_candidates\": 306, \"retention\": 0.8529411764705882, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":370.908829052,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 261, \"dataset\": \"44b6_0b24845f\", \"frame\": 24, \"minimum_retention\": 0.9, \"primary_candidates\": 306, \"retention\": 0.8529411764705882, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":374.622381006,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 273, \"dataset\": \"44b6_0b24845f\", \"frame\": 26, \"minimum_retention\": 0.9, \"primary_candidates\": 309, \"retention\": 0.883495145631068, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":374.842422613,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 273, \"dataset\": \"44b6_0b24845f\", \"frame\": 26, \"minimum_retention\": 0.9, \"primary_candidates\": 309, \"retention\": 0.883495145631068, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":376.562409734,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 258, \"dataset\": \"44b6_0b24845f\", \"frame\": 27, \"minimum_retention\": 0.9, \"primary_candidates\": 302, \"retention\": 0.8543046357615894, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":376.765485921,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 258, \"dataset\": \"44b6_0b24845f\", \"frame\": 27, \"minimum_retention\": 0.9, \"primary_candidates\": 302, \"retention\": 0.8543046357615894, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":386.386521164,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 249, \"dataset\": \"44b6_0b24845f\", \"frame\": 32, \"minimum_retention\": 0.9, \"primary_candidates\": 293, \"retention\": 0.8498293515358362, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":386.58956189,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 249, \"dataset\": \"44b6_0b24845f\", \"frame\": 32, \"minimum_retention\": 0.9, \"primary_candidates\": 293, \"retention\": 0.8498293515358362, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":388.349860111,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 234, \"dataset\": \"44b6_0b24845f\", \"frame\": 33, \"minimum_retention\": 0.9, \"primary_candidates\": 276, \"retention\": 0.8478260869565217, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":388.552911732,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 234, \"dataset\": \"44b6_0b24845f\", \"frame\": 33, \"minimum_retention\": 0.9, \"primary_candidates\": 276, \"retention\": 0.8478260869565217, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":416.621001235,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 264, \"dataset\": \"44b6_0b24845f\", \"frame\": 47, \"minimum_retention\": 0.9, \"primary_candidates\": 307, \"retention\": 0.8599348534201955, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":416.831182176,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 264, \"dataset\": \"44b6_0b24845f\", \"frame\": 47, \"minimum_retention\": 0.9, \"primary_candidates\": 307, \"retention\": 0.8599348534201955, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":422.86334209,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 253, \"dataset\": \"44b6_0b24845f\", \"frame\": 50, \"minimum_retention\": 0.9, \"primary_candidates\": 285, \"retention\": 0.887719298245614, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":423.065813334,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 253, \"dataset\": \"44b6_0b24845f\", \"frame\": 50, \"minimum_retention\": 0.9, \"primary_candidates\": 285, \"retention\": 0.887719298245614, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":424.951555317,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 321, \"dataset\": \"44b6_0b24845f\", \"frame\": 51, \"minimum_retention\": 0.9, \"primary_candidates\": 361, \"retention\": 0.889196675900277, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":425.154138848,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 321, \"dataset\": \"44b6_0b24845f\", \"frame\": 51, \"minimum_retention\": 0.9, \"primary_candidates\": 361, \"retention\": 0.889196675900277, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":429.115885018,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 305, \"dataset\": \"44b6_0b24845f\", \"frame\": 53, \"minimum_retention\": 0.9, \"primary_candidates\": 342, \"retention\": 0.8918128654970761, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":429.319025213,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 305, \"dataset\": \"44b6_0b24845f\", \"frame\": 53, \"minimum_retention\": 0.9, \"primary_candidates\": 342, \"retention\": 0.8918128654970761, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":431.215401678,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 321, \"dataset\": \"44b6_0b24845f\", \"frame\": 54, \"minimum_retention\": 0.9, \"primary_candidates\": 362, \"retention\": 0.8867403314917127, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":431.418479218,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 321, \"dataset\": \"44b6_0b24845f\", \"frame\": 54, \"minimum_retention\": 0.9, \"primary_candidates\": 362, \"retention\": 0.8867403314917127, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":439.787453734,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 263, \"dataset\": \"44b6_0b24845f\", \"frame\": 58, \"minimum_retention\": 0.9, \"primary_candidates\": 312, \"retention\": 0.842948717948718, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":439.99069164,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 263, \"dataset\": \"44b6_0b24845f\", \"frame\": 58, \"minimum_retention\": 0.9, \"primary_candidates\": 312, \"retention\": 0.842948717948718, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":441.903076069,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 303, \"dataset\": \"44b6_0b24845f\", \"frame\": 59, \"minimum_retention\": 0.9, \"primary_candidates\": 346, \"retention\": 0.8757225433526011, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":442.106071632,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 303, \"dataset\": \"44b6_0b24845f\", \"frame\": 59, \"minimum_retention\": 0.9, \"primary_candidates\": 346, \"retention\": 0.8757225433526011, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":444.053991634,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 335, \"dataset\": \"44b6_0b24845f\", \"frame\": 60, \"minimum_retention\": 0.9, \"primary_candidates\": 393, \"retention\": 0.8524173027989822, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":444.256939914,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 335, \"dataset\": \"44b6_0b24845f\", \"frame\": 60, \"minimum_retention\": 0.9, \"primary_candidates\": 393, \"retention\": 0.8524173027989822, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":446.219919215,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 275, \"dataset\": \"44b6_0b24845f\", \"frame\": 61, \"minimum_retention\": 0.9, \"primary_candidates\": 333, \"retention\": 0.8258258258258259, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":446.42286308,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 275, \"dataset\": \"44b6_0b24845f\", \"frame\": 61, \"minimum_retention\": 0.9, \"primary_candidates\": 333, \"retention\": 0.8258258258258259, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":448.394163705,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 298, \"dataset\": \"44b6_0b24845f\", \"frame\": 62, \"minimum_retention\": 0.9, \"primary_candidates\": 345, \"retention\": 0.863768115942029, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":448.615540646,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 298, \"dataset\": \"44b6_0b24845f\", \"frame\": 62, \"minimum_retention\": 0.9, \"primary_candidates\": 345, \"retention\": 0.863768115942029, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":452.734548875,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 295, \"dataset\": \"44b6_0b24845f\", \"frame\": 64, \"minimum_retention\": 0.9, \"primary_candidates\": 344, \"retention\": 0.8575581395348837, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":452.937381632,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 295, \"dataset\": \"44b6_0b24845f\", \"frame\": 64, \"minimum_retention\": 0.9, \"primary_candidates\": 344, \"retention\": 0.8575581395348837, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":454.944347518,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 335, \"dataset\": \"44b6_0b24845f\", \"frame\": 65, \"minimum_retention\": 0.9, \"primary_candidates\": 378, \"retention\": 0.8862433862433863, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":455.146983896,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 335, \"dataset\": \"44b6_0b24845f\", \"frame\": 65, \"minimum_retention\": 0.9, \"primary_candidates\": 378, \"retention\": 0.8862433862433863, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":457.138530284,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 324, \"dataset\": \"44b6_0b24845f\", \"frame\": 66, \"minimum_retention\": 0.9, \"primary_candidates\": 375, \"retention\": 0.864, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":457.341196466,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 324, \"dataset\": \"44b6_0b24845f\", \"frame\": 66, \"minimum_retention\": 0.9, \"primary_candidates\": 375, \"retention\": 0.864, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":465.855286567,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 260, \"dataset\": \"44b6_0b24845f\", \"frame\": 70, \"minimum_retention\": 0.9, \"primary_candidates\": 305, \"retention\": 0.8524590163934426, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":466.057418761,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 260, \"dataset\": \"44b6_0b24845f\", \"frame\": 70, \"minimum_retention\": 0.9, \"primary_candidates\": 305, \"retention\": 0.8524590163934426, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":472.262261259,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 197, \"dataset\": \"44b6_0b24845f\", \"frame\": 73, \"minimum_retention\": 0.9, \"primary_candidates\": 262, \"retention\": 0.7519083969465649, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":472.465351787,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 197, \"dataset\": \"44b6_0b24845f\", \"frame\": 73, \"minimum_retention\": 0.9, \"primary_candidates\": 262, \"retention\": 0.7519083969465649, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":474.367919461,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 224, \"dataset\": \"44b6_0b24845f\", \"frame\": 74, \"minimum_retention\": 0.9, \"primary_candidates\": 291, \"retention\": 0.7697594501718213, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":474.570776903,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 224, \"dataset\": \"44b6_0b24845f\", \"frame\": 74, \"minimum_retention\": 0.9, \"primary_candidates\": 291, \"retention\": 0.7697594501718213, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":476.467261552,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 325, \"dataset\": \"44b6_0b24845f\", \"frame\": 75, \"minimum_retention\": 0.9, \"primary_candidates\": 374, \"retention\": 0.8689839572192514, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":476.670067165,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 325, \"dataset\": \"44b6_0b24845f\", \"frame\": 75, \"minimum_retention\": 0.9, \"primary_candidates\": 374, \"retention\": 0.8689839572192514, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":478.578756442,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 321, \"dataset\": \"44b6_0b24845f\", \"frame\": 76, \"minimum_retention\": 0.9, \"primary_candidates\": 379, \"retention\": 0.8469656992084432, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":478.793570086,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 321, \"dataset\": \"44b6_0b24845f\", \"frame\": 76, \"minimum_retention\": 0.9, \"primary_candidates\": 379, \"retention\": 0.8469656992084432, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":480.688469854,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 243, \"dataset\": \"44b6_0b24845f\", \"frame\": 77, \"minimum_retention\": 0.9, \"primary_candidates\": 331, \"retention\": 0.7341389728096677, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":480.893093519,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 243, \"dataset\": \"44b6_0b24845f\", \"frame\": 77, \"minimum_retention\": 0.9, \"primary_candidates\": 331, \"retention\": 0.7341389728096677, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":482.826455622,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 284, \"dataset\": \"44b6_0b24845f\", \"frame\": 78, \"minimum_retention\": 0.9, \"primary_candidates\": 392, \"retention\": 0.7244897959183674, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":483.029419522,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 284, \"dataset\": \"44b6_0b24845f\", \"frame\": 78, \"minimum_retention\": 0.9, \"primary_candidates\": 392, \"retention\": 0.7244897959183674, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":484.926659145,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 298, \"dataset\": \"44b6_0b24845f\", \"frame\": 79, \"minimum_retention\": 0.9, \"primary_candidates\": 424, \"retention\": 0.7028301886792453, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":485.129492017,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 298, \"dataset\": \"44b6_0b24845f\", \"frame\": 79, \"minimum_retention\": 0.9, \"primary_candidates\": 424, \"retention\": 0.7028301886792453, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":487.045133879,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 291, \"dataset\": \"44b6_0b24845f\", \"frame\": 80, \"minimum_retention\": 0.9, \"primary_candidates\": 388, \"retention\": 0.75, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":487.248427943,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 291, \"dataset\": \"44b6_0b24845f\", \"frame\": 80, \"minimum_retention\": 0.9, \"primary_candidates\": 388, \"retention\": 0.75, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":489.145049381,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 294, \"dataset\": \"44b6_0b24845f\", \"frame\": 81, \"minimum_retention\": 0.9, \"primary_candidates\": 382, \"retention\": 0.7696335078534031, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":489.348092282,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 294, \"dataset\": \"44b6_0b24845f\", \"frame\": 81, \"minimum_retention\": 0.9, \"primary_candidates\": 382, \"retention\": 0.7696335078534031, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":491.236125641,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 277, \"dataset\": \"44b6_0b24845f\", \"frame\": 82, \"minimum_retention\": 0.9, \"primary_candidates\": 385, \"retention\": 0.7194805194805195, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":491.439300988,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 277, \"dataset\": \"44b6_0b24845f\", \"frame\": 82, \"minimum_retention\": 0.9, \"primary_candidates\": 385, \"retention\": 0.7194805194805195, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":493.383594871,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 268, \"dataset\": \"44b6_0b24845f\", \"frame\": 83, \"minimum_retention\": 0.9, \"primary_candidates\": 379, \"retention\": 0.7071240105540897, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":493.586864424,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 268, \"dataset\": \"44b6_0b24845f\", \"frame\": 83, \"minimum_retention\": 0.9, \"primary_candidates\": 379, \"retention\": 0.7071240105540897, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":495.483415945,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 287, \"dataset\": \"44b6_0b24845f\", \"frame\": 84, \"minimum_retention\": 0.9, \"primary_candidates\": 361, \"retention\": 0.7950138504155124, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":495.686060368,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 287, \"dataset\": \"44b6_0b24845f\", \"frame\": 84, \"minimum_retention\": 0.9, \"primary_candidates\": 361, \"retention\": 0.7950138504155124, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":497.608784476,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 198, \"dataset\": \"44b6_0b24845f\", \"frame\": 85, \"minimum_retention\": 0.9, \"primary_candidates\": 294, \"retention\": 0.673469387755102, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":497.811486178,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 198, \"dataset\": \"44b6_0b24845f\", \"frame\": 85, \"minimum_retention\": 0.9, \"primary_candidates\": 294, \"retention\": 0.673469387755102, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":499.697138543,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 169, \"dataset\": \"44b6_0b24845f\", \"frame\": 86, \"minimum_retention\": 0.9, \"primary_candidates\": 282, \"retention\": 0.599290780141844, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":499.900078461,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 169, \"dataset\": \"44b6_0b24845f\", \"frame\": 86, \"minimum_retention\": 0.9, \"primary_candidates\": 282, \"retention\": 0.599290780141844, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":501.767681943,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 232, \"dataset\": \"44b6_0b24845f\", \"frame\": 87, \"minimum_retention\": 0.9, \"primary_candidates\": 323, \"retention\": 0.718266253869969, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":501.970307337,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 232, \"dataset\": \"44b6_0b24845f\", \"frame\": 87, \"minimum_retention\": 0.9, \"primary_candidates\": 323, \"retention\": 0.718266253869969, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":503.900650346,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 287, \"dataset\": \"44b6_0b24845f\", \"frame\": 88, \"minimum_retention\": 0.9, \"primary_candidates\": 363, \"retention\": 0.790633608815427, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":504.103391969,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 287, \"dataset\": \"44b6_0b24845f\", \"frame\": 88, \"minimum_retention\": 0.9, \"primary_candidates\": 363, \"retention\": 0.790633608815427, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":505.994084572,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 219, \"dataset\": \"44b6_0b24845f\", \"frame\": 89, \"minimum_retention\": 0.9, \"primary_candidates\": 322, \"retention\": 0.6801242236024845, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":506.196644476,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 219, \"dataset\": \"44b6_0b24845f\", \"frame\": 89, \"minimum_retention\": 0.9, \"primary_candidates\": 322, \"retention\": 0.6801242236024845, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":508.085911862,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 175, \"dataset\": \"44b6_0b24845f\", \"frame\": 90, \"minimum_retention\": 0.9, \"primary_candidates\": 269, \"retention\": 0.6505576208178439, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":508.288522809,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 175, \"dataset\": \"44b6_0b24845f\", \"frame\": 90, \"minimum_retention\": 0.9, \"primary_candidates\": 269, \"retention\": 0.6505576208178439, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":510.172347224,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 136, \"dataset\": \"44b6_0b24845f\", \"frame\": 91, \"minimum_retention\": 0.9, \"primary_candidates\": 237, \"retention\": 0.5738396624472574, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":510.388257586,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 136, \"dataset\": \"44b6_0b24845f\", \"frame\": 91, \"minimum_retention\": 0.9, \"primary_candidates\": 237, \"retention\": 0.5738396624472574, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":512.287977914,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 151, \"dataset\": \"44b6_0b24845f\", \"frame\": 92, \"minimum_retention\": 0.9, \"primary_candidates\": 286, \"retention\": 0.527972027972028, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":512.490425698,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 151, \"dataset\": \"44b6_0b24845f\", \"frame\": 92, \"minimum_retention\": 0.9, \"primary_candidates\": 286, \"retention\": 0.527972027972028, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":514.374600798,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 133, \"dataset\": \"44b6_0b24845f\", \"frame\": 93, \"minimum_retention\": 0.9, \"primary_candidates\": 253, \"retention\": 0.525691699604743, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":514.577893227,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 133, \"dataset\": \"44b6_0b24845f\", \"frame\": 93, \"minimum_retention\": 0.9, \"primary_candidates\": 253, \"retention\": 0.525691699604743, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":516.462954149,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 168, \"dataset\": \"44b6_0b24845f\", \"frame\": 94, \"minimum_retention\": 0.9, \"primary_candidates\": 290, \"retention\": 0.5793103448275863, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":516.665854855,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 168, \"dataset\": \"44b6_0b24845f\", \"frame\": 94, \"minimum_retention\": 0.9, \"primary_candidates\": 290, \"retention\": 0.5793103448275863, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":518.567728796,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 140, \"dataset\": \"44b6_0b24845f\", \"frame\": 95, \"minimum_retention\": 0.9, \"primary_candidates\": 309, \"retention\": 0.45307443365695793, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":518.771005996,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 140, \"dataset\": \"44b6_0b24845f\", \"frame\": 95, \"minimum_retention\": 0.9, \"primary_candidates\": 309, \"retention\": 0.45307443365695793, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":520.678450992,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 124, \"dataset\": \"44b6_0b24845f\", \"frame\": 96, \"minimum_retention\": 0.9, \"primary_candidates\": 273, \"retention\": 0.4542124542124542, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":520.881651912,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 124, \"dataset\": \"44b6_0b24845f\", \"frame\": 96, \"minimum_retention\": 0.9, \"primary_candidates\": 273, \"retention\": 0.4542124542124542, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":522.793376496,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 181, \"dataset\": \"44b6_0b24845f\", \"frame\": 97, \"minimum_retention\": 0.9, \"primary_candidates\": 328, \"retention\": 0.551829268292683, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":522.995583762,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 181, \"dataset\": \"44b6_0b24845f\", \"frame\": 97, \"minimum_retention\": 0.9, \"primary_candidates\": 328, \"retention\": 0.551829268292683, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":524.901518955,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 153, \"dataset\": \"44b6_0b24845f\", \"frame\": 98, \"minimum_retention\": 0.9, \"primary_candidates\": 295, \"retention\": 0.5186440677966102, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":525.103904295,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 153, \"dataset\": \"44b6_0b24845f\", \"frame\": 98, \"minimum_retention\": 0.9, \"primary_candidates\": 295, \"retention\": 0.5186440677966102, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":527.015391348,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 111, \"dataset\": \"44b6_0b24845f\", \"frame\": 99, \"minimum_retention\": 0.9, \"primary_candidates\": 224, \"retention\": 0.4955357142857143, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":527.217809958,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 111, \"dataset\": \"44b6_0b24845f\", \"frame\": 99, \"minimum_retention\": 0.9, \"primary_candidates\": 224, \"retention\": 0.4955357142857143, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":661.548043962,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 66, \"dataset\": \"6bba_05b6850b\", \"frame\": 43, \"minimum_retention\": 0.9, \"primary_candidates\": 74, \"retention\": 0.8918918918918919, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":661.772282522,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 66, \"dataset\": \"6bba_05b6850b\", \"frame\": 43, \"minimum_retention\": 0.9, \"primary_candidates\": 74, \"retention\": 0.8918918918918919, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":794.586758751,"data":"Saved 2 predictions to /kaggle/working/tracking_repo/predictions/unknown/unet_transformer_gpu0/split_0\n"}
+,{"stream_name":"stdout","time":794.806834722,"data":"Saved 2 predictions to /kaggle/working/tracking_repo/predictions/unknown/unet_transformer_gpu0/split_0\n"}
+,{"stream_name":"stdout","time":852.540544039,"data":"Saved 2 predictions to /kaggle/working/tracking_repo/predictions/unknown/unet_transformer_gpu1/split_0\n"}
+,{"stream_name":"stdout","time":852.757314561,"data":"Saved 2 predictions to /kaggle/working/tracking_repo/predictions/unknown/unet_transformer_gpu1/split_0\n"}
+,{"stream_name":"stdout","time":855.230861931,"data":"Merged 4 prediction graphs into /kaggle/working/tracking_repo/predictions/unknown/unet_transformer/split_0\n"}
+,{"stream_name":"stdout","time":855.230899142,"data":"Prediction completed in 9.00 minutes\n"}
+,{"stream_name":"stdout","time":1139.877596415,"data":"Trying DeepCenter add-only gate checkpoint: /kaggle/input/datasets/pilkwang/biohub-deepcenter-unet3d-center-prior-v1/weights/full_frame_center/best.pt\n"}
+,{"stream_name":"stdout","time":1140.125112427,"data":"Skipping incompatible DeepCenter checkpoint: /kaggle/input/datasets/pilkwang/biohub-deepcenter-unet3d-center-prior-v1/weights/full_frame_center/best.pt | ValueError expected DeepCenter epoch 500, got 2\n"}
+,{"stream_name":"stdout","time":1140.125154817,"data":"Trying DeepCenter add-only gate checkpoint: /kaggle/input/datasets/pilkwang/biohub-deepcenter-unet3d-center-prior-v1/weights/full_frame_center/checkpoint_last.pt\n"}
+,{"stream_name":"stdout","time":1140.539767783,"data":"Loaded DeepCenter add-only gate checkpoint: /kaggle/input/datasets/pilkwang/biohub-deepcenter-unet3d-center-prior-v1/weights/full_frame_center/checkpoint_last.pt\n"}
+,{"stream_name":"stdout","time":1140.539801512,"data":"DeepCenter checkpoint epoch: 500 best_score: -0.04500306242456039\n"}
+,{"stream_name":"stdout","time":1140.53980636,"data":"Found 4 prediction graphs\n"}
+,{"stream_name":"stdout","time":1160.80562059,"data":"  [44b6_0113de3b] after edge-filter+motion-relink: 25648 nodes, 24761 edges\n"}
+,{"stream_name":"stdout","time":1164.060958495,"data":"  [44b6_0113de3b] after gap-closing (single-frame + gap2): 25707 nodes, 24868 edges\n"}
+,{"stream_name":"stdout","time":1164.987615655,"data":"  [44b6_0113de3b] after safe-division repair: 25707 nodes, 24949 edges (geometric_candidates=98, deepcenter_rejected=0, post_veto_candidates=98, added=81, cap_skipped=0, mutual_nn_rejected=12, divergence_rejected=224)\n"}
+,{"stream_name":"stdout","time":1164.987656327,"data":"  [44b6_0113de3b] after division-geometry-filter+prune-isolated: 25700 nodes, 24949 edges\n"}
+,{"stream_name":"stdout","time":1164.987661235,"data":"  [44b6_0113de3b] after short-track filtering: 25420 nodes, 24733 edges (components_removed=64)\n"}
+,{"stream_name":"stdout","time":1170.064309328,"data":"  [44b6_0113de3b] FINAL: 25420 nodes, 24733 edges\n"}
+,{"stream_name":"stdout","time":1182.723616937,"data":"  [44b6_0b24845f] after edge-filter+motion-relink: 19613 nodes, 17663 edges\n"}
+,{"stream_name":"stdout","time":1192.06768462,"data":"  [44b6_0b24845f] after gap-closing (single-frame + gap2): 19942 nodes, 18262 edges\n"}
+,{"stream_name":"stdout","time":1192.876987891,"data":"  [44b6_0b24845f] after safe-division repair: 19942 nodes, 18323 edges (geometric_candidates=76, deepcenter_rejected=0, post_veto_candidates=76, added=61, cap_skipped=0, mutual_nn_rejected=6, divergence_rejected=272)\n"}
+,{"stream_name":"stdout","time":1192.877025687,"data":"  [44b6_0b24845f] after division-geometry-filter+prune-isolated: 19931 nodes, 18323 edges\n"}
+,{"stream_name":"stdout","time":1192.877030397,"data":"  [44b6_0b24845f] after short-track filtering: 17895 nodes, 16757 edges (components_removed=470)\n"}
+,{"stream_name":"stdout","time":1196.390884044,"data":"  [44b6_0b24845f] FINAL: 17895 nodes, 16757 edges\n"}
+,{"stream_name":"stdout","time":1198.008039453,"data":"  [6bba_05b6850b] after edge-filter+motion-relink: 6075 nodes, 5815 edges\n"}
+,{"stream_name":"stdout","time":1198.865585153,"data":"  [6bba_05b6850b] after gap-closing (single-frame + gap2): 6099 nodes, 5859 edges\n"}
+,{"stream_name":"stdout","time":1198.865634693,"data":"  [6bba_05b6850b] after safe-division repair: 6099 nodes, 5867 edges (geometric_candidates=8, deepcenter_rejected=0, post_veto_candidates=8, added=8, cap_skipped=0, mutual_nn_rejected=3, divergence_rejected=28)\n"}
+,{"stream_name":"stdout","time":1198.865644631,"data":"  [6bba_05b6850b] after division-geometry-filter+prune-isolated: 6099 nodes, 5867 edges\n"}
+,{"stream_name":"stdout","time":1198.865650237,"data":"  [6bba_05b6850b] after short-track filtering: 5940 nodes, 5745 edges (components_removed=37)\n"}
+,{"stream_name":"stdout","time":1200.217784387,"data":"  [6bba_05b6850b] FINAL: 5940 nodes, 5745 edges\n"}
+,{"stream_name":"stdout","time":1347.187596611,"data":"  [6bba_05db0fb1] after edge-filter+motion-relink: 69791 nodes, 67004 edges\n"}
+,{"stream_name":"stdout","time":1358.029489085,"data":"  [6bba_05db0fb1] after gap-closing (single-frame + gap2): 70215 nodes, 67791 edges\n"}
+,{"stream_name":"stdout","time":1361.285421451,"data":"  [6bba_05db0fb1] after safe-division repair: 70215 nodes, 67946 edges (geometric_candidates=172, deepcenter_rejected=0, post_veto_candidates=172, added=155, cap_skipped=0, mutual_nn_rejected=76, divergence_rejected=1089)\n"}
+,{"stream_name":"stdout","time":1361.285497353,"data":"  [6bba_05db0fb1] after division-geometry-filter+prune-isolated: 70189 nodes, 67946 edges\n"}
+,{"stream_name":"stdout","time":1361.584182829,"data":"  [6bba_05db0fb1] after short-track filtering: 69284 nodes, 67254 edges (components_removed=213)\n"}
+,{"stream_name":"stdout","time":1375.303995867,"data":"  [6bba_05db0fb1] FINAL: 69284 nodes, 67254 edges\n"}
+,{"stream_name":"stdout","time":1375.909139128,"data":"Wrote /kaggle/working/submission.csv with 233,028 rows\n"}
+,{"stream_name":"stdout","time":1375.909165291,"data":"Node rows: 118,539 | edge rows: 114,489\n"}
+,{"stream_name":"stdout","time":1375.909172774,"data":"Wrote /kaggle/working/run_stats.csv\n"}
+,{"stream_name":"stdout","time":1376.574785547,"data":"{\n"}
+,{"stream_name":"stdout","time":1376.574817851,"data":"  \"configuration\": {\n"}
+,{"stream_name":"stdout","time":1376.574827053,"data":"    \"bidirectional_primary_weight\": 0.3,\n"}
+,{"stream_name":"stdout","time":1376.574830948,"data":"    \"deepcenter_gap_confirm_min_span_um\": 8.5,\n"}
+,{"stream_name":"stdout","time":1376.574834212,"data":"    \"deepcenter_gap_threshold\": 0.25,\n"}
+,{"stream_name":"stdout","time":1376.574837312,"data":"    \"detector_threshold\": 0.96875,\n"}
+,{"stream_name":"stdout","time":1376.574840422,"data":"    \"edge_candidate_threshold\": 0.48,\n"}
+,{"stream_name":"stdout","time":1376.574843553,"data":"    \"fallback_scope\": \"individual_frame\",\n"}
+,{"stream_name":"stdout","time":1376.574846712,"data":"    \"gap_close_um\": 5.8,\n"}
+,{"stream_name":"stdout","time":1376.57484963,"data":"    \"ilp_appearance_weight\": 0.0,\n"}
+,{"stream_name":"stdout","time":1376.574852616,"data":"    \"ilp_disappearance_weight\": 1.5,\n"}
+,{"stream_name":"stdout","time":1376.574855684,"data":"    \"minimum_candidate_retention\": 0.9,\n"}
+,{"stream_name":"stdout","time":1376.574882548,"data":"    \"secondary_detection_weight\": 0.475,\n"}
+,{"stream_name":"stdout","time":1376.574888247,"data":"    \"secondary_edge_weight\": 0.15,\n"}
+,{"stream_name":"stdout","time":1376.574892852,"data":"    \"secondary_link_mode\": \"low_margin_consensus\",\n"}
+,{"stream_name":"stdout","time":1376.57489785,"data":"    \"secondary_low_margin_max\": 0.35\n"}
+,{"stream_name":"stdout","time":1376.574902118,"data":"  },\n"}
+,{"stream_name":"stdout","time":1376.574906178,"data":"  \"diagnostics\": {\n"}
+,{"stream_name":"stdout","time":1376.574910825,"data":"    \"by_movie\": {\n"}
+,{"stream_name":"stdout","time":1376.574915022,"data":"      \"44b6_0113de3b\": {\n"}
+,{"stream_name":"stdout","time":1376.5749192,"data":"        \"fallback_frames\": 0,\n"}
+,{"stream_name":"stdout","time":1376.574923504,"data":"        \"frames\": 100,\n"}
+,{"stream_name":"stdout","time":1376.574927593,"data":"        \"median_retention\": 1.0118578927634045,\n"}
+,{"stream_name":"stdout","time":1376.574931775,"data":"        \"minimum_retention\": 0.9926739926739927\n"}
+,{"stream_name":"stdout","time":1376.574935942,"data":"      },\n"}
+,{"stream_name":"stdout","time":1376.574940446,"data":"      \"44b6_0b24845f\": {\n"}
+,{"stream_name":"stdout","time":1376.574945716,"data":"        \"fallback_frames\": 64,\n"}
+,{"stream_name":"stdout","time":1376.574950802,"data":"        \"frames\": 100,\n"}
+,{"stream_name":"stdout","time":1376.574955097,"data":"        \"median_retention\": 0.8618514846811123,\n"}
+,{"stream_name":"stdout","time":1376.574959538,"data":"        \"minimum_retention\": 0.45307443365695793\n"}
+,{"stream_name":"stdout","time":1376.574963815,"data":"      },\n"}
+,{"stream_name":"stdout","time":1376.574967788,"data":"      \"6bba_05b6850b\": {\n"}
+,{"stream_name":"stdout","time":1376.574984909,"data":"        \"fallback_frames\": 1,\n"}
+,{"stream_name":"stdout","time":1376.574988674,"data":"        \"frames\": 100,\n"}
+,{"stream_name":"stdout","time":1376.574991876,"data":"        \"median_retention\": 1.0137012012012012,\n"}
+,{"stream_name":"stdout","time":1376.574995298,"data":"        \"minimum_retention\": 0.8918918918918919\n"}
+,{"stream_name":"stdout","time":1376.574998631,"data":"      },\n"}
+,{"stream_name":"stdout","time":1376.575002384,"data":"      \"6bba_05db0fb1\": {\n"}
+,{"stream_name":"stdout","time":1376.575006013,"data":"        \"fallback_frames\": 0,\n"}
+,{"stream_name":"stdout","time":1376.575010691,"data":"        \"frames\": 100,\n"}
+,{"stream_name":"stdout","time":1376.575014046,"data":"        \"median_retention\": 1.0110725229826354,\n"}
+,{"stream_name":"stdout","time":1376.575017286,"data":"        \"minimum_retention\": 0.9715142428785607\n"}
+,{"stream_name":"stdout","time":1376.575020509,"data":"      }\n"}
+,{"stream_name":"stdout","time":1376.575024333,"data":"    },\n"}
+,{"stream_name":"stdout","time":1376.575027623,"data":"    \"fallback_frames\": 65,\n"}
+,{"stream_name":"stdout","time":1376.575031028,"data":"    \"rows\": 400\n"}
+,{"stream_name":"stdout","time":1376.575034308,"data":"  },\n"}
+,{"stream_name":"stdout","time":1376.575037589,"data":"  \"experiment\": \"harmonic_bidirectional_association_v1\",\n"}
+,{"stream_name":"stdout","time":1376.575041966,"data":"  \"hardware\": {\n"}
+,{"stream_name":"stdout","time":1376.575045353,"data":"    \"visible_gpu_count\": 2\n"}
+,{"stream_name":"stdout","time":1376.575048895,"data":"  },\n"}
+,{"stream_name":"stdout","time":1376.575052337,"data":"  \"leaderboard_feedback_used_for_configuration\": true,\n"}
+,{"stream_name":"stdout","time":1376.575056013,"data":"  \"method_attribution\": \"fixed-90 dual-seed baseline with harmonic mutual-support association fusion (rule from public CC0 notebook yusuketogashi/no-hack-biohub-cell-another-approch-3rd v18)\",\n"}
+,{"stream_name":"stdout","time":1376.575061839,"data":"  \"metric_hack_used\": false,\n"}
+,{"stream_name":"stdout","time":1376.575065474,"data":"  \"organizer_labels_used_for_configuration\": false,\n"}
+,{"stream_name":"stdout","time":1376.575069924,"data":"  \"parent_experiment\": \"paired_bidirectional_primary_weight020_vs_forward_v1\",\n"}
+,{"stream_name":"stdout","time":1376.575073817,"data":"  \"public_output_used\": false,\n"}
+,{"stream_name":"stdout","time":1376.575077136,"data":"  \"quality_promotion\": {\n"}
+,{"stream_name":"stdout","time":1376.575080399,"data":"    \"execute_push_submit\": \"FORBIDDEN_UNTIL_REQUIRED_CONDITION\",\n"}
+,{"stream_name":"stdout","time":1376.575087378,"data":"    \"required_condition\": \"promote=true\",\n"}
+,{"stream_name":"stdout","time":1376.575091423,"data":"    \"required_receipt\": \"bidirectional_blend_union13_receipt.json\",\n"}
+,{"stream_name":"stdout","time":1376.575095241,"data":"    \"status\": \"candidate_unverified\",\n"}
+,{"stream_name":"stdout","time":1376.575099426,"data":"    \"validated_receipt_sha256\": null\n"}
+,{"stream_name":"stdout","time":1376.575103053,"data":"  },\n"}
+,{"stream_name":"stdout","time":1376.575106394,"data":"  \"source_kernel\": \"raykkretzschmar/biohub-bidirectional-primary-union13-diagnostic-v1\",\n"}
+,{"stream_name":"stdout","time":1376.575110243,"data":"  \"source_notebook_sha256\": \"3e65ca691941949196bf417030ea84fccafe16baaec174b2a63540451bb937e8\",\n"}
+,{"stream_name":"stdout","time":1376.575114108,"data":"  \"status\": \"clean_graph_audit_pass_candidate_unverified_quality\",\n"}
+,{"stream_name":"stdout","time":1376.575117861,"data":"  \"submission\": {\n"}
+,{"stream_name":"stdout","time":1376.575127907,"data":"    \"datasets\": [\n"}
+,{"stream_name":"stdout","time":1376.57513209,"data":"      \"44b6_0113de3b\",\n"}
+,{"stream_name":"stdout","time":1376.575135609,"data":"      \"44b6_0b24845f\",\n"}
+,{"stream_name":"stdout","time":1376.575139001,"data":"      \"6bba_05b6850b\",\n"}
+,{"stream_name":"stdout","time":1376.575142318,"data":"      \"6bba_05db0fb1\"\n"}
+,{"stream_name":"stdout","time":1376.575150358,"data":"    ],\n"}
+,{"stream_name":"stdout","time":1376.575153978,"data":"    \"rows\": 233028,\n"}
+,{"stream_name":"stdout","time":1376.575157959,"data":"    \"sha256\": \"1d937b3862c831d6789c7151ce18c3ee12582310f263b36982bfa18b34e9c824\"\n"}
+,{"stream_name":"stdout","time":1376.575161442,"data":"  },\n"}
+,{"stream_name":"stdout","time":1376.575164673,"data":"  \"topology\": {\n"}
+,{"stream_name":"stdout","time":1376.575168051,"data":"    \"44b6_0113de3b\": {\n"}
+,{"stream_name":"stdout","time":1376.575171388,"data":"      \"division_parents\": 81,\n"}
+,{"stream_name":"stdout","time":1376.575174835,"data":"      \"edges\": 24733,\n"}
+,{"stream_name":"stdout","time":1376.575178084,"data":"      \"max_indegree\": 1,\n"}
+,{"stream_name":"stdout","time":1376.575181477,"data":"      \"max_outdegree\": 2,\n"}
+,{"stream_name":"stdout","time":1376.575184996,"data":"      \"nodes\": 25420\n"}
+,{"stream_name":"stdout","time":1376.575194576,"data":"    },\n"}
+,{"stream_name":"stdout","time":1376.575197131,"data":"    \"44b6_0b24845f\": {\n"}
+,{"stream_name":"stdout","time":1376.575199416,"data":"      \"division_parents\": 61,\n"}
+,{"stream_name":"stdout","time":1376.575201689,"data":"      \"edges\": 16757,\n"}
+,{"stream_name":"stdout","time":1376.575203903,"data":"      \"max_indegree\": 1,\n"}
+,{"stream_name":"stdout","time":1376.575206243,"data":"      \"max_outdegree\": 2,\n"}
+,{"stream_name":"stdout","time":1376.575208563,"data":"      \"nodes\": 17895\n"}
+,{"stream_name":"stdout","time":1376.575210831,"data":"    },\n"}
+,{"stream_name":"stdout","time":1376.575213058,"data":"    \"6bba_05b6850b\": {\n"}
+,{"stream_name":"stdout","time":1376.575215288,"data":"      \"division_parents\": 8,\n"}
+,{"stream_name":"stdout","time":1376.575217713,"data":"      \"edges\": 5745,\n"}
+,{"stream_name":"stdout","time":1376.575220007,"data":"      \"max_indegree\": 1,\n"}
+,{"stream_name":"stdout","time":1376.575222329,"data":"      \"max_outdegree\": 2,\n"}
+,{"stream_name":"stdout","time":1376.575224663,"data":"      \"nodes\": 5940\n"}
+,{"stream_name":"stdout","time":1376.575226973,"data":"    },\n"}
+,{"stream_name":"stdout","time":1376.575229174,"data":"    \"6bba_05db0fb1\": {\n"}
+,{"stream_name":"stdout","time":1376.575231478,"data":"      \"division_parents\": 155,\n"}
+,{"stream_name":"stdout","time":1376.575233726,"data":"      \"edges\": 67254,\n"}
+,{"stream_name":"stdout","time":1376.575235944,"data":"      \"max_indegree\": 1,\n"}
+,{"stream_name":"stdout","time":1376.575238161,"data":"      \"max_outdegree\": 2,\n"}
+,{"stream_name":"stdout","time":1376.575240422,"data":"      \"nodes\": 69284\n"}
+,{"stream_name":"stdout","time":1376.575242664,"data":"    }\n"}
+,{"stream_name":"stdout","time":1376.575244824,"data":"  }\n"}
+,{"stream_name":"stdout","time":1376.575247054,"data":"}\n"}
+,{"stream_name":"stdout","time":1376.77437095,"data":"VALIDATOR: excluding 4 TRAIN stem(s) that also appear in TEST_DIR: ['44b6_0113de3b', '44b6_0b24845f', '6bba_05b6850b', '6bba_05db0fb1']\n"}
+,{"stream_name":"stdout","time":1428.355693733,"data":"VALIDATOR: selected 4 held-out TRAIN samples (2 per embryo-type prefix, 2 prefixes found, 4 contain a GT division)\n"}
+,{"stream_name":"stdout","time":1428.35576,"data":"['44b6_12dfb391', '44b6_267148e4', '6bba_062c8d37', '6bba_07e24132']\n"}
+,{"stream_name":"stdout","time":1428.35576758,"data":"VALIDATOR: launching 2 shards on CUDA devices ['0', '1']\n"}
+,{"stream_name":"stderr","time":1433.012942069,"data":"/usr/local/lib/python3.12/dist-packages/dask/array/image.py:7: FutureWarning: `find_available_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":1433.012998911,"data":"  from skimage.io import imread as sk_imread\n"}
+,{"stream_name":"stderr","time":1433.018338511,"data":"/usr/lib/python3.12/importlib/__init__.py:90: FutureWarning: `reset_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":1433.018367535,"data":"  return _bootstrap._gcd_import(name[level:], package, level)\n"}
+,{"stream_name":"stderr","time":1433.083016082,"data":"/usr/local/lib/python3.12/dist-packages/dask/array/image.py:7: FutureWarning: `find_available_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":1433.083047687,"data":"  from skimage.io import imread as sk_imread\n"}
+,{"stream_name":"stderr","time":1433.088301781,"data":"/usr/lib/python3.12/importlib/__init__.py:90: FutureWarning: `reset_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":1433.088321211,"data":"  return _bootstrap._gcd_import(name[level:], package, level)\n"}
+,{"stream_name":"stderr","time":1433.215430458,"data":"/usr/local/lib/python3.12/dist-packages/dask/array/image.py:7: FutureWarning: `find_available_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":1433.215463132,"data":"  from skimage.io import imread as sk_imread\n"}
+,{"stream_name":"stderr","time":1433.215468539,"data":"/usr/lib/python3.12/importlib/__init__.py:90: FutureWarning: `reset_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":1433.215473844,"data":"  return _bootstrap._gcd_import(name[level:], package, level)\n"}
+,{"stream_name":"stderr","time":1433.215478998,"data":"/usr/local/lib/python3.12/dist-packages/dask/array/image.py:7: FutureWarning: `find_available_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":1433.215484144,"data":"  from skimage.io import imread as sk_imread\n"}
+,{"stream_name":"stderr","time":1433.21548847,"data":"/usr/lib/python3.12/importlib/__init__.py:90: FutureWarning: `reset_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":1433.215493378,"data":"  return _bootstrap._gcd_import(name[level:], package, level)\n"}
+,{"stream_name":"stderr","time":1433.215497575,"data":"\n"}
+,{"stream_name":"stderr","time":1433.215501888,"data":"/usr/local/lib/python3.12/dist-packages/dask/array/image.py:7: FutureWarning: `find_available_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":1433.215520246,"data":"  from skimage.io import imread as sk_imread\n"}
+,{"stream_name":"stderr","time":1433.215524562,"data":"/usr/lib/python3.12/importlib/__init__.py:90: FutureWarning: `reset_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":1433.21552973,"data":"  return _bootstrap._gcd_import(name[level:], package, level)\n"}
+,{"stream_name":"stderr","time":1433.215535012,"data":"/usr/local/lib/python3.12/dist-packages/dask/array/image.py:7: FutureWarning: `find_available_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":1433.215540087,"data":"  from skimage.io import imread as sk_imread\n"}
+,{"stream_name":"stderr","time":1433.21554426,"data":"/usr/lib/python3.12/importlib/__init__.py:90: FutureWarning: `reset_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.\n"}
+,{"stream_name":"stderr","time":1433.21554913,"data":"  return _bootstrap._gcd_import(name[level:], package, level)\n"}
+,{"stream_name":"stdout","time":1433.608612444,"data":"Secondary model: /kaggle/working/secondary_seed_weights/unet_transformer/split_0/edge_predictor_best.pth | edge weight=0.150 | detection weight=0.800 | link mode=low_margin_consensus | temperature=1.000 | low-margin max=0.350 | edge threshold=0.480\n"}
+,{"stream_name":"stdout","time":1433.608838876,"data":"Fold 0: 2 datasets | weights=weights/unet_transformer/split_0/edge_predictor_best.pth | device=cuda | window_size=2 | pool_kernel_um=3.0\n"}
+,{"stream_name":"stdout","time":1433.664209758,"data":"Secondary model: /kaggle/working/secondary_seed_weights/unet_transformer/split_0/edge_predictor_best.pth | edge weight=0.150 | detection weight=0.800 | link mode=low_margin_consensus | temperature=1.000 | low-margin max=0.350 | edge threshold=0.480\n"}
+,{"stream_name":"stdout","time":1433.664239514,"data":"Fold 0: 2 datasets | weights=weights/unet_transformer/split_0/edge_predictor_best.pth | device=cuda | window_size=2 | pool_kernel_um=3.0\n"}
+,{"stream_name":"stdout","time":1433.810985455,"data":"Secondary model: /kaggle/working/secondary_seed_weights/unet_transformer/split_0/edge_predictor_best.pth | edge weight=0.150 | detection weight=0.800 | link mode=low_margin_consensus | temperature=1.000 | low-margin max=0.350 | edge threshold=0.480\n"}
+,{"stream_name":"stdout","time":1433.811016485,"data":"Fold 0: 2 datasets | weights=weights/unet_transformer/split_0/edge_predictor_best.pth | device=cuda | window_size=2 | pool_kernel_um=3.0\n"}
+,{"stream_name":"stdout","time":1433.811022393,"data":"Secondary model: /kaggle/working/secondary_seed_weights/unet_transformer/split_0/edge_predictor_best.pth | edge weight=0.150 | detection weight=0.800 | link mode=low_margin_consensus | temperature=1.000 | low-margin max=0.350 | edge threshold=0.480\n"}
+,{"stream_name":"stdout","time":1433.811027322,"data":"Fold 0: 2 datasets | weights=weights/unet_transformer/split_0/edge_predictor_best.pth | device=cuda | window_size=2 | pool_kernel_um=3.0\n"}
+,{"stream_name":"stdout","time":1484.461281038,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 431, \"dataset\": \"44b6_12dfb391\", \"frame\": 22, \"minimum_retention\": 0.9, \"primary_candidates\": 484, \"retention\": 0.890495867768595, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1484.682702475,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 431, \"dataset\": \"44b6_12dfb391\", \"frame\": 22, \"minimum_retention\": 0.9, \"primary_candidates\": 484, \"retention\": 0.890495867768595, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1486.892187046,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 433, \"dataset\": \"44b6_12dfb391\", \"frame\": 23, \"minimum_retention\": 0.9, \"primary_candidates\": 484, \"retention\": 0.8946280991735537, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1487.094380918,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 433, \"dataset\": \"44b6_12dfb391\", \"frame\": 23, \"minimum_retention\": 0.9, \"primary_candidates\": 484, \"retention\": 0.8946280991735537, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1496.760838042,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 451, \"dataset\": \"44b6_12dfb391\", \"frame\": 27, \"minimum_retention\": 0.9, \"primary_candidates\": 504, \"retention\": 0.8948412698412699, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1496.963868324,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 451, \"dataset\": \"44b6_12dfb391\", \"frame\": 27, \"minimum_retention\": 0.9, \"primary_candidates\": 504, \"retention\": 0.8948412698412699, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1516.411398783,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 449, \"dataset\": \"44b6_12dfb391\", \"frame\": 35, \"minimum_retention\": 0.9, \"primary_candidates\": 506, \"retention\": 0.8873517786561265, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1516.632693486,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 449, \"dataset\": \"44b6_12dfb391\", \"frame\": 35, \"minimum_retention\": 0.9, \"primary_candidates\": 506, \"retention\": 0.8873517786561265, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1518.815497131,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 452, \"dataset\": \"44b6_12dfb391\", \"frame\": 36, \"minimum_retention\": 0.9, \"primary_candidates\": 510, \"retention\": 0.8862745098039215, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1519.0187311,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 452, \"dataset\": \"44b6_12dfb391\", \"frame\": 36, \"minimum_retention\": 0.9, \"primary_candidates\": 510, \"retention\": 0.8862745098039215, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1521.219470553,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 459, \"dataset\": \"44b6_12dfb391\", \"frame\": 37, \"minimum_retention\": 0.9, \"primary_candidates\": 517, \"retention\": 0.8878143133462283, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1521.421772606,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 459, \"dataset\": \"44b6_12dfb391\", \"frame\": 37, \"minimum_retention\": 0.9, \"primary_candidates\": 517, \"retention\": 0.8878143133462283, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1564.21430646,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 471, \"dataset\": \"44b6_12dfb391\", \"frame\": 55, \"minimum_retention\": 0.9, \"primary_candidates\": 525, \"retention\": 0.8971428571428571, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1564.426762724,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 471, \"dataset\": \"44b6_12dfb391\", \"frame\": 55, \"minimum_retention\": 0.9, \"primary_candidates\": 525, \"retention\": 0.8971428571428571, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1566.646841865,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 466, \"dataset\": \"44b6_12dfb391\", \"frame\": 56, \"minimum_retention\": 0.9, \"primary_candidates\": 529, \"retention\": 0.8809073724007561, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1566.850243753,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 466, \"dataset\": \"44b6_12dfb391\", \"frame\": 56, \"minimum_retention\": 0.9, \"primary_candidates\": 529, \"retention\": 0.8809073724007561, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1569.082462481,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 463, \"dataset\": \"44b6_12dfb391\", \"frame\": 57, \"minimum_retention\": 0.9, \"primary_candidates\": 525, \"retention\": 0.8819047619047619, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1569.284506216,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 463, \"dataset\": \"44b6_12dfb391\", \"frame\": 57, \"minimum_retention\": 0.9, \"primary_candidates\": 525, \"retention\": 0.8819047619047619, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1571.556845435,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 462, \"dataset\": \"44b6_12dfb391\", \"frame\": 58, \"minimum_retention\": 0.9, \"primary_candidates\": 524, \"retention\": 0.8816793893129771, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1571.759017998,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 462, \"dataset\": \"44b6_12dfb391\", \"frame\": 58, \"minimum_retention\": 0.9, \"primary_candidates\": 524, \"retention\": 0.8816793893129771, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1574.005878506,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 458, \"dataset\": \"44b6_12dfb391\", \"frame\": 59, \"minimum_retention\": 0.9, \"primary_candidates\": 532, \"retention\": 0.8609022556390977, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1574.208207332,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 458, \"dataset\": \"44b6_12dfb391\", \"frame\": 59, \"minimum_retention\": 0.9, \"primary_candidates\": 532, \"retention\": 0.8609022556390977, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1578.892562745,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 462, \"dataset\": \"44b6_12dfb391\", \"frame\": 61, \"minimum_retention\": 0.9, \"primary_candidates\": 543, \"retention\": 0.850828729281768, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1579.095595975,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 462, \"dataset\": \"44b6_12dfb391\", \"frame\": 61, \"minimum_retention\": 0.9, \"primary_candidates\": 543, \"retention\": 0.850828729281768, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1583.782825856,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 491, \"dataset\": \"44b6_12dfb391\", \"frame\": 63, \"minimum_retention\": 0.9, \"primary_candidates\": 548, \"retention\": 0.8959854014598541, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1583.985218067,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 491, \"dataset\": \"44b6_12dfb391\", \"frame\": 63, \"minimum_retention\": 0.9, \"primary_candidates\": 548, \"retention\": 0.8959854014598541, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1595.885803235,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 500, \"dataset\": \"44b6_12dfb391\", \"frame\": 68, \"minimum_retention\": 0.9, \"primary_candidates\": 560, \"retention\": 0.8928571428571429, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1596.101686116,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 500, \"dataset\": \"44b6_12dfb391\", \"frame\": 68, \"minimum_retention\": 0.9, \"primary_candidates\": 560, \"retention\": 0.8928571428571429, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1598.317130251,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 482, \"dataset\": \"44b6_12dfb391\", \"frame\": 69, \"minimum_retention\": 0.9, \"primary_candidates\": 570, \"retention\": 0.8456140350877193, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1598.519405297,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 482, \"dataset\": \"44b6_12dfb391\", \"frame\": 69, \"minimum_retention\": 0.9, \"primary_candidates\": 570, \"retention\": 0.8456140350877193, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1600.783515192,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 471, \"dataset\": \"44b6_12dfb391\", \"frame\": 70, \"minimum_retention\": 0.9, \"primary_candidates\": 545, \"retention\": 0.8642201834862385, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1600.986451657,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 471, \"dataset\": \"44b6_12dfb391\", \"frame\": 70, \"minimum_retention\": 0.9, \"primary_candidates\": 545, \"retention\": 0.8642201834862385, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1603.276730749,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 488, \"dataset\": \"44b6_12dfb391\", \"frame\": 71, \"minimum_retention\": 0.9, \"primary_candidates\": 555, \"retention\": 0.8792792792792793, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1603.479895862,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 488, \"dataset\": \"44b6_12dfb391\", \"frame\": 71, \"minimum_retention\": 0.9, \"primary_candidates\": 555, \"retention\": 0.8792792792792793, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1605.693989438,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 487, \"dataset\": \"44b6_12dfb391\", \"frame\": 72, \"minimum_retention\": 0.9, \"primary_candidates\": 555, \"retention\": 0.8774774774774775, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1605.896445392,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 487, \"dataset\": \"44b6_12dfb391\", \"frame\": 72, \"minimum_retention\": 0.9, \"primary_candidates\": 555, \"retention\": 0.8774774774774775, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1610.635902704,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 504, \"dataset\": \"44b6_12dfb391\", \"frame\": 74, \"minimum_retention\": 0.9, \"primary_candidates\": 564, \"retention\": 0.8936170212765957, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1610.838003258,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 504, \"dataset\": \"44b6_12dfb391\", \"frame\": 74, \"minimum_retention\": 0.9, \"primary_candidates\": 564, \"retention\": 0.8936170212765957, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1613.107923753,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 468, \"dataset\": \"44b6_12dfb391\", \"frame\": 75, \"minimum_retention\": 0.9, \"primary_candidates\": 565, \"retention\": 0.8283185840707965, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1613.310753165,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 468, \"dataset\": \"44b6_12dfb391\", \"frame\": 75, \"minimum_retention\": 0.9, \"primary_candidates\": 565, \"retention\": 0.8283185840707965, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1615.581634739,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 507, \"dataset\": \"44b6_12dfb391\", \"frame\": 76, \"minimum_retention\": 0.9, \"primary_candidates\": 579, \"retention\": 0.8756476683937824, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1615.784216381,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 507, \"dataset\": \"44b6_12dfb391\", \"frame\": 76, \"minimum_retention\": 0.9, \"primary_candidates\": 579, \"retention\": 0.8756476683937824, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1618.032916656,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 503, \"dataset\": \"44b6_12dfb391\", \"frame\": 77, \"minimum_retention\": 0.9, \"primary_candidates\": 582, \"retention\": 0.8642611683848798, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1618.235487378,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 503, \"dataset\": \"44b6_12dfb391\", \"frame\": 77, \"minimum_retention\": 0.9, \"primary_candidates\": 582, \"retention\": 0.8642611683848798, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1620.508258631,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 519, \"dataset\": \"44b6_12dfb391\", \"frame\": 78, \"minimum_retention\": 0.9, \"primary_candidates\": 585, \"retention\": 0.8871794871794871, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1620.711012076,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 519, \"dataset\": \"44b6_12dfb391\", \"frame\": 78, \"minimum_retention\": 0.9, \"primary_candidates\": 585, \"retention\": 0.8871794871794871, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1633.016925216,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 478, \"dataset\": \"44b6_12dfb391\", \"frame\": 83, \"minimum_retention\": 0.9, \"primary_candidates\": 555, \"retention\": 0.8612612612612612, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1633.23942041,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 478, \"dataset\": \"44b6_12dfb391\", \"frame\": 83, \"minimum_retention\": 0.9, \"primary_candidates\": 555, \"retention\": 0.8612612612612612, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1635.607684532,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 501, \"dataset\": \"44b6_12dfb391\", \"frame\": 84, \"minimum_retention\": 0.9, \"primary_candidates\": 566, \"retention\": 0.8851590106007067, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1635.809817146,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 501, \"dataset\": \"44b6_12dfb391\", \"frame\": 84, \"minimum_retention\": 0.9, \"primary_candidates\": 566, \"retention\": 0.8851590106007067, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1648.179364935,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 539, \"dataset\": \"44b6_12dfb391\", \"frame\": 89, \"minimum_retention\": 0.9, \"primary_candidates\": 618, \"retention\": 0.872168284789644, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1648.381642284,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 539, \"dataset\": \"44b6_12dfb391\", \"frame\": 89, \"minimum_retention\": 0.9, \"primary_candidates\": 618, \"retention\": 0.872168284789644, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1650.655959755,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 532, \"dataset\": \"44b6_12dfb391\", \"frame\": 90, \"minimum_retention\": 0.9, \"primary_candidates\": 595, \"retention\": 0.8941176470588236, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1650.858372806,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 532, \"dataset\": \"44b6_12dfb391\", \"frame\": 90, \"minimum_retention\": 0.9, \"primary_candidates\": 595, \"retention\": 0.8941176470588236, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1660.677320282,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 520, \"dataset\": \"44b6_12dfb391\", \"frame\": 94, \"minimum_retention\": 0.9, \"primary_candidates\": 583, \"retention\": 0.8919382504288165, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1660.879575935,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 520, \"dataset\": \"44b6_12dfb391\", \"frame\": 94, \"minimum_retention\": 0.9, \"primary_candidates\": 583, \"retention\": 0.8919382504288165, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1714.32890586,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 342, \"dataset\": \"6bba_07e24132\", \"frame\": 32, \"minimum_retention\": 0.9, \"primary_candidates\": 392, \"retention\": 0.8724489795918368, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1714.559787325,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 342, \"dataset\": \"6bba_07e24132\", \"frame\": 32, \"minimum_retention\": 0.9, \"primary_candidates\": 392, \"retention\": 0.8724489795918368, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1873.431864636,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 59, \"dataset\": \"6bba_062c8d37\", \"frame\": 73, \"minimum_retention\": 0.9, \"primary_candidates\": 68, \"retention\": 0.8676470588235294, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1873.653828855,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 59, \"dataset\": \"6bba_062c8d37\", \"frame\": 73, \"minimum_retention\": 0.9, \"primary_candidates\": 68, \"retention\": 0.8676470588235294, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1875.669162493,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 62, \"dataset\": \"6bba_062c8d37\", \"frame\": 74, \"minimum_retention\": 0.9, \"primary_candidates\": 69, \"retention\": 0.8985507246376812, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1875.872060045,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 62, \"dataset\": \"6bba_062c8d37\", \"frame\": 74, \"minimum_retention\": 0.9, \"primary_candidates\": 69, \"retention\": 0.8985507246376812, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1876.955309844,"data":"Saved 2 predictions to /kaggle/working/tracking_repo/predictions/unknown/unet_transformer_val_gpu1/split_0\n"}
+,{"stream_name":"stdout","time":1877.15804238,"data":"Saved 2 predictions to /kaggle/working/tracking_repo/predictions/unknown/unet_transformer_val_gpu1/split_0\n"}
+,{"stream_name":"stdout","time":1898.795363575,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 64, \"dataset\": \"6bba_062c8d37\", \"frame\": 84, \"minimum_retention\": 0.9, \"primary_candidates\": 73, \"retention\": 0.8767123287671232, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1898.99783448,"data":"BIOHUB_RETENTION_GUARD {\"blended_candidates\": 64, \"dataset\": \"6bba_062c8d37\", \"frame\": 84, \"minimum_retention\": 0.9, \"primary_candidates\": 73, \"retention\": 0.8767123287671232, \"use_primary\": true}\n"}
+,{"stream_name":"stdout","time":1937.995009856,"data":"Saved 2 predictions to /kaggle/working/tracking_repo/predictions/unknown/unet_transformer_val_gpu0/split_0\n"}
+,{"stream_name":"stdout","time":1938.208447992,"data":"Saved 2 predictions to /kaggle/working/tracking_repo/predictions/unknown/unet_transformer_val_gpu0/split_0\n"}
+,{"stream_name":"stdout","time":1940.175346094,"data":"VALIDATOR: merged 4 prediction graphs into /kaggle/working/tracking_repo/predictions/unknown/unet_transformer_val/split_0\n"}
+,{"stream_name":"stdout","time":1940.175380497,"data":"VALIDATOR: prediction completed in 8.53 minutes\n"}
+,{"stream_name":"stdout","time":1994.606857855,"data":"  [44b6_12dfb391] after edge-filter+motion-relink: 42921 nodes, 40607 edges\n"}
+,{"stream_name":"stdout","time":2003.697776549,"data":"  [44b6_12dfb391] after gap-closing (single-frame + gap2): 43536 nodes, 41756 edges\n"}
+,{"stream_name":"stdout","time":2005.599089175,"data":"  [44b6_12dfb391] after safe-division repair: 43536 nodes, 41837 edges (geometric_candidates=90, deepcenter_rejected=0, post_veto_candidates=90, added=81, cap_skipped=0, mutual_nn_rejected=11, divergence_rejected=585)\n"}
+,{"stream_name":"stdout","time":2005.599131998,"data":"  [44b6_12dfb391] after division-geometry-filter+prune-isolated: 43532 nodes, 41837 edges\n"}
+,{"stream_name":"stdout","time":2005.599136925,"data":"  [44b6_12dfb391] after short-track filtering: 42316 nodes, 40898 edges (components_removed=277)\n"}
+,{"stream_name":"stdout","time":2013.787522978,"data":"  [44b6_12dfb391] FINAL: 42316 nodes, 40898 edges\n"}
+,{"stream_name":"stdout","time":2028.786161943,"data":"  [44b6_267148e4] after edge-filter+motion-relink: 21429 nodes, 20086 edges\n"}
+,{"stream_name":"stdout","time":2035.084754686,"data":"  [44b6_267148e4] after gap-closing (single-frame + gap2): 21684 nodes, 20545 edges\n"}
+,{"stream_name":"stdout","time":2035.974081071,"data":"  [44b6_267148e4] after safe-division repair: 21684 nodes, 20620 edges (geometric_candidates=111, deepcenter_rejected=0, post_veto_candidates=111, added=75, cap_skipped=0, mutual_nn_rejected=24, divergence_rejected=409)\n"}
+,{"stream_name":"stdout","time":2035.974149716,"data":"  [44b6_267148e4] after division-geometry-filter+prune-isolated: 21630 nodes, 20620 edges\n"}
+,{"stream_name":"stdout","time":2035.974156193,"data":"  [44b6_267148e4] after short-track filtering: 20826 nodes, 20008 edges (components_removed=192)\n"}
+,{"stream_name":"stdout","time":2040.022778018,"data":"  [44b6_267148e4] FINAL: 20826 nodes, 20008 edges\n"}
+,{"stream_name":"stdout","time":2041.632432951,"data":"  [6bba_062c8d37] after edge-filter+motion-relink: 5888 nodes, 5544 edges\n"}
+,{"stream_name":"stdout","time":2042.469818028,"data":"  [6bba_062c8d37] after gap-closing (single-frame + gap2): 5930 nodes, 5623 edges\n"}
+,{"stream_name":"stdout","time":2042.469859001,"data":"  [6bba_062c8d37] after safe-division repair: 5930 nodes, 5629 edges (geometric_candidates=6, deepcenter_rejected=0, post_veto_candidates=6, added=6, cap_skipped=0, mutual_nn_rejected=0, divergence_rejected=20)\n"}
+,{"stream_name":"stdout","time":2042.469865604,"data":"  [6bba_062c8d37] after division-geometry-filter+prune-isolated: 5904 nodes, 5629 edges\n"}
+,{"stream_name":"stdout","time":2042.469869688,"data":"  [6bba_062c8d37] after short-track filtering: 5748 nodes, 5515 edges (components_removed=42)\n"}
+,{"stream_name":"stdout","time":2043.671619436,"data":"  [6bba_062c8d37] FINAL: 5748 nodes, 5515 edges\n"}
+,{"stream_name":"stdout","time":2061.995143956,"data":"  [6bba_07e24132] after edge-filter+motion-relink: 24289 nodes, 22807 edges\n"}
+,{"stream_name":"stdout","time":2069.891564117,"data":"  [6bba_07e24132] after gap-closing (single-frame + gap2): 24618 nodes, 23407 edges\n"}
+,{"stream_name":"stdout","time":2070.834473449,"data":"  [6bba_07e24132] after safe-division repair: 24618 nodes, 23449 edges (geometric_candidates=49, deepcenter_rejected=0, post_veto_candidates=49, added=42, cap_skipped=0, mutual_nn_rejected=7, divergence_rejected=303)\n"}
+,{"stream_name":"stdout","time":2070.83450664,"data":"  [6bba_07e24132] after division-geometry-filter+prune-isolated: 24607 nodes, 23449 edges\n"}
+,{"stream_name":"stdout","time":2070.834520463,"data":"  [6bba_07e24132] after short-track filtering: 23525 nodes, 22615 edges (components_removed=248)\n"}
+,{"stream_name":"stdout","time":2075.245638595,"data":"  [6bba_07e24132] FINAL: 23525 nodes, 22615 edges\n"}
+,{"stream_name":"stdout","time":2075.245684001,"data":"\n"}
+,{"stream_name":"stdout","time":2075.245699607,"data":"==============================================================================\n"}
+,{"stream_name":"stdout","time":2075.245704113,"data":"LOCAL VALIDATOR -- proxy score using the official metric formula\n"}
+,{"stream_name":"stdout","time":2075.245738926,"data":"(https://github.com/royerlab/kaggle-cell-tracking-competition/blob/main/metrics.md)\n"}
+,{"stream_name":"stdout","time":2075.245746303,"data":"==============================================================================\n"}
+,{"stream_name":"stdout","time":2075.245751226,"data":"  44b6_12dfb391                edge_jaccard=0.9139 adj_edge_jaccard=0.9394 T_pred=42316 T_true=58672.0 div(tp/fp/fn)=(0/1/1)\n"}
+,{"stream_name":"stdout","time":2075.245756273,"data":"      errors: missed_gt_nodes=6 spurious_pred_nodes=41534 recovered=743 fragmented=22 lost_to_detection=8 wrong_association=0\n"}
+,{"stream_name":"stdout","time":2075.245761561,"data":"  44b6_267148e4                edge_jaccard=0.8167 adj_edge_jaccard=0.8095 T_pred=20826 T_true=19130.0 div(tp/fp/fn)=(0/0/1)\n"}
+,{"stream_name":"stdout","time":2075.245766618,"data":"      errors: missed_gt_nodes=2 spurious_pred_nodes=20548 recovered=254 fragmented=19 lost_to_detection=4 wrong_association=0\n"}
+,{"stream_name":"stdout","time":2075.245783096,"data":"  6bba_062c8d37                edge_jaccard=0.9790 adj_edge_jaccard=0.9836 T_pred=5748 T_true=6030.0 div(tp/fp/fn)=(1/0/0)\n"}
+,{"stream_name":"stdout","time":2075.245786841,"data":"      errors: missed_gt_nodes=7 spurious_pred_nodes=4825 recovered=886 fragmented=5 lost_to_detection=7 wrong_association=0\n"}
+,{"stream_name":"stdout","time":2075.245790571,"data":"  6bba_07e24132                edge_jaccard=0.8283 adj_edge_jaccard=0.8205 T_pred=23525 T_true=21485.0 div(tp/fp/fn)=(0/0/2)\n"}
+,{"stream_name":"stdout","time":2075.245794248,"data":"      errors: missed_gt_nodes=26 spurious_pred_nodes=23192 recovered=304 fragmented=9 lost_to_detection=32 wrong_association=0\n"}
+,{"stream_name":"stdout","time":2075.245798896,"data":"\n"}
+,{"stream_name":"stdout","time":2075.245803275,"data":"n=4  adjusted_edge_jaccard=0.9210  division_jaccard=0.1667  PROXY_SCORE=0.9377\n"}
+,{"stream_name":"stdout","time":2075.245807591,"data":"  totals -- missed_gt_nodes=41 spurious_pred_nodes=90099 recovered=2187 fragmented=55 lost_to_detection=51 wrong_association=0\n"}
+,{"stream_name":"stdout","time":2075.245811542,"data":"\n"}
+,{"stream_name":"stdout","time":2075.245815303,"data":"Per-sample validator rows written to /kaggle/working/validator_results.csv\n"}
+,{"stream_name":"stdout","time":2075.278821589,"data":"==============================================================================\n"}
+,{"stream_name":"stdout","time":2075.278843624,"data":"PIPELINE MANIFEST -- resolved state, not just config\n"}
+,{"stream_name":"stdout","time":2075.278847915,"data":"==============================================================================\n"}
+,{"stream_name":"stdout","time":2075.278851538,"data":"Dual-seed ensemble:      requested=True  weights_found=True\n"}
+,{"stream_name":"stdout","time":2075.278855068,"data":"Bidirectional fusion:    weight=0.5  active=True  mode=harmonic_probability\n"}
+,{"stream_name":"stdout","time":2075.278858567,"data":"DeepCenter veto:         requested=True  loaded=True\n"}
+,{"stream_name":"stdout","time":2075.278862,"data":"  - checkpoint file:     /kaggle/input/datasets/pilkwang/biohub-deepcenter-unet3d-center-prior-v1/weights/full_frame_center/checkpoint_last.pt\n"}
+,{"stream_name":"stdout","time":2075.278866921,"data":"  - expected epoch:      500\n"}
+,{"stream_name":"stdout","time":2075.27887843,"data":"  - gap veto:            True\n"}
+,{"stream_name":"stdout","time":2075.278882332,"data":"  - safe-div veto:       False\n"}
+,{"stream_name":"stdout","time":2075.27888639,"data":"Safe-div thresholds:     parent\u003c=7.0um  sister\u003c=12.0um  global_cap=0.00375  frame_cap=0.0076\n"}
+,{"stream_name":"stdout","time":2075.278890768,"data":"Validator:               enabled=True  held_out_samples=4  match_radius=7.0um\n"}
+,{"stream_name":"stdout","time":2075.278894363,"data":"==============================================================================\n"}
+,{"stream_name":"stderr","time":2079.850212206,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2079.850238761,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2079.972758565,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2079.972800171,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2080.632376268,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":2080.989214578,"data":"[NbConvertApp] Writing 299979 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":2083.4259186,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2084.865153582,"data":"[NbConvertApp] Writing 1149469 bytes to __results__.html\n"}
+]

@@ -117,6 +117,13 @@ SUBMIT_NOTEBOOKS = {
     "biohub-0933-bidir50.ipynb": (
         "biohub-0933-bidir50", "Biohub 0933 bidir50", "gpu",
     ),
+    # Byte-identical copy of the baseline. Its only job is to produce the
+    # validator_results.csv the 0.933's own run never kept, so every knob delta
+    # is measured against a control scored on the same volumes in the same
+    # session -- the discipline the CV pack requires and we have twice lacked.
+    "biohub-0933-control.ipynb": (
+        "biohub-0933-control", "Biohub 0933 control", "gpu",
+    ),
 
     # --- 0.902 lineage (retired 2026-08-30, kept for provenance) -------------
     "biohub-submit-ilp-a0-d15-fill.ipynb": (
@@ -188,6 +195,9 @@ DATASET_SOURCES = {
         "pilkwang/biohub-deepcenter-unet3d-center-prior-v1",
     ],
     "biohub-0933-bidir50.ipynb": [
+        "pilkwang/biohub-deepcenter-unet3d-center-prior-v1",
+    ],
+    "biohub-0933-control.ipynb": [
         "pilkwang/biohub-deepcenter-unet3d-center-prior-v1",
     ],
     "biohub-submit-dual-seed-dc-harmonic.ipynb": [
