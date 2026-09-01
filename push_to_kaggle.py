@@ -124,6 +124,15 @@ SUBMIT_NOTEBOOKS = {
     "biohub-0933-control.ipynb": (
         "biohub-0933-control", "Biohub 0933 control", "gpu",
     ),
+    # The 0.934 differs from the 0.933 in exactly one setting: the
+    # bidirectional edge weight, moved DOWN 0.30 -> 0.15. Raising it (0.40,
+    # 0.50) scored 0.931 and 0.932. These extend the winning direction.
+    "biohub-0933-bidir05.ipynb": (
+        "biohub-0933-bidir05", "Biohub 0933 bidir05", "gpu",
+    ),
+    "biohub-0933-bidir00.ipynb": (
+        "biohub-0933-bidir00", "Biohub 0933 bidir00", "gpu",
+    ),
 
     # --- 0.902 lineage (retired 2026-08-30, kept for provenance) -------------
     "biohub-submit-ilp-a0-d15-fill.ipynb": (
@@ -198,6 +207,12 @@ DATASET_SOURCES = {
         "pilkwang/biohub-deepcenter-unet3d-center-prior-v1",
     ],
     "biohub-0933-control.ipynb": [
+        "pilkwang/biohub-deepcenter-unet3d-center-prior-v1",
+    ],
+    "biohub-0933-bidir05.ipynb": [
+        "pilkwang/biohub-deepcenter-unet3d-center-prior-v1",
+    ],
+    "biohub-0933-bidir00.ipynb": [
         "pilkwang/biohub-deepcenter-unet3d-center-prior-v1",
     ],
     "biohub-submit-dual-seed-dc-harmonic.ipynb": [
