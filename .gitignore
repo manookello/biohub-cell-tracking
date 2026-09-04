@@ -8,6 +8,10 @@ archive1.zip
 # `kaggle kernels output amosokello451/biohub-cache-div -p cache`.
 cache/
 
+# Public kernels pulled for the ladder analysis (see build_a13_notebook.py).
+# Re-pull with `kaggle kernels pull <owner>/<slug> -p public/<owner>__<slug> -m`.
+public/
+
 # Python bytecode
 __pycache__/
 *.py[cod]
