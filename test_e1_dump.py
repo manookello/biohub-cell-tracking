@@ -25,7 +25,11 @@ from scipy.spatial import cKDTree
 
 ROOT = Path(__file__).resolve().parent
 BASE_NB = ROOT / "public" / "analyticaobscura__biohub-lb-941" / "biohub-lb-941.ipynb"
-E1_NB = ROOT / "biohub-e1-dump.ipynb"
+# Every instrumented notebook must stay behaviour-identical to the baseline.
+E1_NOTEBOOKS = [
+    ROOT / "biohub-e1-dump.ipynb",
+    ROOT / "biohub-e1b-audit.ipynb",
+]
 
 VOXEL_SCALE_UM = (1.625, 0.40625, 0.40625)
 
@@ -201,26 +205,29 @@ def run_one(fn_src: str, ns: dict, nodes_by_id, edges, stats, dataset="synthetic
     return out, scope.get("E1_CANDIDATE_ROWS", [])
 
 
-def main() -> int:
-    for path in (BASE_NB, E1_NB):
-        if not path.is_file():
-            print(f"FAIL: missing {path}")
-            return 1
+def check_notebook(e1_nb: Path) -> tuple[int, int]:
+    """Returns (checks, failures) for one instrumented notebook."""
+    print(f"\n=== {e1_nb.name} vs {BASE_NB.name} ===")
+    if not e1_nb.is_file():
+        print(f"  FAIL: missing {e1_nb}")
+        return 1, 1
 
     base_src = extract_function(
         "\n".join(code_cells(BASE_NB)), "add_safe_divisions_postlink"
     )
     e1_src = extract_function(
-        "\n".join(code_cells(E1_NB)), "add_safe_divisions_postlink"
+        "\n".join(code_cells(e1_nb)), "add_safe_divisions_postlink"
     )
 
     if base_src == e1_src:
-        print("FAIL: the E1 notebook's function is identical to the baseline -- "
+        print("  FAIL: the instrumented function is identical to the baseline -- "
               "the patch did not apply")
-        return 1
+        return 1, 1
 
     checks = 0
     failures = 0
+    # Upstream rejects are rare per-seed, so gather them across the whole sweep.
+    seen_stages: set[str] = set()
     for seed in range(8):
         nodes_by_id, edges = synthetic_graph(seed)
         # Vary the DeepCenter scores so the veto actually fires on some seeds.
@@ -259,20 +266,25 @@ def main() -> int:
 
         added = base_stats["safe_divisions_added"]
         geo = base_stats["safe_division_geometric_candidates"]
-        if len(e1_rows) != geo:
+        # e1-dump logs only the geometry survivors; e1b logs every candidate and
+        # tags it with the gate that rejected it, so it must log at least as many.
+        if len(e1_rows) < geo:
             failures += 1
             print(f"  seed {seed}: FAIL -- logged {len(e1_rows)} rows but "
                   f"safe_division_geometric_candidates={geo}")
             continue
+        seen_stages.update(
+            r["reject_stage"] for r in e1_rows if "reject_stage" in r
+        )
         print(f"  seed {seed}: OK  edges={len(base_out)} added={added} "
               f"geometric={geo} logged={len(e1_rows)}")
 
     # The log must carry the fields the ranker will train on.
-    expected_fields = {
+    core_fields = {
         "dataset", "t", "source_id", "candidate_id", "existing_child_id",
         "parent_dist_um", "sister_dist_um", "child_dist_um", "symmetry_ratio",
         "diverge_margin_um", "greedy_score", "deepcenter_score", "n_source_ids",
-        "n_candidate_ids", "frame_cap", "is_mutual_nn", "deepcenter_ok", "symmetry_ok",
+        "n_candidate_ids", "frame_cap", "is_mutual_nn",
     }
     nodes_by_id, edges = synthetic_graph(0)
     _, rows = run_one(
@@ -280,15 +292,31 @@ def main() -> int:
     )
     checks += 1
     if rows:
-        missing = expected_fields - set(rows[0])
-        if missing:
+        got = set(rows[0])
+        missing = core_fields - got
+        # Either the gate-outcome pair (e1-dump) or the reject reason (e1b).
+        has_outcome = "reject_stage" in got or {"deepcenter_ok", "symmetry_ok"} <= got
+        if missing or not has_outcome:
             failures += 1
-            print(f"  fields: FAIL -- missing {sorted(missing)}")
+            print(f"  fields: FAIL -- missing {sorted(missing)}"
+                  f"{' and a gate-outcome column' if not has_outcome else ''}")
         else:
             print(f"  fields: OK  {len(rows[0])} columns per row")
     else:
         failures += 1
         print("  fields: FAIL -- no rows logged on the field-check graph")
+
+    # e1b must record the upstream rejects the first dump threw away.
+    if rows and "reject_stage" in rows[0]:
+        checks += 1
+        if not any(
+            s.startswith("divergence") or s == "mutual_nn" for s in seen_stages
+        ):
+            failures += 1
+            print(f"  reject stages: FAIL -- only saw {sorted(seen_stages)}, "
+                  "no upstream rejects captured across the sweep")
+        else:
+            print(f"  reject stages: OK  {sorted(seen_stages)}")
 
     # With logging off, nothing may be collected.
     _, off_rows = run_one(
@@ -300,6 +328,24 @@ def main() -> int:
         print(f"  off-switch: FAIL -- {len(off_rows)} rows logged with the flag off")
     else:
         print("  off-switch: OK  nothing logged")
+
+    print(f"  -> {checks - failures}/{checks} checks passed")
+    return checks, failures
+
+
+def main() -> int:
+    if not BASE_NB.is_file():
+        print(f"FAIL: missing baseline {BASE_NB}")
+        return 1
+
+    total_checks = 0
+    total_failures = 0
+    for nb in E1_NOTEBOOKS:
+        c, f = check_notebook(nb)
+        total_checks += c
+        total_failures += f
+
+    checks, failures = total_checks, total_failures
 
     print(f"\n{checks - failures}/{checks} checks passed")
     return 1 if failures else 0
