@@ -56,7 +56,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "public" / "analyticaobscura__biohub-lb-941" / "biohub-lb-941.ipynb"
 TARGET = ROOT / "biohub-e1-dump.ipynb"
-SLUG = "biohub-e1-dump"
+# Kaggle derives the slug from the TITLE and ignores a non-matching `id`, so
+# these two must agree or a push silently creates a second kernel under the
+# title-derived slug. This pair is the one that already exists.
+SLUG = "biohub-e1-candidate-dump"
 TITLE = "Biohub E1 candidate dump"
 
 DOCKER_IMAGE = (
