@@ -1,4 +1,4 @@
-"""Verify the parent-driven claimed-candidate division pass.
+﻿"""Verify the parent-driven claimed-candidate division pass.
 
 The case that matters is the one `backdiv` could not reach: the daughter's WRONG
 parent is geometrically CLOSER than the true fork parent. divtrace says that is
@@ -49,7 +49,8 @@ def ns(**over):
         "CLAIMED_DIV_MAX_UM": 9.0,
         "CLAIMED_DIV_SISTER_MAX_UM": 14.0,
         "CLAIMED_DIV_MARGIN_UM": 0.0,
-        "CLAIMED_DIV_ALLOW_ORPHAN_DONOR": 0,
+        "CLAIMED_DIV_ALLOW_ORPHAN_DONOR": 1,
+        "CLAIMED_DIV_MAX_DONOR_CHILDREN": 1,
         "CLAIMED_DIV_FRAME_FRAC_CAP": 0.0076,
         "CLAIMED_DIV_GLOBAL_FRAC_CAP": 0.00375,
     }
@@ -59,11 +60,12 @@ def ns(**over):
 
 KEYS = ["claimed_div_parents_considered", "claimed_div_sister_rejected",
         "claimed_div_orphan_skipped", "claimed_div_margin_rejected",
-        "claimed_div_donor_childless_rejected", "claimed_div_skipped_cap",
+        "claimed_div_donor_childless_rejected",
+        "claimed_div_donor_forking_rejected", "claimed_div_skipped_cap",
         "claimed_div_skipped_frame_cap", "claimed_div_added"]
 
 
-def build(d_offset_um, q_offset_um, donor_spare=True, orphan=False,
+def build(d_offset_um, q_offset_um, donor_spare=False, orphan=False,
           n_filler=300, n_frames=5):
     """P holds C; D sits `d_offset_um` from P and is claimed by Q at `q_offset_um`.
 
@@ -179,16 +181,28 @@ def main() -> int:
           and st["claimed_div_orphan_skipped"] > 0,
           f"skipped={st['claimed_div_orphan_skipped']}")
 
-    print("\n=== donor guard ===")
+    print("\n=== donor policy (corrected after run 1) ===")
+    # A donor whose ONLY child is the daughter: orphaning it is the target case,
+    # and v1's guard blocking it is why margin >= -1.0 produced zero steals.
     nodes, edges, _ = build(-3.0, -12.0, donor_spare=False)
     st = {k: 0 for k in KEYS}
     run(src, ns(), nodes, edges, st)
-    check("sole-child donor protected", st["claimed_div_added"] == 0
+    check("sole-child donor CAN be orphaned", st["claimed_div_added"] == 1,
+          f"added={st['claimed_div_added']}")
+    st = {k: 0 for k in KEYS}
+    run(src, ns(CLAIMED_DIV_ALLOW_ORPHAN_DONOR=0), nodes, edges, st)
+    check("v1 policy still selectable", st["claimed_div_added"] == 0
           and st["claimed_div_donor_childless_rejected"] > 0,
           f"rej={st['claimed_div_donor_childless_rejected']}")
+
+    # A donor that is ALREADY forking must never be robbed -- doing so trades a
+    # real division for a speculative one, and cost div_tp 7 -> 4 in run 1.
+    nodes, edges, _ = build(-3.0, -12.0, donor_spare=True)
     st = {k: 0 for k in KEYS}
-    run(src, ns(CLAIMED_DIV_ALLOW_ORPHAN_DONOR=1), nodes, edges, st)
-    check("override permits", st["claimed_div_added"] == 1)
+    run(src, ns(), nodes, edges, st)
+    check("forking donor is never robbed", st["claimed_div_added"] == 0
+          and st["claimed_div_donor_forking_rejected"] > 0,
+          f"forking_rej={st['claimed_div_donor_forking_rejected']}")
 
     print("\n=== sister gate ===")
     nodes, edges, _ = build(-3.0, -12.0)
@@ -204,3 +218,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

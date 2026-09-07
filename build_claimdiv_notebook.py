@@ -1,4 +1,4 @@
-"""Parent-driven division repair over CLAIMED candidates.
+﻿"""Parent-driven division repair over CLAIMED candidates.
 
 Source: public/analyticaobscura__biohub-lb-942/biohub-lb-942.ipynb (public LB 0.942).
 
@@ -106,7 +106,15 @@ CLAIMED_DIV_SISTER_MAX_UM = float(os.environ.get("BIOHUB_CLAIMED_DIV_SISTER_MAX_
 # current parent. MAY BE NEGATIVE: the trace says the wrong parent is often the
 # geometrically closer one, so demanding an improvement can reject every real case.
 CLAIMED_DIV_MARGIN_UM = float(os.environ.get("BIOHUB_CLAIMED_DIV_MARGIN_UM", "0.0"))
-CLAIMED_DIV_ALLOW_ORPHAN_DONOR = int(os.environ.get("BIOHUB_CLAIMED_DIV_ALLOW_ORPHAN_DONOR", "0"))
+# Donor policy, corrected after run 1. The v1 guard required the donor to KEEP a
+# child, which is backwards: the target case is a daughter whose only link is the
+# wrong one, so leaving that donor childless is the correct outcome -- and the
+# guard blocked every case the pass exists for (zero steals at margin >= -1.0).
+# Meanwhile it permitted stealing from a donor with TWO children, which destroys
+# an already-correct fork; that is what took div_tp from 7 to 4 at margin -3.0.
+# So: a donor may be orphaned, but a forking donor is never robbed.
+CLAIMED_DIV_ALLOW_ORPHAN_DONOR = int(os.environ.get("BIOHUB_CLAIMED_DIV_ALLOW_ORPHAN_DONOR", "1"))
+CLAIMED_DIV_MAX_DONOR_CHILDREN = int(os.environ.get("BIOHUB_CLAIMED_DIV_MAX_DONOR_CHILDREN", "1"))
 CLAIMED_DIV_FRAME_FRAC_CAP = float(os.environ.get("BIOHUB_CLAIMED_DIV_FRAME_FRAC_CAP", "0.0076"))
 CLAIMED_DIV_GLOBAL_FRAC_CAP = float(os.environ.get("BIOHUB_CLAIMED_DIV_GLOBAL_FRAC_CAP", "0.00375"))'''
 
@@ -189,8 +197,13 @@ C5_FUNC = '''def add_claimed_divisions(
                 if (old_dist - parent_dist) < CLAIMED_DIV_MARGIN_UM:
                     stats["claimed_div_margin_rejected"] += 1
                     continue
-                if (not CLAIMED_DIV_ALLOW_ORPHAN_DONOR
-                        and len(children_of.get(old_parent, [])) <= 1):
+                _donor_kids = len(children_of.get(old_parent, []))
+                # Never rob a donor that is already forking -- that trades a real
+                # division for a speculative one and cost 3 true positives in v1.
+                if _donor_kids > CLAIMED_DIV_MAX_DONOR_CHILDREN:
+                    stats["claimed_div_donor_forking_rejected"] += 1
+                    continue
+                if not CLAIMED_DIV_ALLOW_ORPHAN_DONOR and _donor_kids <= 1:
                     stats["claimed_div_donor_childless_rejected"] += 1
                     continue
                 score = parent_dist + 0.15 * sister
@@ -256,7 +269,8 @@ C5_CALL_NEW = '''    edges = add_safe_divisions_postlink(
               f"considered={stats['claimed_div_parents_considered']} "
               f"margin_rej={stats['claimed_div_margin_rejected']} "
               f"sister_rej={stats['claimed_div_sister_rejected']} "
-              f"donor_rej={stats['claimed_div_donor_childless_rejected']}")
+              f"donor_orphan_rej={stats['claimed_div_donor_childless_rejected']} "
+              f"donor_forking_rej={stats['claimed_div_donor_forking_rejected']}")
 '''
 
 C5_STATS_OLD = '        "safe_division_skipped_cap": 0,'
@@ -266,6 +280,7 @@ C5_STATS_NEW = '''        "safe_division_skipped_cap": 0,
         "claimed_div_orphan_skipped": 0,
         "claimed_div_margin_rejected": 0,
         "claimed_div_donor_childless_rejected": 0,
+        "claimed_div_donor_forking_rejected": 0,
         "claimed_div_skipped_cap": 0,
         "claimed_div_skipped_frame_cap": 0,
         "claimed_div_added": 0,'''
@@ -275,6 +290,7 @@ C9_NEW = (
     '    "GAP_CLOSE_REUSE_UM", "OUTPUT_EDGE_MAX_UM",\n'
     '    "CLAIMED_DIV_ENABLE", "CLAIMED_DIV_MARGIN_UM", "CLAIMED_DIV_MAX_UM",\n'
     '    "CLAIMED_DIV_SISTER_MAX_UM", "CLAIMED_DIV_ALLOW_ORPHAN_DONOR",\n'
+    '    "CLAIMED_DIV_MAX_DONOR_CHILDREN",\n'
     '    "CLAIMED_DIV_GLOBAL_FRAC_CAP", "CLAIMED_DIV_FRAME_FRAC_CAP",\n'
     "]"
 )
@@ -294,19 +310,22 @@ C10_NEW = '''PP_CANDIDATES: dict[str, dict] = {
     # when the fork parent is geometrically worse, which the trace says is often
     # the real situation -- the wrong parent tends to be the closer one. Demanding
     # a strict improvement is what made backdiv reject every case.
-    "cd_m20": {"CLAIMED_DIV_ENABLE": 1, "CLAIMED_DIV_MARGIN_UM": 2.0},
-    "cd_m00": {"CLAIMED_DIV_ENABLE": 1, "CLAIMED_DIV_MARGIN_UM": 0.0},
+    # v1 located the band: margin >= -1.0 gave zero steals, -3.0 gave steals that
+    # cost 3 true positives -- but that damage was the donor guard letting forking
+    # donors be robbed, now forbidden. Re-sweep the same band with the corrected
+    # policy, finely, since this is where the transition lives.
     "cd_mneg1": {"CLAIMED_DIV_ENABLE": 1, "CLAIMED_DIV_MARGIN_UM": -1.0},
+    "cd_mneg2": {"CLAIMED_DIV_ENABLE": 1, "CLAIMED_DIV_MARGIN_UM": -2.0},
     "cd_mneg3": {"CLAIMED_DIV_ENABLE": 1, "CLAIMED_DIV_MARGIN_UM": -3.0},
+    "cd_mneg5": {"CLAIMED_DIV_ENABLE": 1, "CLAIMED_DIV_MARGIN_UM": -5.0},
     # Two of the 22 traced divisions have predicted sisters beyond the 14um gate
     # (max 16.23um), so this recovers those as well.
-    "cd_mneg1_s17": {"CLAIMED_DIV_ENABLE": 1, "CLAIMED_DIV_MARGIN_UM": -1.0,
+    "cd_mneg3_s17": {"CLAIMED_DIV_ENABLE": 1, "CLAIMED_DIV_MARGIN_UM": -3.0,
                      "CLAIMED_DIV_SISTER_MAX_UM": 17.0},
-    # The quotas were tuned for safe-div, which only ever ADDS edges. This pass is
-    # edge-neutral, so the same ceiling may simply be throttling it.
-    "cd_mneg1_cap2x": {"CLAIMED_DIV_ENABLE": 1, "CLAIMED_DIV_MARGIN_UM": -1.0,
-                       "CLAIMED_DIV_GLOBAL_FRAC_CAP": 0.0075,
-                       "CLAIMED_DIV_FRAME_FRAC_CAP": 0.0152},
+    # Control on the corrected policy: keep v1's rule (donor must retain a child)
+    # so the sweep can show directly what the donor fix was worth.
+    "cd_mneg3_v1donor": {"CLAIMED_DIV_ENABLE": 1, "CLAIMED_DIV_MARGIN_UM": -3.0,
+                         "CLAIMED_DIV_ALLOW_ORPHAN_DONOR": 0},
     # Control: the confirmed linking winner, so the sweep can still pick it.
     "tight55": {"MOTION_RELINK_TIGHT_UM": 5.5},
 }'''
@@ -404,3 +423,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
