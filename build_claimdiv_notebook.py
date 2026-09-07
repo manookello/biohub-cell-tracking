@@ -61,7 +61,17 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SOURCE = ROOT / "public" / "analyticaobscura__biohub-lb-942" / "biohub-lb-942.ipynb"
+# Base changed 2026-09-07 to redoctopusk/biohub-942tta: the public 0.942 plus one
+# cell-4 patch. The pipeline's detection TTA already runs 8 augmented views
+# through model.encode(), which returns (unet_features, det_logits) -- and the
+# baseline averages only det_logits, discarding all 8 augmented FEATURE maps.
+# unet_out is what feeds the edge transformer, so the edge model has been scoring
+# on a single un-augmented pass the whole time. That patch accumulates and
+# un-augments the features too: TTA-ensembled edge features for no extra GPU.
+# It matters here because divtrace says 16/29 divisions have the second daughter
+# linked to the WRONG node -- better edge features attack that at source, where
+# add_claimed_divisions only repairs it afterwards.
+SOURCE = ROOT / "public" / "redoctopusk__biohub-942tta" / "biohub-942tta.ipynb"
 TARGET = ROOT / "biohub-claimdiv.ipynb"
 SLUG = "biohub-claimdiv"
 TITLE = "Biohub claimdiv"
@@ -387,6 +397,12 @@ def main() -> None:
         "DeepCenter epoch 2": 'os.environ["BIOHUB_DEEPCENTER_EXPECTED_EPOCH"] = "2"',
         "holdout 20": 'os.environ["BIOHUB_VALIDATOR_N_PER_TYPE"] = "10"',
         "resubmit path": "write_test_submission(selected_label)",
+        # The base's own contribution: augmented encoder features are reused for
+        # the edge model instead of being discarded. Its no-op abort must survive,
+        # or a silent failure would read as a clean null result.
+        "edge-TTA installed": "EDGE_TTA patch installed and enabled in",
+        "edge-TTA enabled": "os.environ['BIOHUB_EDGE_FEATURE_TTA'] = '1'",
+        "edge-TTA no-op abort": "EDGE-TTA NO-OP",
     }
     for label, needle in required.items():
         if needle not in whole:
