@@ -6,6 +6,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A Kaggle **code-competition** workspace for *Biohub Cell Tracking During Development*.
 
+> **Baseline changed again 2026-09-13 — `baselines/baseline-0947-harmonic-fusion.ipynb`
+> (public LB 0.947) is the notebook to fork; see `baselines/README.md`.** Two facts govern every
+> number since then: the pilkwang U-Net weights were trained on all 199 train films *including
+> the 4 public-LB twins*, and the private test is a *third embryo*. Learned changes are judged by
+> embryo-holdout folds (train `6bba` → eval `44b6`, and the reverse), never by train-film proxies
+> or the public LB alone. The own-model work (division ranker, DeepCenter v2, U-Net recipe pair)
+> lives in `build_divdump_notebook.py` / `division_features.py` / `eval_division_holdout.py` /
+> `train_division_ranker.py`, `build_dctrain_notebook.py`, and `build_unetft_notebook.py`, each
+> with a `test_*.py`. Those builders stage into `kaggle_push/<name>/` and are pushed with
+> `kaggle kernels push -p kaggle_push/<name>` — not `push_to_kaggle.py`, which deletes
+> `kaggle_push/` wholesale before staging.
+>
 > **Baseline changed 2026-08-30 — read `baselines/README.md` first.**
 > `biohub-0-902-motion-division-calibration.ipynb` is no longer the reference. Two months of
 > tuning that lineage topped out at **0.912**; a different public lineage scores **0.932–0.933**

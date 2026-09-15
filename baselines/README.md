@@ -1,4 +1,24 @@
-# Baselines (from 2026-08-30)
+# Baselines
+
+## Current: `baseline-0947-harmonic-fusion.ipynb` (from 2026-09-13)
+
+A byte-identical pull of `amosokello451/biohub-harmonic-fusion-5d90b1` v1, which
+scored **0.947** on the public LB (submission 56182589, 2026-09-12). It is a fork of
+`flexonafft/biohub-harmonic-fusion` and mounts the same three pilkwang datasets as
+every public 0.933-0.948 kernel. 12 code cells, sha256
+`c08dda4a20b2164a5ce64c36c71f3ad740e572edc4bbaf083ce9b9ef0b4e18be`. The own-dataset
+builders (`build_dctrain_notebook.py`, `build_divdump_notebook.py`,
+`build_unetft_notebook.py`) pin that hash and refuse to build if it changes.
+
+Two facts to read before trusting any number measured with it:
+
+- The U-Net weights it runs were trained on all 199 train films, including the 4
+  public-LB twins. Any score on a train film, and the public LB itself, measures a
+  model that has seen the data.
+- The private test is a third embryo. Judge learned changes by embryo-holdout
+  folds (train on `6bba`, evaluate on `44b6`, and the reverse).
+
+## Previous: the 0.933 lineage (from 2026-08-30)
 
 **These replace `biohub-0-902-motion-division-calibration.ipynb` as the reference.**
 Do not start new work from the 0.902 notebook.
