@@ -1,0 +1,343 @@
+== Full-frame center detector training ==
+data_dir: /kaggle/input/competitions/biohub-cell-tracking-during-development/train
+output_dir: /kaggle/working/dc_v2/smoke
+{
+  "base_channels": 24,
+  "batch_size": 2,
+  "bg_quantile": 0.4,
+  "brightness_jitter": 0.0,
+  "epochs": 1,
+  "frames_per_movie": 4,
+  "gauss_sigma": 1.0,
+  "grad_clip_norm": null,
+  "learning_rate": 0.001,
+  "movie_limit": 4,
+  "norm_clip_hi": 6.0,
+  "norm_clip_lo": -0.5,
+  "norm_hi_pct": 99.5,
+  "norm_lo_pct": 50.0,
+  "num_workers": 2,
+  "pool_factor": 4,
+  "pos_thresh": 0.05,
+  "random_flip": true,
+  "seed": 2026,
+  "val_fraction": 0.1,
+  "w_bg": 1.0,
+  "w_ignore": 0.05,
+  "w_pos": 12.0,
+  "weight_decay": 0.0
+}
+/usr/local/lib/python3.12/dist-packages/dask/array/image.py:7: FutureWarning: `find_available_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.
+  from skimage.io import imread as sk_imread
+/usr/lib/python3.12/importlib/__init__.py:90: FutureWarning: `reset_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.
+  return _bootstrap._gcd_import(name[level:], package, level)
+samples: total=4 train=4 val=0
+train sample examples: ['44b6_0113de3b', '44b6_0b24845f', '44b6_0c582fdc', '44b6_0db75fae']
+val sample examples: []
+frames: train=16 val=4
+device: Tesla T4
+epoch=1/1 batch=1/8 (12.5%) train_loss=0.602112
+epoch=1/1 batch=8/8 (100.0%) train_loss=0.210187
+new best epoch=1 score=-0.104120 val_loss=0.104120
+epoch=1 done train_loss=0.210187 val_loss=0.104120 best_score=-0.104120 minutes=0.07
+Training complete.
+best: /kaggle/working/dc_v2/smoke/best.pt
+last: /kaggle/working/dc_v2/smoke/checkpoint_last.pt
+Loading best checkpoint for gate evaluation: /kaggle/working/dc_v2/smoke/best.pt
+gate-eval frame=1/4
+gate-eval frame=4/4
+Gate evaluation complete:
+[
+  {
+    "threshold": 0.1,
+    "frames": 4,
+    "n_gt_sparse": 1,
+    "n_pred": 4028,
+    "n_matched": 1,
+    "precision_sparse": 0.00024826216484607745,
+    "recall_sparse": 1.0,
+    "f1_sparse": 0.0004964010920824025,
+    "pred_per_frame": 1007.0,
+    "gt_per_frame": 0.25
+  },
+  {
+    "threshold": 0.15,
+    "frames": 4,
+    "n_gt_sparse": 1,
+    "n_pred": 3921,
+    "n_matched": 1,
+    "precision_sparse": 0.0002550369803621525,
+    "recall_sparse": 1.0,
+    "f1_sparse": 0.0005099439061703212,
+    "pred_per_frame": 980.25,
+    "gt_per_frame": 0.25
+  },
+  {
+    "threshold": 0.2,
+    "frames": 4,
+    "n_gt_sparse": 1,
+    "n_pred": 3113,
+    "n_matched": 1,
+    "precision_sparse": 0.00032123353678124,
+    "recall_sparse": 1.0,
+    "f1_sparse": 0.0006422607578676943,
+    "pred_per_frame": 778.25,
+    "gt_per_frame": 0.25
+  },
+  {
+    "threshold": 0.25,
+    "frames": 4,
+    "n_gt_sparse": 1,
+    "n_pred": 2744,
+    "n_matched": 1,
+    "precision_sparse": 0.00036443148688046647,
+    "recall_sparse": 1.0,
+    "f1_sparse": 0.0007285974499089253,
+    "pred_per_frame": 686.0,
+    "gt_per_frame": 0.25
+  },
+  {
+    "threshold": 0.3,
+    "frames": 4,
+    "n_gt_sparse": 1,
+    "n_pred": 2386,
+    "n_matched": 1,
+    "precision_sparse": 0.00041911148365465214,
+    "recall_sparse": 1.0,
+    "f1_sparse": 0.0008378718056137411,
+    "pred_per_frame": 596.5,
+    "gt_per_frame": 0.25
+  },
+  {
+    "threshold": 0.4,
+    "frames": 4,
+    "n_gt_sparse": 1,
+    "n_pred": 1838,
+    "n_matched": 1,
+    "precision_sparse": 0.000544069640914037,
+    "recall_sparse": 1.0,
+    "f1_sparse": 0.0010875475802066342,
+    "pred_per_frame": 459.5,
+    "gt_per_frame": 0.25
+  },
+  {
+    "threshold": 0.5,
+    "frames": 4,
+    "n_gt_sparse": 1,
+    "n_pred": 0,
+    "n_matched": 0,
+    "precision_sparse": NaN,
+    "recall_sparse": 0.0,
+    "f1_sparse": NaN,
+    "pred_per_frame": 0.0,
+    "gt_per_frame": 0.25
+  },
+  {
+    "threshold": 0.6,
+    "frames": 4,
+    "n_gt_sparse": 1,
+    "n_pred": 0,
+    "n_matched": 0,
+    "precision_sparse": NaN,
+    "recall_sparse": 0.0,
+    "f1_sparse": NaN,
+    "pred_per_frame": 0.0,
+    "gt_per_frame": 0.25
+  },
+  {
+    "threshold": 0.7,
+    "frames": 4,
+    "n_gt_sparse": 1,
+    "n_pred": 0,
+    "n_matched": 0,
+    "precision_sparse": NaN,
+    "recall_sparse": 0.0,
+    "f1_sparse": NaN,
+    "pred_per_frame": 0.0,
+    "gt_per_frame": 0.25
+  },
+  {
+    "threshold": 0.8,
+    "frames": 4,
+    "n_gt_sparse": 1,
+    "n_pred": 0,
+    "n_matched": 0,
+    "precision_sparse": NaN,
+    "recall_sparse": 0.0,
+    "f1_sparse": NaN,
+    "pred_per_frame": 0.0,
+    "gt_per_frame": 0.25
+  }
+]
+== Full-frame center detector training ==
+data_dir: /kaggle/input/competitions/biohub-cell-tracking-during-development/train
+output_dir: /kaggle/working/dc_v2/smoke
+{
+  "base_channels": 24,
+  "batch_size": 2,
+  "bg_quantile": 0.4,
+  "brightness_jitter": 0.0,
+  "epochs": 2,
+  "frames_per_movie": 4,
+  "gauss_sigma": 1.0,
+  "grad_clip_norm": null,
+  "learning_rate": 0.001,
+  "movie_limit": 4,
+  "norm_clip_hi": 6.0,
+  "norm_clip_lo": -0.5,
+  "norm_hi_pct": 99.5,
+  "norm_lo_pct": 50.0,
+  "num_workers": 2,
+  "pool_factor": 4,
+  "pos_thresh": 0.05,
+  "random_flip": true,
+  "seed": 2026,
+  "val_fraction": 0.1,
+  "w_bg": 1.0,
+  "w_ignore": 0.05,
+  "w_pos": 12.0,
+  "weight_decay": 0.0
+}
+/usr/local/lib/python3.12/dist-packages/dask/array/image.py:7: FutureWarning: `find_available_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.
+  from skimage.io import imread as sk_imread
+/usr/lib/python3.12/importlib/__init__.py:90: FutureWarning: `reset_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.
+  return _bootstrap._gcd_import(name[level:], package, level)
+samples: total=4 train=4 val=0
+train sample examples: ['44b6_0113de3b', '44b6_0b24845f', '44b6_0c582fdc', '44b6_0db75fae']
+val sample examples: []
+frames: train=16 val=4
+device: Tesla T4
+Resumed from epoch 1; best_score=-0.104120
+epoch=2/2 batch=1/8 (12.5%) train_loss=0.103936
+epoch=2/2 batch=8/8 (100.0%) train_loss=0.097802
+new best epoch=2 score=-0.086585 val_loss=0.086585
+epoch=2 done train_loss=0.097802 val_loss=0.086585 best_score=-0.086585 minutes=0.05
+Training complete.
+best: /kaggle/working/dc_v2/smoke/best.pt
+last: /kaggle/working/dc_v2/smoke/checkpoint_last.pt
+Loading best checkpoint for gate evaluation: /kaggle/working/dc_v2/smoke/best.pt
+gate-eval frame=1/4
+gate-eval frame=4/4
+Gate evaluation complete:
+[
+  {
+    "threshold": 0.1,
+    "frames": 4,
+    "n_gt_sparse": 1,
+    "n_pred": 5897,
+    "n_matched": 1,
+    "precision_sparse": 0.00016957775139901646,
+    "recall_sparse": 1.0,
+    "f1_sparse": 0.00033909799932180403,
+    "pred_per_frame": 1474.25,
+    "gt_per_frame": 0.25
+  },
+  {
+    "threshold": 0.15,
+    "frames": 4,
+    "n_gt_sparse": 1,
+    "n_pred": 4119,
+    "n_matched": 1,
+    "precision_sparse": 0.00024277737314882253,
+    "recall_sparse": 1.0,
+    "f1_sparse": 0.00048543689320388353,
+    "pred_per_frame": 1029.75,
+    "gt_per_frame": 0.25
+  },
+  {
+    "threshold": 0.2,
+    "frames": 4,
+    "n_gt_sparse": 1,
+    "n_pred": 4055,
+    "n_matched": 1,
+    "precision_sparse": 0.0002466091245376079,
+    "recall_sparse": 1.0,
+    "f1_sparse": 0.0004930966469428007,
+    "pred_per_frame": 1013.75,
+    "gt_per_frame": 0.25
+  },
+  {
+    "threshold": 0.25,
+    "frames": 4,
+    "n_gt_sparse": 1,
+    "n_pred": 3651,
+    "n_matched": 1,
+    "precision_sparse": 0.0002738975623116954,
+    "recall_sparse": 1.0,
+    "f1_sparse": 0.0005476451259583789,
+    "pred_per_frame": 912.75,
+    "gt_per_frame": 0.25
+  },
+  {
+    "threshold": 0.3,
+    "frames": 4,
+    "n_gt_sparse": 1,
+    "n_pred": 3460,
+    "n_matched": 1,
+    "precision_sparse": 0.00028901734104046245,
+    "recall_sparse": 1.0,
+    "f1_sparse": 0.0005778676683039585,
+    "pred_per_frame": 865.0,
+    "gt_per_frame": 0.25
+  },
+  {
+    "threshold": 0.4,
+    "frames": 4,
+    "n_gt_sparse": 1,
+    "n_pred": 855,
+    "n_matched": 0,
+    "precision_sparse": 0.0,
+    "recall_sparse": 0.0,
+    "f1_sparse": NaN,
+    "pred_per_frame": 213.75,
+    "gt_per_frame": 0.25
+  },
+  {
+    "threshold": 0.5,
+    "frames": 4,
+    "n_gt_sparse": 1,
+    "n_pred": 0,
+    "n_matched": 0,
+    "precision_sparse": NaN,
+    "recall_sparse": 0.0,
+    "f1_sparse": NaN,
+    "pred_per_frame": 0.0,
+    "gt_per_frame": 0.25
+  },
+  {
+    "threshold": 0.6,
+    "frames": 4,
+    "n_gt_sparse": 1,
+    "n_pred": 0,
+    "n_matched": 0,
+    "precision_sparse": NaN,
+    "recall_sparse": 0.0,
+    "f1_sparse": NaN,
+    "pred_per_frame": 0.0,
+    "gt_per_frame": 0.25
+  },
+  {
+    "threshold": 0.7,
+    "frames": 4,
+    "n_gt_sparse": 1,
+    "n_pred": 0,
+    "n_matched": 0,
+    "precision_sparse": NaN,
+    "recall_sparse": 0.0,
+    "f1_sparse": NaN,
+    "pred_per_frame": 0.0,
+    "gt_per_frame": 0.25
+  },
+  {
+    "threshold": 0.8,
+    "frames": 4,
+    "n_gt_sparse": 1,
+    "n_pred": 0,
+    "n_matched": 0,
+    "precision_sparse": NaN,
+    "recall_sparse": 0.0,
+    "f1_sparse": NaN,
+    "pred_per_frame": 0.0,
+    "gt_per_frame": 0.25
+  }
+]

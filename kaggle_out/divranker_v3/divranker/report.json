@@ -1,0 +1,233 @@
+{
+  "dump": "/kaggle/input/notebooks/amosokello451/biohub-divdump/divdump",
+  "films": 102,
+  "threshold_kind": "within_film_percentile",
+  "candidate_config": {
+    "parent_max_um": 15.0
+  },
+  "division_features_sha256": "97b688812900699cc2cc7d8242c2ff6feb1410303bed3210e8708f37e611f08a",
+  "folds": {
+    "X-44b6": {
+      "train_embryos": [
+        "zs01",
+        "zs03",
+        "zs04",
+        "zs05"
+      ],
+      "eval_embryo": "44b6",
+      "selection": {
+        "chosen": "geometry+claim",
+        "threshold": 0.999,
+        "threshold_kind": "within_film_percentile",
+        "inner": {
+          "geometry": {
+            "ap": 0.0036866311035738592,
+            "threshold": 0.999,
+            "f05": 0.013533834586466164
+          },
+          "geometry+claim": {
+            "ap": 0.004025971043702797,
+            "threshold": 0.999,
+            "f05": 0.01515151515151515
+          },
+          "geometry+claim+image": {
+            "ap": 0.003390112279427696,
+            "threshold": 0.998,
+            "f05": 0.009895909690661195
+          },
+          "all": {
+            "ap": 0.003444541831105214,
+            "threshold": 0.998,
+            "f05": 0.0096058061761776
+          }
+        }
+      },
+      "eval_ranking": {
+        "ap": 0.004912001032903677,
+        "auc": 0.8341136150257022,
+        "positives": 23,
+        "rows": 54992
+      },
+      "summary": {
+        "none": {
+          "adjusted_edge_jaccard": 0.9071351017632658,
+          "division_jaccard": 0.0,
+          "proxy_score": 0.9071351017632658,
+          "div_tp": 0,
+          "div_fp": 0,
+          "div_fn": 26,
+          "missed_gt_nodes": 73,
+          "spurious_pred_nodes": 770173,
+          "edges_recovered": 7281,
+          "edges_fragmented": 293,
+          "edges_lost_to_detection": 105,
+          "wrong_association_edges": 9,
+          "forks_added": 0,
+          "t_pred_over_t_true": 0.7521236461936797
+        },
+        "stock": {
+          "adjusted_edge_jaccard": 0.9080561626164103,
+          "division_jaccard": 0.16666666666666666,
+          "proxy_score": 0.924722829283077,
+          "div_tp": 7,
+          "div_fp": 16,
+          "div_fn": 19,
+          "missed_gt_nodes": 70,
+          "spurious_pred_nodes": 770470,
+          "edges_recovered": 7296,
+          "edges_fragmented": 284,
+          "edges_lost_to_detection": 99,
+          "wrong_association_edges": 9,
+          "forks_added": 604,
+          "t_pred_over_t_true": 0.752413695753481
+        },
+        "ranker": {
+          "adjusted_edge_jaccard": 0.9054466432529009,
+          "division_jaccard": 0.12307692307692308,
+          "proxy_score": 0.9177543355605933,
+          "div_tp": 8,
+          "div_fp": 39,
+          "div_fn": 18,
+          "missed_gt_nodes": 74,
+          "spurious_pred_nodes": 771371,
+          "edges_recovered": 7293,
+          "edges_fragmented": 280,
+          "edges_lost_to_detection": 106,
+          "wrong_association_edges": 12,
+          "forks_added": 2335,
+          "t_pred_over_t_true": 0.7532809439372874
+        },
+        "ranker_nosteal": {
+          "adjusted_edge_jaccard": 0.9064001203676463,
+          "division_jaccard": 0.12121212121212122,
+          "proxy_score": 0.9185213324888584,
+          "div_tp": 8,
+          "div_fp": 40,
+          "div_fn": 18,
+          "missed_gt_nodes": 71,
+          "spurious_pred_nodes": 771452,
+          "edges_recovered": 7299,
+          "edges_fragmented": 278,
+          "edges_lost_to_detection": 102,
+          "wrong_association_edges": 12,
+          "forks_added": 2285,
+          "t_pred_over_t_true": 0.7533621578140318
+        }
+      },
+      "gate": false
+    },
+    "X-6bba": {
+      "train_embryos": [
+        "zs01",
+        "zs03",
+        "zs04",
+        "zs05"
+      ],
+      "eval_embryo": "6bba",
+      "selection": {
+        "chosen": "geometry+claim",
+        "threshold": 0.999,
+        "threshold_kind": "within_film_percentile",
+        "inner": {
+          "geometry": {
+            "ap": 0.0036866311035738592,
+            "threshold": 0.999,
+            "f05": 0.013533834586466164
+          },
+          "geometry+claim": {
+            "ap": 0.004025971043702797,
+            "threshold": 0.999,
+            "f05": 0.01515151515151515
+          },
+          "geometry+claim+image": {
+            "ap": 0.003390112279427696,
+            "threshold": 0.998,
+            "f05": 0.009895909690661195
+          },
+          "all": {
+            "ap": 0.003444541831105214,
+            "threshold": 0.998,
+            "f05": 0.0096058061761776
+          }
+        }
+      },
+      "eval_ranking": {
+        "ap": 0.008356565329901103,
+        "auc": 0.8971306217026788,
+        "positives": 95,
+        "rows": 216808
+      },
+      "summary": {
+        "none": {
+          "adjusted_edge_jaccard": 0.9030543146610431,
+          "division_jaccard": 0.0,
+          "proxy_score": 0.9030543146610431,
+          "div_tp": 0,
+          "div_fp": 0,
+          "div_fn": 122,
+          "missed_gt_nodes": 1231,
+          "spurious_pred_nodes": 1225871,
+          "edges_recovered": 59823,
+          "edges_fragmented": 1796,
+          "edges_lost_to_detection": 1488,
+          "wrong_association_edges": 76,
+          "forks_added": 0,
+          "t_pred_over_t_true": 1.0304873714117293
+        },
+        "stock": {
+          "adjusted_edge_jaccard": 0.9031180636449827,
+          "division_jaccard": 0.1111111111111111,
+          "proxy_score": 0.9142291747560938,
+          "div_tp": 19,
+          "div_fp": 49,
+          "div_fn": 103,
+          "missed_gt_nodes": 1219,
+          "spurious_pred_nodes": 1226387,
+          "edges_recovered": 59864,
+          "edges_fragmented": 1770,
+          "edges_lost_to_detection": 1473,
+          "wrong_association_edges": 76,
+          "forks_added": 1096,
+          "t_pred_over_t_true": 1.0309091097885636
+        },
+        "ranker": {
+          "adjusted_edge_jaccard": 0.9017657042200345,
+          "division_jaccard": 0.024193548387096774,
+          "proxy_score": 0.9041850590587442,
+          "div_tp": 6,
+          "div_fp": 126,
+          "div_fn": 116,
+          "missed_gt_nodes": 1217,
+          "spurious_pred_nodes": 1227191,
+          "edges_recovered": 59851,
+          "edges_fragmented": 1786,
+          "edges_lost_to_detection": 1470,
+          "wrong_association_edges": 77,
+          "forks_added": 3231,
+          "t_pred_over_t_true": 1.0315528998107768
+        },
+        "ranker_nosteal": {
+          "adjusted_edge_jaccard": 0.9024421398718675,
+          "division_jaccard": 0.02643171806167401,
+          "proxy_score": 0.9050853116780349,
+          "div_tp": 6,
+          "div_fp": 105,
+          "div_fn": 116,
+          "missed_gt_nodes": 1221,
+          "spurious_pred_nodes": 1227526,
+          "edges_recovered": 59864,
+          "edges_fragmented": 1769,
+          "edges_lost_to_detection": 1474,
+          "wrong_association_edges": 75,
+          "forks_added": 2724,
+          "t_pred_over_t_true": 1.0318172850432241
+        }
+      },
+      "gate": false
+    }
+  },
+  "protocol": "external",
+  "train_dump": "/kaggle/input/biohub-divdump-crops/divdump",
+  "train_films": 57,
+  "gate_G_A": false
+}

@@ -1,0 +1,45 @@
+{
+  "status": "early_stop(best_epoch=8)",
+  "final": true,
+  "epochs_completed": 21,
+  "best_epoch": 8,
+  "best_val_loss": 0.03592997579835355,
+  "elapsed_min": 134.6077545841535,
+  "calls": [
+    {
+      "from": 0,
+      "to": 1,
+      "wall_min": 6.772885322570801,
+      "epoch_min_sum": 5.669919105370839,
+      "returncode": 0
+    },
+    {
+      "from": 1,
+      "to": 6,
+      "wall_min": 31.81223485072454,
+      "epoch_min_sum": 30.772642429669695,
+      "returncode": 0
+    },
+    {
+      "from": 6,
+      "to": 11,
+      "wall_min": 32.09010376135508,
+      "epoch_min_sum": 30.724558234214783,
+      "returncode": 0
+    },
+    {
+      "from": 11,
+      "to": 16,
+      "wall_min": 31.95780417919159,
+      "epoch_min_sum": 30.812155667940775,
+      "returncode": 0
+    },
+    {
+      "from": 16,
+      "to": 21,
+      "wall_min": 31.974619257450104,
+      "epoch_min_sum": 30.772508986790974,
+      "returncode": 0
+    }
+  ]
+}

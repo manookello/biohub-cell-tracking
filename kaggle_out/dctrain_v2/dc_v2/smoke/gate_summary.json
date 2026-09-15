@@ -1,0 +1,145 @@
+{
+  "evaluated_frames": 4,
+  "match_radius_um": 7.0,
+  "max_frames": 4,
+  "notes": [
+    "Sparse-label precision/recall are calibration features, not complete-cell metrics.",
+    "Use high precision thresholds as conservative node-rescue gates."
+  ],
+  "peak_min_distance": 1,
+  "peak_sample_limit": 50000,
+  "threshold_metrics": [
+    {
+      "f1_sparse": 0.00033909799932180403,
+      "frames": 4,
+      "gt_per_frame": 0.25,
+      "n_gt_sparse": 1,
+      "n_matched": 1,
+      "n_pred": 5897,
+      "precision_sparse": 0.00016957775139901646,
+      "pred_per_frame": 1474.25,
+      "recall_sparse": 1.0,
+      "threshold": 0.1
+    },
+    {
+      "f1_sparse": 0.00048543689320388353,
+      "frames": 4,
+      "gt_per_frame": 0.25,
+      "n_gt_sparse": 1,
+      "n_matched": 1,
+      "n_pred": 4119,
+      "precision_sparse": 0.00024277737314882253,
+      "pred_per_frame": 1029.75,
+      "recall_sparse": 1.0,
+      "threshold": 0.15
+    },
+    {
+      "f1_sparse": 0.0004930966469428007,
+      "frames": 4,
+      "gt_per_frame": 0.25,
+      "n_gt_sparse": 1,
+      "n_matched": 1,
+      "n_pred": 4055,
+      "precision_sparse": 0.0002466091245376079,
+      "pred_per_frame": 1013.75,
+      "recall_sparse": 1.0,
+      "threshold": 0.2
+    },
+    {
+      "f1_sparse": 0.0005476451259583789,
+      "frames": 4,
+      "gt_per_frame": 0.25,
+      "n_gt_sparse": 1,
+      "n_matched": 1,
+      "n_pred": 3651,
+      "precision_sparse": 0.0002738975623116954,
+      "pred_per_frame": 912.75,
+      "recall_sparse": 1.0,
+      "threshold": 0.25
+    },
+    {
+      "f1_sparse": 0.0005778676683039585,
+      "frames": 4,
+      "gt_per_frame": 0.25,
+      "n_gt_sparse": 1,
+      "n_matched": 1,
+      "n_pred": 3460,
+      "precision_sparse": 0.00028901734104046245,
+      "pred_per_frame": 865.0,
+      "recall_sparse": 1.0,
+      "threshold": 0.3
+    },
+    {
+      "f1_sparse": NaN,
+      "frames": 4,
+      "gt_per_frame": 0.25,
+      "n_gt_sparse": 1,
+      "n_matched": 0,
+      "n_pred": 855,
+      "precision_sparse": 0.0,
+      "pred_per_frame": 213.75,
+      "recall_sparse": 0.0,
+      "threshold": 0.4
+    },
+    {
+      "f1_sparse": NaN,
+      "frames": 4,
+      "gt_per_frame": 0.25,
+      "n_gt_sparse": 1,
+      "n_matched": 0,
+      "n_pred": 0,
+      "precision_sparse": NaN,
+      "pred_per_frame": 0.0,
+      "recall_sparse": 0.0,
+      "threshold": 0.5
+    },
+    {
+      "f1_sparse": NaN,
+      "frames": 4,
+      "gt_per_frame": 0.25,
+      "n_gt_sparse": 1,
+      "n_matched": 0,
+      "n_pred": 0,
+      "precision_sparse": NaN,
+      "pred_per_frame": 0.0,
+      "recall_sparse": 0.0,
+      "threshold": 0.6
+    },
+    {
+      "f1_sparse": NaN,
+      "frames": 4,
+      "gt_per_frame": 0.25,
+      "n_gt_sparse": 1,
+      "n_matched": 0,
+      "n_pred": 0,
+      "precision_sparse": NaN,
+      "pred_per_frame": 0.0,
+      "recall_sparse": 0.0,
+      "threshold": 0.7
+    },
+    {
+      "f1_sparse": NaN,
+      "frames": 4,
+      "gt_per_frame": 0.25,
+      "n_gt_sparse": 1,
+      "n_matched": 0,
+      "n_pred": 0,
+      "precision_sparse": NaN,
+      "pred_per_frame": 0.0,
+      "recall_sparse": 0.0,
+      "threshold": 0.8
+    }
+  ],
+  "thresholds": [
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8
+  ]
+}

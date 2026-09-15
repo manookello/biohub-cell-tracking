@@ -1,0 +1,26 @@
+
+EXTERNAL: train ['zs01', 'zs03', 'zs04', 'zs05'] (57 films)
+  labelled rows: 1700401 (602 positive)
+    inner geometry               AP=0.0037 F0.5=0.0135 @ pct 0.999
+    inner geometry+claim         AP=0.0040 F0.5=0.0152 @ pct 0.999
+    inner geometry+claim+image   AP=0.0034 F0.5=0.0099 @ pct 0.998
+    inner all                    AP=0.0034 F0.5=0.0096 @ pct 0.998
+
+EXTERNAL -> eval 44b6 (29 films)
+  chosen geometry+claim @ pct 0.999; eval ranking {'ap': 0.004912001032903677, 'auc': 0.8341136150257022, 'positives': 23, 'rows': 54992}
+  none            proxy=0.90714 adj=0.90714 divJ=0.0000 tp/fp/fn=0/0/26 forks=0 T_pred/T_true=0.752
+  stock           proxy=0.92472 adj=0.90806 divJ=0.1667 tp/fp/fn=7/16/19 forks=604 T_pred/T_true=0.752
+  ranker          proxy=0.91775 adj=0.90545 divJ=0.1231 tp/fp/fn=8/39/18 forks=2335 T_pred/T_true=0.753
+  ranker_nosteal  proxy=0.91852 adj=0.90640 divJ=0.1212 tp/fp/fn=8/40/18 forks=2285 T_pred/T_true=0.753
+  G-A external->44b6: FAIL
+
+EXTERNAL -> eval 6bba (73 films)
+  chosen geometry+claim @ pct 0.999; eval ranking {'ap': 0.008356565329901103, 'auc': 0.8971306217026788, 'positives': 95, 'rows': 216808}
+  none            proxy=0.90305 adj=0.90305 divJ=0.0000 tp/fp/fn=0/0/122 forks=0 T_pred/T_true=1.030
+  stock           proxy=0.91423 adj=0.90312 divJ=0.1111 tp/fp/fn=19/49/103 forks=1096 T_pred/T_true=1.031
+  ranker          proxy=0.90419 adj=0.90177 divJ=0.0242 tp/fp/fn=6/126/116 forks=3231 T_pred/T_true=1.032
+  ranker_nosteal  proxy=0.90509 adj=0.90244 divJ=0.0264 tp/fp/fn=6/105/116 forks=2724 T_pred/T_true=1.032
+  G-A external->6bba: FAIL
+
+GATE G-A (all folds): FAIL -> /kaggle/working/divranker/report.json
+final model: geometry+claim @ pct 0.999 on 1700401 rows -> /kaggle/working/divranker

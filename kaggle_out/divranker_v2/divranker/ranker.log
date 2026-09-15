@@ -1,0 +1,29 @@
+
+FOLD A: train 6bba (73 films) -> eval 44b6 (29 films)
+  labelled rows: 216808 (95 positive)
+    inner geometry               AP=0.0275 F0.5=0.0901 @ pct 0.999
+    inner geometry+claim         AP=0.0383 F0.5=0.0688 @ pct 0.998
+    inner geometry+claim+image   AP=0.0577 F0.5=0.1233 @ pct 0.999
+    inner all                    AP=0.0587 F0.5=0.1035 @ pct 0.999
+  chosen all @ pct 0.999; eval ranking {'ap': 0.13202696657164437, 'auc': 0.8759142504826831, 'positives': 23, 'rows': 54992}
+  none            proxy=0.90714 adj=0.90714 divJ=0.0000 tp/fp/fn=0/0/26 forks=0 T_pred/T_true=0.752
+  stock           proxy=0.92472 adj=0.90806 divJ=0.1667 tp/fp/fn=7/16/19 forks=604 T_pred/T_true=0.752
+  ranker          proxy=0.92358 adj=0.90758 divJ=0.1600 tp/fp/fn=8/24/18 forks=2792 T_pred/T_true=0.753
+  ranker_nosteal  proxy=0.92267 adj=0.90699 divJ=0.1569 tp/fp/fn=8/25/18 forks=2660 T_pred/T_true=0.754
+  G-A fold A: FAIL
+
+FOLD B: train 44b6 (29 films) -> eval 6bba (73 films)
+  labelled rows: 54992 (23 positive)
+    inner geometry               AP=0.0276 F0.5=0.0585 @ pct 0.999
+    inner geometry+claim         AP=0.0746 F0.5=0.1185 @ pct 0.999
+    inner geometry+claim+image   AP=0.0186 F0.5=0.0597 @ pct 0.998
+    inner all                    AP=0.0215 F0.5=0.0760 @ pct 0.999
+  chosen geometry+claim @ pct 0.999; eval ranking {'ap': 0.01891371974763456, 'auc': 0.7981608224508427, 'positives': 95, 'rows': 216808}
+  none            proxy=0.90305 adj=0.90305 divJ=0.0000 tp/fp/fn=0/0/122 forks=0 T_pred/T_true=1.030
+  stock           proxy=0.91423 adj=0.90312 divJ=0.1111 tp/fp/fn=19/49/103 forks=1096 T_pred/T_true=1.031
+  ranker          proxy=0.90835 adj=0.90147 divJ=0.0688 tp/fp/fn=15/96/107 forks=3048 T_pred/T_true=1.030
+  ranker_nosteal  proxy=0.91148 adj=0.90294 divJ=0.0854 tp/fp/fn=14/42/108 forks=1272 T_pred/T_true=1.031
+  G-A fold B: FAIL
+
+GATE G-A (all folds): FAIL -> /kaggle/working/divranker/report.json
+final model: all @ pct 0.999 on 271800 rows -> /kaggle/working/divranker

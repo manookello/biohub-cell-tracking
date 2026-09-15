@@ -1,0 +1,90 @@
+{
+  "generator": "build_zebrahub_crops_notebook.py",
+  "module_sha256": "8603845eed4028f111940959697af38804433250f7945ac543ff806ea6090263",
+  "source": "https://public.czbiohub.org/royerlab/zebrahub/imaging/single-objective",
+  "source_scale_zyx": [
+    1.24,
+    0.439,
+    0.439
+  ],
+  "target_scale_zyx": [
+    1.625,
+    0.40625,
+    0.40625
+  ],
+  "crop_shape_zyx": [
+    64,
+    256,
+    256
+  ],
+  "extent_zyx": [
+    84,
+    237,
+    237
+  ],
+  "plan": [
+    {
+      "film": "ZSNS001",
+      "window_len": 25,
+      "window_starts": [
+        120,
+        520
+      ],
+      "n_boxes": 24
+    },
+    {
+      "film": "ZSNS001_tail",
+      "window_len": 25,
+      "window_starts": [
+        320
+      ],
+      "n_boxes": 12
+    },
+    {
+      "film": "ZSNS003",
+      "window_len": 25,
+      "window_starts": [
+        240
+      ],
+      "n_boxes": 16
+    },
+    {
+      "film": "ZSNS004",
+      "window_len": 25,
+      "window_starts": [
+        300
+      ],
+      "n_boxes": 16
+    },
+    {
+      "film": "ZSNS005",
+      "window_len": 25,
+      "window_starts": [
+        300
+      ],
+      "n_boxes": 16
+    }
+  ],
+  "films": {},
+  "crops": {},
+  "failures": [
+    {
+      "stage": "smoke",
+      "error": "ValueError(\"Usecols do not match columns, columns expected but not found: ['id', 'parent_id']\")",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/ipykernel_16/3948070159.py\", line 8, in <cell line: 0>\n    _zh_tracks = zh_load_tracks(_zh_plan[\"film\"])\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/ipykernel_16/1734011893.py\", line 49, in zh_load_tracks\n    return pd.read_csv(dest, usecols=[\"t\", \"z\", \"y\", \"x\", \"id\", \"parent_id\"],\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/pandas/io/parsers/readers.py\", line 1026, in read_csv\n    return _read(filepath_or_buffer, kwds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/pandas/io/parsers/readers.py\", line 620, in _read\n    parser = TextFileReader(filepath_or_buffer, **kwds)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/pandas/io/parsers/readers.py\", line 1620, in __init__\n    self._engine = self._make_engine(f, self.engine)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/pandas/io/parsers/readers.py\", line 1898, in _make_engine\n    return mapping[engine](f, **self.options)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/pandas/io/parsers/c_parser_wrapper.py\", line 140, in __init__\n    self._validate_usecols_names(usecols, self.orig_names)\n  File \"/usr/local/lib/python3.12/dist-packages/pandas/io/parsers/base_parser.py\", line 988, in _validate_usecols_names\n    raise ValueError(\nValueError: Usecols do not match columns, columns expected but not found: ['id', 'parent_id']\n"
+    }
+  ],
+  "smoke": {
+    "ok": false
+  },
+  "summary": {
+    "valid_crops": 0,
+    "invalid_removed": [],
+    "by_embryo": {},
+    "nodes": 0,
+    "edges": 0,
+    "divisions": 0,
+    "failures": 1,
+    "elapsed_h": 0.012
+  }
+}

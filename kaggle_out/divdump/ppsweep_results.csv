@@ -1,0 +1,2 @@
+config,adjusted_edge_jaccard,division_jaccard,proxy_score,div_tp,div_fp,div_fn,missed_gt_nodes,spurious_pred_nodes,edges_recovered,edges_fragmented,edges_lost_to_detection,wrong_association_edges,n_samples,seconds,overrides
+base,0.9036587236698977,0.12206572769953052,0.9158652964398508,26,65,122,1289,1996857,67160,2054,1572,85,102,5892.152804613113,{}

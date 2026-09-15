@@ -1,0 +1,2846 @@
+{
+  "generator": "build_zebrahub_crops_notebook.py",
+  "module_sha256": "95b51f27fead24e1e7623dd4f9febdcbc4d213499c44e414a5eeeecc5b719258",
+  "source": "https://public.czbiohub.org/royerlab/zebrahub/imaging/single-objective",
+  "source_scale_zyx": [
+    1.24,
+    0.439,
+    0.439
+  ],
+  "target_scale_zyx": [
+    1.625,
+    0.40625,
+    0.40625
+  ],
+  "crop_shape_zyx": [
+    64,
+    256,
+    256
+  ],
+  "extent_zyx": [
+    84,
+    237,
+    237
+  ],
+  "plan": [
+    {
+      "film": "ZSNS001",
+      "window_len": 25,
+      "window_starts": [
+        120,
+        520
+      ],
+      "n_boxes": 24
+    },
+    {
+      "film": "ZSNS001_tail",
+      "window_len": 25,
+      "window_starts": [
+        320
+      ],
+      "n_boxes": 12
+    },
+    {
+      "film": "ZSNS003",
+      "window_len": 25,
+      "window_starts": [
+        240
+      ],
+      "n_boxes": 16
+    },
+    {
+      "film": "ZSNS004",
+      "window_len": 25,
+      "window_starts": [
+        300
+      ],
+      "n_boxes": 16
+    },
+    {
+      "film": "ZSNS005",
+      "window_len": 25,
+      "window_starts": [
+        300
+      ],
+      "n_boxes": 16
+    }
+  ],
+  "films": {
+    "ZSNS001": {
+      "started_h": 0.043,
+      "windows": {
+        "120": {
+          "crops": 24,
+          "valid": 24
+        },
+        "520": {
+          "crops": 24,
+          "valid": 24
+        }
+      },
+      "meta": {
+        "n_frames": 791,
+        "array_zyx": [
+          448,
+          2174,
+          2423
+        ],
+        "chunk_zyx": [
+          128,
+          362,
+          362
+        ],
+        "dtype": "<u2",
+        "separator": "/"
+      },
+      "track_rows": 21697591
+    },
+    "ZSNS001_tail": {
+      "started_h": 1.088,
+      "windows": {
+        "320": {
+          "crops": 9,
+          "valid": 9
+        }
+      },
+      "meta": {
+        "n_frames": 791,
+        "array_zyx": [
+          420,
+          1217,
+          1091
+        ],
+        "chunk_zyx": [
+          128,
+          362,
+          362
+        ],
+        "dtype": "<u2",
+        "separator": "/"
+      },
+      "track_rows": 7505357
+    },
+    "ZSNS003": {
+      "started_h": 1.29,
+      "windows": {
+        "240": {
+          "crops": 16,
+          "valid": 16
+        }
+      },
+      "meta": {
+        "n_frames": 515,
+        "array_zyx": [
+          258,
+          1929,
+          2038
+        ],
+        "chunk_zyx": [
+          128,
+          1929,
+          2038
+        ],
+        "dtype": "<u2",
+        "separator": "/"
+      },
+      "track_rows": 4057611
+    },
+    "ZSNS004": {
+      "started_h": 1.439,
+      "windows": {
+        "300": {
+          "crops": 16,
+          "valid": 16
+        }
+      },
+      "meta": {
+        "n_frames": 600,
+        "array_zyx": [
+          294,
+          1926,
+          2581
+        ],
+        "chunk_zyx": [
+          128,
+          1926,
+          2304
+        ],
+        "dtype": "<u2",
+        "separator": "/"
+      },
+      "track_rows": 7239919
+    },
+    "ZSNS005": {
+      "started_h": 1.593,
+      "windows": {
+        "300": {
+          "crops": 16,
+          "valid": 16
+        }
+      },
+      "meta": {
+        "n_frames": 600,
+        "array_zyx": [
+          291,
+          1910,
+          2750
+        ],
+        "chunk_zyx": [
+          128,
+          1910,
+          2304
+        ],
+        "dtype": "<u2",
+        "separator": "/"
+      },
+      "track_rows": 6460782
+    }
+  },
+  "crops": {
+    "zs01_zsns001_z278y1510x424_t120": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        278,
+        1510,
+        424
+      ],
+      "t0": 120,
+      "n_frames": 25,
+      "nodes": 15223,
+      "edges": 14304,
+      "divisions": 245,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z150y424x1510_t120": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        424,
+        1510
+      ],
+      "t0": 120,
+      "n_frames": 25,
+      "nodes": 12650,
+      "edges": 11556,
+      "divisions": 462,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z150y1510x1510_t120": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        1510,
+        1510
+      ],
+      "t0": 120,
+      "n_frames": 25,
+      "nodes": 12458,
+      "edges": 11472,
+      "divisions": 361,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z150y62x786_t120": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        62,
+        786
+      ],
+      "t0": 120,
+      "n_frames": 25,
+      "nodes": 11424,
+      "edges": 10575,
+      "divisions": 377,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z150y62x1148_t120": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        62,
+        1148
+      ],
+      "t0": 120,
+      "n_frames": 25,
+      "nodes": 7933,
+      "edges": 7393,
+      "divisions": 202,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z278y1148x62_t120": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        278,
+        1148,
+        62
+      ],
+      "t0": 120,
+      "n_frames": 25,
+      "nodes": 7675,
+      "edges": 7102,
+      "divisions": 103,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z278y1510x1510_t120": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        278,
+        1510,
+        1510
+      ],
+      "t0": 120,
+      "n_frames": 25,
+      "nodes": 7130,
+      "edges": 6657,
+      "divisions": 45,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z278y1148x1510_t120": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        278,
+        1148,
+        1510
+      ],
+      "t0": 120,
+      "n_frames": 25,
+      "nodes": 6134,
+      "edges": 5666,
+      "divisions": 54,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z278y786x62_t120": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        278,
+        786,
+        62
+      ],
+      "t0": 120,
+      "n_frames": 25,
+      "nodes": 5552,
+      "edges": 5135,
+      "divisions": 86,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z278y424x424_t120": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        278,
+        424,
+        424
+      ],
+      "t0": 120,
+      "n_frames": 25,
+      "nodes": 5067,
+      "edges": 4748,
+      "divisions": 52,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z278y424x1510_t120": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        278,
+        424,
+        1510
+      ],
+      "t0": 120,
+      "n_frames": 25,
+      "nodes": 3191,
+      "edges": 3000,
+      "divisions": 23,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z150y786x62_t120": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        786,
+        62
+      ],
+      "t0": 120,
+      "n_frames": 25,
+      "nodes": 2553,
+      "edges": 2111,
+      "divisions": 99,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z150y1510x424_t120": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        1510,
+        424
+      ],
+      "t0": 120,
+      "n_frames": 25,
+      "nodes": 2643,
+      "edges": 2314,
+      "divisions": 117,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z278y1510x1148_t120": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        278,
+        1510,
+        1148
+      ],
+      "t0": 120,
+      "n_frames": 25,
+      "nodes": 2486,
+      "edges": 2336,
+      "divisions": 34,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z150y62x424_t120": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        62,
+        424
+      ],
+      "t0": 120,
+      "n_frames": 25,
+      "nodes": 2398,
+      "edges": 2215,
+      "divisions": 33,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z150y424x62_t120": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        424,
+        62
+      ],
+      "t0": 120,
+      "n_frames": 25,
+      "nodes": 2257,
+      "edges": 2027,
+      "divisions": 37,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z278y786x1510_t120": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        278,
+        786,
+        1510
+      ],
+      "t0": 120,
+      "n_frames": 25,
+      "nodes": 2256,
+      "edges": 2012,
+      "divisions": 26,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z150y1510x62_t120": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        1510,
+        62
+      ],
+      "t0": 120,
+      "n_frames": 25,
+      "nodes": 1632,
+      "edges": 1425,
+      "divisions": 45,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z150y1148x1510_t120": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        1148,
+        1510
+      ],
+      "t0": 120,
+      "n_frames": 25,
+      "nodes": 1635,
+      "edges": 1390,
+      "divisions": 79,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z278y1510x786_t120": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        278,
+        1510,
+        786
+      ],
+      "t0": 120,
+      "n_frames": 25,
+      "nodes": 1544,
+      "edges": 1432,
+      "divisions": 18,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z150y424x424_t120": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        424,
+        424
+      ],
+      "t0": 120,
+      "n_frames": 25,
+      "nodes": 1363,
+      "edges": 1115,
+      "divisions": 39,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z150y786x1510_t120": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        786,
+        1510
+      ],
+      "t0": 120,
+      "n_frames": 25,
+      "nodes": 1383,
+      "edges": 1183,
+      "divisions": 62,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z150y786x1872_t120": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        786,
+        1872
+      ],
+      "t0": 120,
+      "n_frames": 25,
+      "nodes": 1286,
+      "edges": 1053,
+      "divisions": 47,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z278y1510x62_t120": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        278,
+        1510,
+        62
+      ],
+      "t0": 120,
+      "n_frames": 25,
+      "nodes": 1003,
+      "edges": 916,
+      "divisions": 12,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z150y1510x1872_t520": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        1510,
+        1872
+      ],
+      "t0": 520,
+      "n_frames": 25,
+      "nodes": 26340,
+      "edges": 24713,
+      "divisions": 524,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z150y1510x424_t520": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        1510,
+        424
+      ],
+      "t0": 520,
+      "n_frames": 25,
+      "nodes": 24853,
+      "edges": 23343,
+      "divisions": 792,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z150y1510x786_t520": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        1510,
+        786
+      ],
+      "t0": 520,
+      "n_frames": 25,
+      "nodes": 20129,
+      "edges": 18800,
+      "divisions": 747,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z150y786x1872_t520": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        786,
+        1872
+      ],
+      "t0": 520,
+      "n_frames": 25,
+      "nodes": 16679,
+      "edges": 15732,
+      "divisions": 202,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z150y1148x1872_t520": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        1148,
+        1872
+      ],
+      "t0": 520,
+      "n_frames": 25,
+      "nodes": 15929,
+      "edges": 14769,
+      "divisions": 305,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z150y1872x1510_t520": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        1872,
+        1510
+      ],
+      "t0": 520,
+      "n_frames": 25,
+      "nodes": 14317,
+      "edges": 13509,
+      "divisions": 215,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z22y424x1510_t520": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        22,
+        424,
+        1510
+      ],
+      "t0": 520,
+      "n_frames": 25,
+      "nodes": 7355,
+      "edges": 6606,
+      "divisions": 226,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z150y1148x424_t520": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        1148,
+        424
+      ],
+      "t0": 520,
+      "n_frames": 25,
+      "nodes": 6790,
+      "edges": 5986,
+      "divisions": 331,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z150y1148x2179_t520": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        1148,
+        2179
+      ],
+      "t0": 520,
+      "n_frames": 25,
+      "nodes": 5979,
+      "edges": 5584,
+      "divisions": 93,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z150y1510x1148_t520": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        1510,
+        1148
+      ],
+      "t0": 520,
+      "n_frames": 25,
+      "nodes": 5430,
+      "edges": 5086,
+      "divisions": 136,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z22y786x1872_t520": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        22,
+        786,
+        1872
+      ],
+      "t0": 520,
+      "n_frames": 25,
+      "nodes": 4566,
+      "edges": 3971,
+      "divisions": 163,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z150y1510x1510_t520": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        1510,
+        1510
+      ],
+      "t0": 520,
+      "n_frames": 25,
+      "nodes": 4561,
+      "edges": 4166,
+      "divisions": 101,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z278y1510x1510_t520": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        278,
+        1510,
+        1510
+      ],
+      "t0": 520,
+      "n_frames": 25,
+      "nodes": 3796,
+      "edges": 3576,
+      "divisions": 36,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z150y1148x62_t520": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        1148,
+        62
+      ],
+      "t0": 520,
+      "n_frames": 25,
+      "nodes": 3404,
+      "edges": 3205,
+      "divisions": 65,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z278y1148x1510_t520": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        278,
+        1148,
+        1510
+      ],
+      "t0": 520,
+      "n_frames": 25,
+      "nodes": 2565,
+      "edges": 2410,
+      "divisions": 41,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z278y1510x786_t520": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        278,
+        1510,
+        786
+      ],
+      "t0": 520,
+      "n_frames": 25,
+      "nodes": 2488,
+      "edges": 2317,
+      "divisions": 24,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z150y1872x1148_t520": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        1872,
+        1148
+      ],
+      "t0": 520,
+      "n_frames": 25,
+      "nodes": 2153,
+      "edges": 2017,
+      "divisions": 28,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z278y1510x424_t520": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        278,
+        1510,
+        424
+      ],
+      "t0": 520,
+      "n_frames": 25,
+      "nodes": 2232,
+      "edges": 2081,
+      "divisions": 17,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z278y1148x424_t520": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        278,
+        1148,
+        424
+      ],
+      "t0": 520,
+      "n_frames": 25,
+      "nodes": 2199,
+      "edges": 2075,
+      "divisions": 32,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z278y1872x1510_t520": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        278,
+        1872,
+        1510
+      ],
+      "t0": 520,
+      "n_frames": 25,
+      "nodes": 2115,
+      "edges": 1933,
+      "divisions": 30,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z22y786x62_t520": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        22,
+        786,
+        62
+      ],
+      "t0": 520,
+      "n_frames": 25,
+      "nodes": 2008,
+      "edges": 1817,
+      "divisions": 152,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z22y424x424_t520": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        22,
+        424,
+        424
+      ],
+      "t0": 520,
+      "n_frames": 25,
+      "nodes": 1614,
+      "edges": 1359,
+      "divisions": 61,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z22y424x1872_t520": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        22,
+        424,
+        1872
+      ],
+      "t0": 520,
+      "n_frames": 25,
+      "nodes": 1584,
+      "edges": 1432,
+      "divisions": 42,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001_z278y786x1510_t520": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        278,
+        786,
+        1510
+      ],
+      "t0": 520,
+      "n_frames": 25,
+      "nodes": 1533,
+      "edges": 1427,
+      "divisions": 22,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001tail_z150y786x62_t320": {
+      "film": "ZSNS001_tail",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        786,
+        62
+      ],
+      "t0": 320,
+      "n_frames": 25,
+      "nodes": 14092,
+      "edges": 13314,
+      "divisions": 69,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001tail_z150y62x786_t320": {
+      "film": "ZSNS001_tail",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        62,
+        786
+      ],
+      "t0": 320,
+      "n_frames": 25,
+      "nodes": 14209,
+      "edges": 13388,
+      "divisions": 44,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001tail_z150y786x424_t320": {
+      "film": "ZSNS001_tail",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        786,
+        424
+      ],
+      "t0": 320,
+      "n_frames": 25,
+      "nodes": 13185,
+      "edges": 12477,
+      "divisions": 59,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001tail_z150y424x424_t320": {
+      "film": "ZSNS001_tail",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        424,
+        424
+      ],
+      "t0": 320,
+      "n_frames": 25,
+      "nodes": 12353,
+      "edges": 11647,
+      "divisions": 30,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001tail_z150y424x786_t320": {
+      "film": "ZSNS001_tail",
+      "embryo": "zs01",
+      "origin_zyx": [
+        150,
+        424,
+        786
+      ],
+      "t0": 320,
+      "n_frames": 25,
+      "nodes": 4269,
+      "edges": 4023,
+      "divisions": 12,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001tail_z22y62x786_t320": {
+      "film": "ZSNS001_tail",
+      "embryo": "zs01",
+      "origin_zyx": [
+        22,
+        62,
+        786
+      ],
+      "t0": 320,
+      "n_frames": 25,
+      "nodes": 3296,
+      "edges": 3028,
+      "divisions": 3,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001tail_z278y424x424_t320": {
+      "film": "ZSNS001_tail",
+      "embryo": "zs01",
+      "origin_zyx": [
+        278,
+        424,
+        424
+      ],
+      "t0": 320,
+      "n_frames": 25,
+      "nodes": 1463,
+      "edges": 1378,
+      "divisions": 3,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001tail_z278y424x62_t320": {
+      "film": "ZSNS001_tail",
+      "embryo": "zs01",
+      "origin_zyx": [
+        278,
+        424,
+        62
+      ],
+      "t0": 320,
+      "n_frames": 25,
+      "nodes": 718,
+      "edges": 674,
+      "divisions": 3,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs01_zsns001tail_z278y62x424_t320": {
+      "film": "ZSNS001_tail",
+      "embryo": "zs01",
+      "origin_zyx": [
+        278,
+        62,
+        424
+      ],
+      "t0": 320,
+      "n_frames": 25,
+      "nodes": 647,
+      "edges": 599,
+      "divisions": 2,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs03_zsns003_z150y1443x519_t240": {
+      "film": "ZSNS003",
+      "embryo": "zs03",
+      "origin_zyx": [
+        150,
+        1443,
+        519
+      ],
+      "t0": 240,
+      "n_frames": 25,
+      "nodes": 11606,
+      "edges": 10828,
+      "divisions": 20,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs03_zsns003_z150y1203x267_t240": {
+      "film": "ZSNS003",
+      "embryo": "zs03",
+      "origin_zyx": [
+        150,
+        1203,
+        267
+      ],
+      "t0": 240,
+      "n_frames": 25,
+      "nodes": 9404,
+      "edges": 8733,
+      "divisions": 38,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs03_zsns003_z150y963x267_t240": {
+      "film": "ZSNS003",
+      "embryo": "zs03",
+      "origin_zyx": [
+        150,
+        963,
+        267
+      ],
+      "t0": 240,
+      "n_frames": 25,
+      "nodes": 8867,
+      "edges": 8158,
+      "divisions": 40,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs03_zsns003_z22y483x267_t240": {
+      "film": "ZSNS003",
+      "embryo": "zs03",
+      "origin_zyx": [
+        22,
+        483,
+        267
+      ],
+      "t0": 240,
+      "n_frames": 25,
+      "nodes": 7544,
+      "edges": 6846,
+      "divisions": 25,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs03_zsns003_z22y243x519_t240": {
+      "film": "ZSNS003",
+      "embryo": "zs03",
+      "origin_zyx": [
+        22,
+        243,
+        519
+      ],
+      "t0": 240,
+      "n_frames": 25,
+      "nodes": 6358,
+      "edges": 5784,
+      "divisions": 19,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs03_zsns003_z150y1443x771_t240": {
+      "film": "ZSNS003",
+      "embryo": "zs03",
+      "origin_zyx": [
+        150,
+        1443,
+        771
+      ],
+      "t0": 240,
+      "n_frames": 25,
+      "nodes": 6092,
+      "edges": 5673,
+      "divisions": 16,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs03_zsns003_z22y1203x1527_t240": {
+      "film": "ZSNS003",
+      "embryo": "zs03",
+      "origin_zyx": [
+        22,
+        1203,
+        1527
+      ],
+      "t0": 240,
+      "n_frames": 25,
+      "nodes": 5647,
+      "edges": 5170,
+      "divisions": 23,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs03_zsns003_z22y963x1527_t240": {
+      "film": "ZSNS003",
+      "embryo": "zs03",
+      "origin_zyx": [
+        22,
+        963,
+        1527
+      ],
+      "t0": 240,
+      "n_frames": 25,
+      "nodes": 5355,
+      "edges": 4955,
+      "divisions": 16,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs03_zsns003_z150y1443x267_t240": {
+      "film": "ZSNS003",
+      "embryo": "zs03",
+      "origin_zyx": [
+        150,
+        1443,
+        267
+      ],
+      "t0": 240,
+      "n_frames": 25,
+      "nodes": 4367,
+      "edges": 4005,
+      "divisions": 6,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs03_zsns003_z22y243x1023_t240": {
+      "film": "ZSNS003",
+      "embryo": "zs03",
+      "origin_zyx": [
+        22,
+        243,
+        1023
+      ],
+      "t0": 240,
+      "n_frames": 25,
+      "nodes": 3847,
+      "edges": 3482,
+      "divisions": 8,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs03_zsns003_z150y723x267_t240": {
+      "film": "ZSNS003",
+      "embryo": "zs03",
+      "origin_zyx": [
+        150,
+        723,
+        267
+      ],
+      "t0": 240,
+      "n_frames": 25,
+      "nodes": 3338,
+      "edges": 3032,
+      "divisions": 13,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs03_zsns003_z22y243x267_t240": {
+      "film": "ZSNS003",
+      "embryo": "zs03",
+      "origin_zyx": [
+        22,
+        243,
+        267
+      ],
+      "t0": 240,
+      "n_frames": 25,
+      "nodes": 3098,
+      "edges": 2823,
+      "divisions": 11,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs03_zsns003_z150y1443x1023_t240": {
+      "film": "ZSNS003",
+      "embryo": "zs03",
+      "origin_zyx": [
+        150,
+        1443,
+        1023
+      ],
+      "t0": 240,
+      "n_frames": 25,
+      "nodes": 2999,
+      "edges": 2800,
+      "divisions": 14,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs03_zsns003_z150y1683x771_t240": {
+      "film": "ZSNS003",
+      "embryo": "zs03",
+      "origin_zyx": [
+        150,
+        1683,
+        771
+      ],
+      "t0": 240,
+      "n_frames": 25,
+      "nodes": 2780,
+      "edges": 2535,
+      "divisions": 1,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs03_zsns003_z150y1203x519_t240": {
+      "film": "ZSNS003",
+      "embryo": "zs03",
+      "origin_zyx": [
+        150,
+        1203,
+        519
+      ],
+      "t0": 240,
+      "n_frames": 25,
+      "nodes": 2499,
+      "edges": 2332,
+      "divisions": 5,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs03_zsns003_z22y723x1527_t240": {
+      "film": "ZSNS003",
+      "embryo": "zs03",
+      "origin_zyx": [
+        22,
+        723,
+        1527
+      ],
+      "t0": 240,
+      "n_frames": 25,
+      "nodes": 2568,
+      "edges": 2380,
+      "divisions": 12,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs04_zsns004_z150y483x525_t300": {
+      "film": "ZSNS004",
+      "embryo": "zs04",
+      "origin_zyx": [
+        150,
+        483,
+        525
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 11195,
+      "edges": 9983,
+      "divisions": 34,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs04_zsns004_z150y723x525_t300": {
+      "film": "ZSNS004",
+      "embryo": "zs04",
+      "origin_zyx": [
+        150,
+        723,
+        525
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 10666,
+      "edges": 9626,
+      "divisions": 52,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs04_zsns004_z22y1203x525_t300": {
+      "film": "ZSNS004",
+      "embryo": "zs04",
+      "origin_zyx": [
+        22,
+        1203,
+        525
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 10329,
+      "edges": 9186,
+      "divisions": 35,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs04_zsns004_z150y963x525_t300": {
+      "film": "ZSNS004",
+      "embryo": "zs04",
+      "origin_zyx": [
+        150,
+        963,
+        525
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 9767,
+      "edges": 9009,
+      "divisions": 54,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs04_zsns004_z150y243x779_t300": {
+      "film": "ZSNS004",
+      "embryo": "zs04",
+      "origin_zyx": [
+        150,
+        243,
+        779
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 8738,
+      "edges": 7656,
+      "divisions": 24,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs04_zsns004_z150y3x1287_t300": {
+      "film": "ZSNS004",
+      "embryo": "zs04",
+      "origin_zyx": [
+        150,
+        3,
+        1287
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 8277,
+      "edges": 7353,
+      "divisions": 25,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs04_zsns004_z150y3x1033_t300": {
+      "film": "ZSNS004",
+      "embryo": "zs04",
+      "origin_zyx": [
+        150,
+        3,
+        1033
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 7760,
+      "edges": 6832,
+      "divisions": 27,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs04_zsns004_z150y243x1033_t300": {
+      "film": "ZSNS004",
+      "embryo": "zs04",
+      "origin_zyx": [
+        150,
+        243,
+        1033
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 7424,
+      "edges": 6564,
+      "divisions": 24,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs04_zsns004_z150y723x271_t300": {
+      "film": "ZSNS004",
+      "embryo": "zs04",
+      "origin_zyx": [
+        150,
+        723,
+        271
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 5910,
+      "edges": 5253,
+      "divisions": 26,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs04_zsns004_z22y243x1795_t300": {
+      "film": "ZSNS004",
+      "embryo": "zs04",
+      "origin_zyx": [
+        22,
+        243,
+        1795
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 5638,
+      "edges": 4983,
+      "divisions": 22,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs04_zsns004_z150y243x1287_t300": {
+      "film": "ZSNS004",
+      "embryo": "zs04",
+      "origin_zyx": [
+        150,
+        243,
+        1287
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 4724,
+      "edges": 4160,
+      "divisions": 19,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs04_zsns004_z150y243x1541_t300": {
+      "film": "ZSNS004",
+      "embryo": "zs04",
+      "origin_zyx": [
+        150,
+        243,
+        1541
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 4487,
+      "edges": 4024,
+      "divisions": 13,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs04_zsns004_z22y1203x779_t300": {
+      "film": "ZSNS004",
+      "embryo": "zs04",
+      "origin_zyx": [
+        22,
+        1203,
+        779
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 4396,
+      "edges": 3993,
+      "divisions": 26,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs04_zsns004_z22y1203x1541_t300": {
+      "film": "ZSNS004",
+      "embryo": "zs04",
+      "origin_zyx": [
+        22,
+        1203,
+        1541
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 3519,
+      "edges": 3139,
+      "divisions": 11,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs04_zsns004_z150y3x1541_t300": {
+      "film": "ZSNS004",
+      "embryo": "zs04",
+      "origin_zyx": [
+        150,
+        3,
+        1541
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 3072,
+      "edges": 2660,
+      "divisions": 7,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs04_zsns004_z22y3x1795_t300": {
+      "film": "ZSNS004",
+      "embryo": "zs04",
+      "origin_zyx": [
+        22,
+        3,
+        1795
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 2933,
+      "edges": 2540,
+      "divisions": 10,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs05_zsns005_z22y477x525_t300": {
+      "film": "ZSNS005",
+      "embryo": "zs05",
+      "origin_zyx": [
+        22,
+        477,
+        525
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 13228,
+      "edges": 12193,
+      "divisions": 102,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs05_zsns005_z150y1429x525_t300": {
+      "film": "ZSNS005",
+      "embryo": "zs05",
+      "origin_zyx": [
+        150,
+        1429,
+        525
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 11914,
+      "edges": 10971,
+      "divisions": 100,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs05_zsns005_z150y1429x779_t300": {
+      "film": "ZSNS005",
+      "embryo": "zs05",
+      "origin_zyx": [
+        150,
+        1429,
+        779
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 10999,
+      "edges": 10139,
+      "divisions": 84,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs05_zsns005_z150y1191x525_t300": {
+      "film": "ZSNS005",
+      "embryo": "zs05",
+      "origin_zyx": [
+        150,
+        1191,
+        525
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 9792,
+      "edges": 9138,
+      "divisions": 57,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs05_zsns005_z22y1429x1795_t300": {
+      "film": "ZSNS005",
+      "embryo": "zs05",
+      "origin_zyx": [
+        22,
+        1429,
+        1795
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 9109,
+      "edges": 8134,
+      "divisions": 74,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs05_zsns005_z22y239x779_t300": {
+      "film": "ZSNS005",
+      "embryo": "zs05",
+      "origin_zyx": [
+        22,
+        239,
+        779
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 7462,
+      "edges": 6806,
+      "divisions": 39,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs05_zsns005_z22y1429x1541_t300": {
+      "film": "ZSNS005",
+      "embryo": "zs05",
+      "origin_zyx": [
+        22,
+        1429,
+        1541
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 7077,
+      "edges": 6405,
+      "divisions": 52,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs05_zsns005_z150y953x525_t300": {
+      "film": "ZSNS005",
+      "embryo": "zs05",
+      "origin_zyx": [
+        150,
+        953,
+        525
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 6004,
+      "edges": 5565,
+      "divisions": 27,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs05_zsns005_z22y1191x2049_t300": {
+      "film": "ZSNS005",
+      "embryo": "zs05",
+      "origin_zyx": [
+        22,
+        1191,
+        2049
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 5522,
+      "edges": 4931,
+      "divisions": 35,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs05_zsns005_z22y1429x2049_t300": {
+      "film": "ZSNS005",
+      "embryo": "zs05",
+      "origin_zyx": [
+        22,
+        1429,
+        2049
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 5109,
+      "edges": 4620,
+      "divisions": 41,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs05_zsns005_z150y1191x1795_t300": {
+      "film": "ZSNS005",
+      "embryo": "zs05",
+      "origin_zyx": [
+        150,
+        1191,
+        1795
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 4755,
+      "edges": 4386,
+      "divisions": 40,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs05_zsns005_z22y953x2049_t300": {
+      "film": "ZSNS005",
+      "embryo": "zs05",
+      "origin_zyx": [
+        22,
+        953,
+        2049
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 4443,
+      "edges": 4024,
+      "divisions": 22,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs05_zsns005_z150y1429x1795_t300": {
+      "film": "ZSNS005",
+      "embryo": "zs05",
+      "origin_zyx": [
+        150,
+        1429,
+        1795
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 4389,
+      "edges": 4082,
+      "divisions": 36,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs05_zsns005_z22y477x779_t300": {
+      "film": "ZSNS005",
+      "embryo": "zs05",
+      "origin_zyx": [
+        22,
+        477,
+        779
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 4000,
+      "edges": 3641,
+      "divisions": 18,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs05_zsns005_z150y1667x779_t300": {
+      "film": "ZSNS005",
+      "embryo": "zs05",
+      "origin_zyx": [
+        150,
+        1667,
+        779
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 3588,
+      "edges": 3222,
+      "divisions": 25,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    },
+    "zs05_zsns005_z150y1191x779_t300": {
+      "film": "ZSNS005",
+      "embryo": "zs05",
+      "origin_zyx": [
+        150,
+        1191,
+        779
+      ],
+      "t0": 300,
+      "n_frames": 25,
+      "nodes": 3388,
+      "edges": 3170,
+      "divisions": 28,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/kaggle/working/zebrahub_dense"
+    }
+  },
+  "failures": [],
+  "track_stats": {
+    "ZSNS001": {
+      "schema": "track_um",
+      "rows": 21697591,
+      "duplicates_dropped": 0,
+      "tracks": 1605333,
+      "within_track_links": 20092258,
+      "within_track_gaps": 0,
+      "starts_with_parent": 1270082,
+      "starts_linked": 1270082,
+      "outside_frac": 0.0,
+      "p99_frac_zyx": [
+        0.8304,
+        0.9108,
+        0.9191
+      ]
+    },
+    "ZSNS001_tail": {
+      "schema": "tail_um",
+      "rows": 7505357,
+      "duplicates_dropped": 0,
+      "tracks": 101676,
+      "within_track_links": 7403681,
+      "within_track_gaps": 0,
+      "starts_with_parent": 73756,
+      "starts_linked": 73756,
+      "outside_frac": 0.0,
+      "p99_frac_zyx": [
+        0.7548,
+        0.8554,
+        0.9276
+      ]
+    },
+    "ZSNS003": {
+      "schema": "node_voxels",
+      "rows": 4057611,
+      "linked": 3920239,
+      "outside_frac": 0.0,
+      "p99_frac_zyx": [
+        0.969,
+        0.9108,
+        0.8921
+      ]
+    },
+    "ZSNS004": {
+      "schema": "node_voxels",
+      "rows": 7239919,
+      "linked": 6902968,
+      "outside_frac": 0.0,
+      "p99_frac_zyx": [
+        0.9218,
+        0.838,
+        0.8473
+      ]
+    },
+    "ZSNS005": {
+      "schema": "node_voxels",
+      "rows": 6460782,
+      "linked": 6234630,
+      "outside_frac": 0.0,
+      "p99_frac_zyx": [
+        0.8591,
+        0.9183,
+        0.8502
+      ]
+    }
+  },
+  "smoke": {
+    "ok": true,
+    "meta": {
+      "n_frames": 791,
+      "array_zyx": [
+        448,
+        2174,
+        2423
+      ],
+      "chunk_zyx": [
+        128,
+        362,
+        362
+      ],
+      "dtype": "<u2",
+      "separator": "/"
+    },
+    "crop": {
+      "film": "ZSNS001",
+      "embryo": "zs01",
+      "origin_zyx": [
+        278,
+        1510,
+        424
+      ],
+      "t0": 120,
+      "n_frames": 2,
+      "nodes": 1280,
+      "edges": 625,
+      "divisions": 6,
+      "validation": {
+        "nodes_match": true,
+        "edges_match": true,
+        "image_shape_ok": true,
+        "scale_ok": true,
+        "quantiles_ok": true,
+        "estimated_nodes_ok": true,
+        "ok": true
+      },
+      "root": "/tmp/zebrahub/smoke"
+    }
+  },
+  "summary": {
+    "valid_crops": 105,
+    "invalid_removed": [],
+    "by_embryo": {
+      "zs01": 57,
+      "zs03": 16,
+      "zs04": 16,
+      "zs05": 16
+    },
+    "nodes": 669710,
+    "edges": 615503,
+    "divisions": 8724,
+    "failures": 0,
+    "elapsed_h": 1.777
+  }
+}

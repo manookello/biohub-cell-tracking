@@ -1,0 +1,203 @@
+{
+  "dump_dir": "/kaggle/input/notebooks/amosokello451/biohub-divdump/divdump",
+  "steps": {
+    "replay_gate": {
+      "returncode": 0,
+      "minutes": 8.8,
+      "log_tail": [
+        "  OK   6bba_bb9f20c3 ",
+        "  OK   6bba_c328f2fd ",
+        "  OK   6bba_cdcfe533 ",
+        "  OK   6bba_d1acb6ff ",
+        "  OK   6bba_d2b9fc0c ",
+        "  OK   6bba_d3da753b ",
+        "  OK   6bba_debd7bfa ",
+        "  OK   6bba_df673a83 ",
+        "  OK   6bba_e16ffc58 ",
+        "  OK   6bba_ebdf3b34 ",
+        "  OK   6bba_ef7b4f7e ",
+        "  OK   6bba_f20478e9 ",
+        "  OK   6bba_f8ffd5e7 ",
+        "  OK   6bba_fc5f39dc ",
+        "  OK   6bba_fe670320 ",
+        "  OK   6bba_07477033 ",
+        "  OK   6bba_0c7fa718 ",
+        "  OK   6bba_13f19531 ",
+        "  OK   6bba_15403b9a ",
+        "  OK   6bba_1ebfb80d ",
+        "  OK   6bba_1f58c2f6 ",
+        "  OK   6bba_23af9eeb ",
+        "  OK   6bba_2540cd90 ",
+        "",
+        "REPLAY GATE: 102/102 films reproduce the kernel exactly"
+      ]
+    },
+    "tables": {
+      "returncode": 0,
+      "minutes": 4.3,
+      "log_tail": [
+        "  6bba_cdcfe533: 144197 candidates, 4 pos, 7595 neg",
+        "  6bba_d1acb6ff: 65685 candidates, 1 pos, 2207 neg",
+        "  6bba_d2b9fc0c: 92730 candidates, 2 pos, 2001 neg",
+        "  6bba_d3da753b: 64936 candidates, 1 pos, 3145 neg",
+        "  6bba_debd7bfa: 40704 candidates, 3 pos, 1828 neg",
+        "  6bba_df673a83: 100307 candidates, 2 pos, 3388 neg",
+        "  6bba_e16ffc58: 7156 candidates, 1 pos, 792 neg",
+        "  6bba_ebdf3b34: 528792 candidates, 1 pos, 7468 neg",
+        "  6bba_ef7b4f7e: 7304 candidates, 2 pos, 798 neg",
+        "  6bba_f20478e9: 5060 candidates, 1 pos, 609 neg",
+        "  6bba_f8ffd5e7: 187265 candidates, 2 pos, 2464 neg",
+        "  6bba_fc5f39dc: 86834 candidates, 2 pos, 2588 neg",
+        "  6bba_fe670320: 37154 candidates, 1 pos, 760 neg",
+        "  6bba_07477033: 5706 candidates, 0 pos, 602 neg",
+        "  6bba_0c7fa718: 56000 candidates, 0 pos, 2183 neg",
+        "  6bba_13f19531: 6059 candidates, 0 pos, 448 neg",
+        "  6bba_15403b9a: 11480 candidates, 0 pos, 823 neg",
+        "  6bba_1ebfb80d: 48851 candidates, 0 pos, 2058 neg",
+        "  6bba_1f58c2f6: 222015 candidates, 0 pos, 1800 neg",
+        "  6bba_23af9eeb: 4933 candidates, 0 pos, 140 neg",
+        "  6bba_2540cd90: 1982 candidates, 0 pos, 2 neg",
+        "",
+        "candidates: {'candidates': 12536345, 'positive': 118, 'negative': 271682}",
+        "reachability 44b6: {'gt_divisions': 26, 'parent_matched': 26, 'both_daughters_matched': 22, 'child_is_daughter': 21, 'candidate_for_other_daughter': 21, 'stock_forked_here': 3}",
+        "reachability 6bba: {'gt_divisions': 122, 'parent_matched': 120, 'both_daughters_matched': 98, 'child_is_daughter': 95, 'candidate_for_other_daughter': 93, 'stock_forked_here': 15}"
+      ]
+    },
+    "ranker": {
+      "returncode": 2,
+      "minutes": 41.8,
+      "log_tail": [
+        "    inner geometry+claim         AP=0.0383 F0.5=0.0688 @ pct 0.998",
+        "    inner geometry+claim+image   AP=0.0577 F0.5=0.1233 @ pct 0.999",
+        "    inner all                    AP=0.0587 F0.5=0.1035 @ pct 0.999",
+        "  chosen all @ pct 0.999; eval ranking {'ap': 0.13202696657164437, 'auc': 0.8759142504826831, 'positives': 23, 'rows': 54992}",
+        "  none            proxy=0.90714 adj=0.90714 divJ=0.0000 tp/fp/fn=0/0/26 forks=0 T_pred/T_true=0.752",
+        "  stock           proxy=0.92472 adj=0.90806 divJ=0.1667 tp/fp/fn=7/16/19 forks=604 T_pred/T_true=0.752",
+        "  ranker          proxy=0.92358 adj=0.90758 divJ=0.1600 tp/fp/fn=8/24/18 forks=2792 T_pred/T_true=0.753",
+        "  ranker_nosteal  proxy=0.92267 adj=0.90699 divJ=0.1569 tp/fp/fn=8/25/18 forks=2660 T_pred/T_true=0.754",
+        "  G-A fold A: FAIL",
+        "",
+        "FOLD B: train 44b6 (29 films) -> eval 6bba (73 films)",
+        "  labelled rows: 54992 (23 positive)",
+        "    inner geometry               AP=0.0276 F0.5=0.0585 @ pct 0.999",
+        "    inner geometry+claim         AP=0.0746 F0.5=0.1185 @ pct 0.999",
+        "    inner geometry+claim+image   AP=0.0186 F0.5=0.0597 @ pct 0.998",
+        "    inner all                    AP=0.0215 F0.5=0.0760 @ pct 0.999",
+        "  chosen geometry+claim @ pct 0.999; eval ranking {'ap': 0.01891371974763456, 'auc': 0.7981608224508427, 'positives': 95, 'rows': 216808}",
+        "  none            proxy=0.90305 adj=0.90305 divJ=0.0000 tp/fp/fn=0/0/122 forks=0 T_pred/T_true=1.030",
+        "  stock           proxy=0.91423 adj=0.90312 divJ=0.1111 tp/fp/fn=19/49/103 forks=1096 T_pred/T_true=1.031",
+        "  ranker          proxy=0.90835 adj=0.90147 divJ=0.0688 tp/fp/fn=15/96/107 forks=3048 T_pred/T_true=1.030",
+        "  ranker_nosteal  proxy=0.91148 adj=0.90294 divJ=0.0854 tp/fp/fn=14/42/108 forks=1272 T_pred/T_true=1.031",
+        "  G-A fold B: FAIL",
+        "",
+        "GATE G-A (all folds): FAIL -> /kaggle/working/divranker/report.json",
+        "final model: all @ pct 0.999 on 271800 rows -> /kaggle/working/divranker"
+      ]
+    }
+  },
+  "started": "2026-09-13 22:25:33",
+  "versions": {
+    "numpy": "2.0.2",
+    "scipy": "1.16.3",
+    "sklearn": "1.6.1"
+  },
+  "finished": "2026-09-13 23:20:33",
+  "replay_gate_passed": true,
+  "gate_G_A": "FAIL",
+  "folds": {
+    "A": {
+      "chosen": "all",
+      "threshold": 0.999,
+      "eval_ranking": {
+        "ap": 0.13202696657164437,
+        "auc": 0.8759142504826831,
+        "positives": 23,
+        "rows": 54992
+      },
+      "none": {
+        "proxy_score": 0.9071351017632658,
+        "adjusted_edge_jaccard": 0.9071351017632658,
+        "division_jaccard": 0.0,
+        "div_tp": 0,
+        "div_fp": 0,
+        "div_fn": 26,
+        "forks_added": 0
+      },
+      "stock": {
+        "proxy_score": 0.924722829283077,
+        "adjusted_edge_jaccard": 0.9080561626164103,
+        "division_jaccard": 0.16666666666666666,
+        "div_tp": 7,
+        "div_fp": 16,
+        "div_fn": 19,
+        "forks_added": 604
+      },
+      "ranker": {
+        "proxy_score": 0.9235842569342312,
+        "adjusted_edge_jaccard": 0.9075842569342312,
+        "division_jaccard": 0.16,
+        "div_tp": 8,
+        "div_fp": 24,
+        "div_fn": 18,
+        "forks_added": 2792
+      },
+      "ranker_nosteal": {
+        "proxy_score": 0.9226730642487757,
+        "adjusted_edge_jaccard": 0.9069867897389718,
+        "division_jaccard": 0.1568627450980392,
+        "div_tp": 8,
+        "div_fp": 25,
+        "div_fn": 18,
+        "forks_added": 2660
+      },
+      "gate": false
+    },
+    "B": {
+      "chosen": "geometry+claim",
+      "threshold": 0.999,
+      "eval_ranking": {
+        "ap": 0.01891371974763456,
+        "auc": 0.7981608224508427,
+        "positives": 95,
+        "rows": 216808
+      },
+      "none": {
+        "proxy_score": 0.9030543146610431,
+        "adjusted_edge_jaccard": 0.9030543146610431,
+        "division_jaccard": 0.0,
+        "div_tp": 0,
+        "div_fp": 0,
+        "div_fn": 122,
+        "forks_added": 0
+      },
+      "stock": {
+        "proxy_score": 0.9142291747560938,
+        "adjusted_edge_jaccard": 0.9031180636449827,
+        "division_jaccard": 0.1111111111111111,
+        "div_tp": 19,
+        "div_fp": 49,
+        "div_fn": 103,
+        "forks_added": 1096
+      },
+      "ranker": {
+        "proxy_score": 0.9083461609488482,
+        "adjusted_edge_jaccard": 0.9014654270038941,
+        "division_jaccard": 0.06880733944954129,
+        "div_tp": 15,
+        "div_fp": 96,
+        "div_fn": 107,
+        "forks_added": 3048
+      },
+      "ranker_nosteal": {
+        "proxy_score": 0.9114766417867445,
+        "adjusted_edge_jaccard": 0.9029400564208908,
+        "division_jaccard": 0.08536585365853659,
+        "div_tp": 14,
+        "div_fp": 42,
+        "div_fn": 108,
+        "forks_added": 1272
+      },
+      "gate": false
+    }
+  }
+}

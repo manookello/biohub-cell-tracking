@@ -1,0 +1,541 @@
+DRIVER {"seed": 5, "from": 0, "to": 1, "elapsed_min": 0.0}
+== Full-frame center detector training ==
+data_dir: /kaggle/input/competitions/biohub-cell-tracking-during-development/train
+output_dir: /kaggle/working/dc_v2/s5_val44b6
+{
+  "base_channels": 24,
+  "batch_size": 8,
+  "bg_quantile": 0.4,
+  "brightness_jitter": 0.2,
+  "epochs": 1,
+  "frames_per_movie": 40,
+  "gauss_sigma": 1.0,
+  "grad_clip_norm": 1.0,
+  "learning_rate": 0.0001,
+  "movie_limit": null,
+  "norm_clip_hi": 6.0,
+  "norm_clip_lo": -0.5,
+  "norm_hi_pct": 99.5,
+  "norm_lo_pct": 50.0,
+  "num_workers": 2,
+  "pool_factor": 4,
+  "pos_thresh": 0.05,
+  "random_flip": true,
+  "seed": 5,
+  "val_fraction": 0.1,
+  "w_bg": 1.0,
+  "w_ignore": 0.05,
+  "w_pos": 12.0,
+  "weight_decay": 0.0001
+}
+/usr/local/lib/python3.12/dist-packages/dask/array/image.py:7: FutureWarning: `find_available_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.
+  from skimage.io import imread as sk_imread
+/usr/lib/python3.12/importlib/__init__.py:90: FutureWarning: `reset_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.
+  return _bootstrap._gcd_import(name[level:], package, level)
+samples: total=199 train=128 val=71
+train sample examples: ['6bba_05b6850b', '6bba_05db0fb1', '6bba_062c8d37', '6bba_07477033', '6bba_07e24132']
+val sample examples: ['44b6_0113de3b', '44b6_0b24845f', '44b6_0c582fdc', '44b6_0db75fae', '44b6_12dfb391']
+frames: train=5120 val=2840
+device: Tesla T4
+epoch=1/1 batch=1/640 (0.2%) train_loss=0.690641
+epoch=1/1 batch=50/640 (7.8%) train_loss=0.302588
+epoch=1/1 batch=100/640 (15.6%) train_loss=0.253271
+epoch=1/1 batch=150/640 (23.4%) train_loss=0.230647
+epoch=1/1 batch=200/640 (31.2%) train_loss=0.216145
+epoch=1/1 batch=250/640 (39.1%) train_loss=0.205419
+epoch=1/1 batch=300/640 (46.9%) train_loss=0.196594
+epoch=1/1 batch=350/640 (54.7%) train_loss=0.189084
+epoch=1/1 batch=400/640 (62.5%) train_loss=0.182426
+epoch=1/1 batch=450/640 (70.3%) train_loss=0.176576
+epoch=1/1 batch=500/640 (78.1%) train_loss=0.171021
+epoch=1/1 batch=550/640 (85.9%) train_loss=0.165947
+epoch=1/1 batch=600/640 (93.8%) train_loss=0.161315
+epoch=1/1 batch=640/640 (100.0%) train_loss=0.157729
+new best epoch=1 score=-0.084192 val_loss=0.084192
+epoch=1 done train_loss=0.157729 val_loss=0.084192 best_score=-0.084192 minutes=10.05
+Training complete.
+best: /kaggle/working/dc_v2/s5_val44b6/best.pt
+last: /kaggle/working/dc_v2/s5_val44b6/checkpoint_last.pt
+DRIVER {"seed": 5, "from": 1, "to": 6, "elapsed_min": 11.15}
+== Full-frame center detector training ==
+data_dir: /kaggle/input/competitions/biohub-cell-tracking-during-development/train
+output_dir: /kaggle/working/dc_v2/s5_val44b6
+{
+  "base_channels": 24,
+  "batch_size": 8,
+  "bg_quantile": 0.4,
+  "brightness_jitter": 0.2,
+  "epochs": 6,
+  "frames_per_movie": 40,
+  "gauss_sigma": 1.0,
+  "grad_clip_norm": 1.0,
+  "learning_rate": 0.0001,
+  "movie_limit": null,
+  "norm_clip_hi": 6.0,
+  "norm_clip_lo": -0.5,
+  "norm_hi_pct": 99.5,
+  "norm_lo_pct": 50.0,
+  "num_workers": 2,
+  "pool_factor": 4,
+  "pos_thresh": 0.05,
+  "random_flip": true,
+  "seed": 5,
+  "val_fraction": 0.1,
+  "w_bg": 1.0,
+  "w_ignore": 0.05,
+  "w_pos": 12.0,
+  "weight_decay": 0.0001
+}
+/usr/local/lib/python3.12/dist-packages/dask/array/image.py:7: FutureWarning: `find_available_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.
+  from skimage.io import imread as sk_imread
+/usr/lib/python3.12/importlib/__init__.py:90: FutureWarning: `reset_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.
+  return _bootstrap._gcd_import(name[level:], package, level)
+samples: total=199 train=128 val=71
+train sample examples: ['6bba_05b6850b', '6bba_05db0fb1', '6bba_062c8d37', '6bba_07477033', '6bba_07e24132']
+val sample examples: ['44b6_0113de3b', '44b6_0b24845f', '44b6_0c582fdc', '44b6_0db75fae', '44b6_12dfb391']
+frames: train=5120 val=2840
+device: Tesla T4
+Resumed from epoch 1; best_score=-0.084192
+epoch=2/6 batch=1/640 (0.2%) train_loss=0.109859
+epoch=2/6 batch=50/640 (7.8%) train_loss=0.101069
+epoch=2/6 batch=100/640 (15.6%) train_loss=0.099264
+epoch=2/6 batch=150/640 (23.4%) train_loss=0.096963
+epoch=2/6 batch=200/640 (31.2%) train_loss=0.094845
+epoch=2/6 batch=250/640 (39.1%) train_loss=0.093061
+epoch=2/6 batch=300/640 (46.9%) train_loss=0.091283
+epoch=2/6 batch=350/640 (54.7%) train_loss=0.089585
+epoch=2/6 batch=400/640 (62.5%) train_loss=0.087899
+epoch=2/6 batch=450/640 (70.3%) train_loss=0.086413
+epoch=2/6 batch=500/640 (78.1%) train_loss=0.084762
+epoch=2/6 batch=550/640 (85.9%) train_loss=0.083232
+epoch=2/6 batch=600/640 (93.8%) train_loss=0.081846
+epoch=2/6 batch=640/640 (100.0%) train_loss=0.080672
+new best epoch=2 score=-0.043925 val_loss=0.043925
+epoch=2 done train_loss=0.080672 val_loss=0.043925 best_score=-0.043925 minutes=10.24
+epoch=3/6 batch=1/640 (0.2%) train_loss=0.069008
+epoch=3/6 batch=50/640 (7.8%) train_loss=0.063224
+epoch=3/6 batch=100/640 (15.6%) train_loss=0.062266
+epoch=3/6 batch=150/640 (23.4%) train_loss=0.061563
+epoch=3/6 batch=200/640 (31.2%) train_loss=0.060570
+epoch=3/6 batch=250/640 (39.1%) train_loss=0.059857
+epoch=3/6 batch=300/640 (46.9%) train_loss=0.058951
+epoch=3/6 batch=350/640 (54.7%) train_loss=0.058310
+epoch=3/6 batch=400/640 (62.5%) train_loss=0.057834
+epoch=3/6 batch=450/640 (70.3%) train_loss=0.057141
+epoch=3/6 batch=500/640 (78.1%) train_loss=0.056404
+epoch=3/6 batch=550/640 (85.9%) train_loss=0.055848
+epoch=3/6 batch=600/640 (93.8%) train_loss=0.055265
+epoch=3/6 batch=640/640 (100.0%) train_loss=0.054883
+new best epoch=3 score=-0.027357 val_loss=0.027357
+epoch=3 done train_loss=0.054883 val_loss=0.027357 best_score=-0.027357 minutes=10.25
+epoch=4/6 batch=1/640 (0.2%) train_loss=0.046395
+epoch=4/6 batch=50/640 (7.8%) train_loss=0.046265
+epoch=4/6 batch=100/640 (15.6%) train_loss=0.046431
+epoch=4/6 batch=150/640 (23.4%) train_loss=0.046506
+epoch=4/6 batch=200/640 (31.2%) train_loss=0.046266
+epoch=4/6 batch=250/640 (39.1%) train_loss=0.045909
+epoch=4/6 batch=300/640 (46.9%) train_loss=0.045595
+epoch=4/6 batch=350/640 (54.7%) train_loss=0.045573
+epoch=4/6 batch=400/640 (62.5%) train_loss=0.045201
+epoch=4/6 batch=450/640 (70.3%) train_loss=0.044754
+epoch=4/6 batch=500/640 (78.1%) train_loss=0.044501
+epoch=4/6 batch=550/640 (85.9%) train_loss=0.044188
+epoch=4/6 batch=600/640 (93.8%) train_loss=0.043962
+epoch=4/6 batch=640/640 (100.0%) train_loss=0.043712
+new best epoch=4 score=-0.019632 val_loss=0.019632
+epoch=4 done train_loss=0.043712 val_loss=0.019632 best_score=-0.019632 minutes=10.25
+epoch=5/6 batch=1/640 (0.2%) train_loss=0.046107
+epoch=5/6 batch=50/640 (7.8%) train_loss=0.039158
+epoch=5/6 batch=100/640 (15.6%) train_loss=0.039679
+epoch=5/6 batch=150/640 (23.4%) train_loss=0.039719
+epoch=5/6 batch=200/640 (31.2%) train_loss=0.039279
+epoch=5/6 batch=250/640 (39.1%) train_loss=0.039158
+epoch=5/6 batch=300/640 (46.9%) train_loss=0.038992
+epoch=5/6 batch=350/640 (54.7%) train_loss=0.038983
+epoch=5/6 batch=400/640 (62.5%) train_loss=0.038852
+epoch=5/6 batch=450/640 (70.3%) train_loss=0.038797
+epoch=5/6 batch=500/640 (78.1%) train_loss=0.038645
+epoch=5/6 batch=550/640 (85.9%) train_loss=0.038594
+epoch=5/6 batch=600/640 (93.8%) train_loss=0.038410
+epoch=5/6 batch=640/640 (100.0%) train_loss=0.038220
+new best epoch=5 score=-0.015795 val_loss=0.015795
+epoch=5 done train_loss=0.038220 val_loss=0.015795 best_score=-0.015795 minutes=10.24
+epoch=6/6 batch=1/640 (0.2%) train_loss=0.037558
+epoch=6/6 batch=50/640 (7.8%) train_loss=0.036862
+epoch=6/6 batch=100/640 (15.6%) train_loss=0.036348
+epoch=6/6 batch=150/640 (23.4%) train_loss=0.036709
+epoch=6/6 batch=200/640 (31.2%) train_loss=0.036452
+epoch=6/6 batch=250/640 (39.1%) train_loss=0.036170
+epoch=6/6 batch=300/640 (46.9%) train_loss=0.035978
+epoch=6/6 batch=350/640 (54.7%) train_loss=0.035969
+epoch=6/6 batch=400/640 (62.5%) train_loss=0.035680
+epoch=6/6 batch=450/640 (70.3%) train_loss=0.035597
+epoch=6/6 batch=500/640 (78.1%) train_loss=0.035385
+epoch=6/6 batch=550/640 (85.9%) train_loss=0.035416
+epoch=6/6 batch=600/640 (93.8%) train_loss=0.035305
+epoch=6/6 batch=640/640 (100.0%) train_loss=0.035179
+new best epoch=6 score=-0.013566 val_loss=0.013566
+epoch=6 done train_loss=0.035179 val_loss=0.013566 best_score=-0.013566 minutes=10.24
+Training complete.
+best: /kaggle/working/dc_v2/s5_val44b6/best.pt
+last: /kaggle/working/dc_v2/s5_val44b6/checkpoint_last.pt
+DRIVER {"seed": 5, "from": 6, "to": 11, "elapsed_min": 63.31}
+== Full-frame center detector training ==
+data_dir: /kaggle/input/competitions/biohub-cell-tracking-during-development/train
+output_dir: /kaggle/working/dc_v2/s5_val44b6
+{
+  "base_channels": 24,
+  "batch_size": 8,
+  "bg_quantile": 0.4,
+  "brightness_jitter": 0.2,
+  "epochs": 11,
+  "frames_per_movie": 40,
+  "gauss_sigma": 1.0,
+  "grad_clip_norm": 1.0,
+  "learning_rate": 0.0001,
+  "movie_limit": null,
+  "norm_clip_hi": 6.0,
+  "norm_clip_lo": -0.5,
+  "norm_hi_pct": 99.5,
+  "norm_lo_pct": 50.0,
+  "num_workers": 2,
+  "pool_factor": 4,
+  "pos_thresh": 0.05,
+  "random_flip": true,
+  "seed": 5,
+  "val_fraction": 0.1,
+  "w_bg": 1.0,
+  "w_ignore": 0.05,
+  "w_pos": 12.0,
+  "weight_decay": 0.0001
+}
+/usr/local/lib/python3.12/dist-packages/dask/array/image.py:7: FutureWarning: `find_available_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.
+  from skimage.io import imread as sk_imread
+/usr/lib/python3.12/importlib/__init__.py:90: FutureWarning: `reset_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.
+  return _bootstrap._gcd_import(name[level:], package, level)
+samples: total=199 train=128 val=71
+train sample examples: ['6bba_05b6850b', '6bba_05db0fb1', '6bba_062c8d37', '6bba_07477033', '6bba_07e24132']
+val sample examples: ['44b6_0113de3b', '44b6_0b24845f', '44b6_0c582fdc', '44b6_0db75fae', '44b6_12dfb391']
+frames: train=5120 val=2840
+device: Tesla T4
+Resumed from epoch 6; best_score=-0.013566
+epoch=7/11 batch=1/640 (0.2%) train_loss=0.040139
+epoch=7/11 batch=50/640 (7.8%) train_loss=0.033726
+epoch=7/11 batch=100/640 (15.6%) train_loss=0.034085
+epoch=7/11 batch=150/640 (23.4%) train_loss=0.033831
+epoch=7/11 batch=200/640 (31.2%) train_loss=0.033751
+epoch=7/11 batch=250/640 (39.1%) train_loss=0.033898
+epoch=7/11 batch=300/640 (46.9%) train_loss=0.033901
+epoch=7/11 batch=350/640 (54.7%) train_loss=0.033910
+epoch=7/11 batch=400/640 (62.5%) train_loss=0.033838
+epoch=7/11 batch=450/640 (70.3%) train_loss=0.033882
+epoch=7/11 batch=500/640 (78.1%) train_loss=0.033662
+epoch=7/11 batch=550/640 (85.9%) train_loss=0.033516
+epoch=7/11 batch=600/640 (93.8%) train_loss=0.033464
+epoch=7/11 batch=640/640 (100.0%) train_loss=0.033298
+new best epoch=7 score=-0.012180 val_loss=0.012180
+epoch=7 done train_loss=0.033298 val_loss=0.012180 best_score=-0.012180 minutes=10.24
+epoch=8/11 batch=1/640 (0.2%) train_loss=0.038728
+epoch=8/11 batch=50/640 (7.8%) train_loss=0.032436
+epoch=8/11 batch=100/640 (15.6%) train_loss=0.032314
+epoch=8/11 batch=150/640 (23.4%) train_loss=0.032368
+epoch=8/11 batch=200/640 (31.2%) train_loss=0.032187
+epoch=8/11 batch=250/640 (39.1%) train_loss=0.032201
+epoch=8/11 batch=300/640 (46.9%) train_loss=0.031976
+epoch=8/11 batch=350/640 (54.7%) train_loss=0.032020
+epoch=8/11 batch=400/640 (62.5%) train_loss=0.032229
+epoch=8/11 batch=450/640 (70.3%) train_loss=0.032145
+epoch=8/11 batch=500/640 (78.1%) train_loss=0.031988
+epoch=8/11 batch=550/640 (85.9%) train_loss=0.032006
+epoch=8/11 batch=600/640 (93.8%) train_loss=0.031960
+epoch=8/11 batch=640/640 (100.0%) train_loss=0.032008
+new best epoch=8 score=-0.011144 val_loss=0.011144
+epoch=8 done train_loss=0.032008 val_loss=0.011144 best_score=-0.011144 minutes=10.24
+epoch=9/11 batch=1/640 (0.2%) train_loss=0.030619
+epoch=9/11 batch=50/640 (7.8%) train_loss=0.030003
+epoch=9/11 batch=100/640 (15.6%) train_loss=0.030453
+epoch=9/11 batch=150/640 (23.4%) train_loss=0.030859
+epoch=9/11 batch=200/640 (31.2%) train_loss=0.031054
+epoch=9/11 batch=250/640 (39.1%) train_loss=0.031022
+epoch=9/11 batch=300/640 (46.9%) train_loss=0.031039
+epoch=9/11 batch=350/640 (54.7%) train_loss=0.031323
+epoch=9/11 batch=400/640 (62.5%) train_loss=0.031240
+epoch=9/11 batch=450/640 (70.3%) train_loss=0.031066
+epoch=9/11 batch=500/640 (78.1%) train_loss=0.031085
+epoch=9/11 batch=550/640 (85.9%) train_loss=0.031036
+epoch=9/11 batch=600/640 (93.8%) train_loss=0.031056
+epoch=9/11 batch=640/640 (100.0%) train_loss=0.031000
+new best epoch=9 score=-0.010920 val_loss=0.010920
+epoch=9 done train_loss=0.031000 val_loss=0.010920 best_score=-0.010920 minutes=10.26
+epoch=10/11 batch=1/640 (0.2%) train_loss=0.036114
+epoch=10/11 batch=50/640 (7.8%) train_loss=0.029281
+epoch=10/11 batch=100/640 (15.6%) train_loss=0.029968
+epoch=10/11 batch=150/640 (23.4%) train_loss=0.030172
+epoch=10/11 batch=200/640 (31.2%) train_loss=0.029918
+epoch=10/11 batch=250/640 (39.1%) train_loss=0.029996
+epoch=10/11 batch=300/640 (46.9%) train_loss=0.030003
+epoch=10/11 batch=350/640 (54.7%) train_loss=0.030145
+epoch=10/11 batch=400/640 (62.5%) train_loss=0.030169
+epoch=10/11 batch=450/640 (70.3%) train_loss=0.030258
+epoch=10/11 batch=500/640 (78.1%) train_loss=0.030246
+epoch=10/11 batch=550/640 (85.9%) train_loss=0.030324
+epoch=10/11 batch=600/640 (93.8%) train_loss=0.030273
+epoch=10/11 batch=640/640 (100.0%) train_loss=0.030184
+new best epoch=10 score=-0.010587 val_loss=0.010587
+epoch=10 done train_loss=0.030184 val_loss=0.010587 best_score=-0.010587 minutes=10.26
+epoch=11/11 batch=1/640 (0.2%) train_loss=0.030897
+epoch=11/11 batch=50/640 (7.8%) train_loss=0.030171
+epoch=11/11 batch=100/640 (15.6%) train_loss=0.029685
+epoch=11/11 batch=150/640 (23.4%) train_loss=0.030114
+epoch=11/11 batch=200/640 (31.2%) train_loss=0.029976
+epoch=11/11 batch=250/640 (39.1%) train_loss=0.029790
+epoch=11/11 batch=300/640 (46.9%) train_loss=0.029687
+epoch=11/11 batch=350/640 (54.7%) train_loss=0.029760
+epoch=11/11 batch=400/640 (62.5%) train_loss=0.029552
+epoch=11/11 batch=450/640 (70.3%) train_loss=0.029542
+epoch=11/11 batch=500/640 (78.1%) train_loss=0.029425
+epoch=11/11 batch=550/640 (85.9%) train_loss=0.029533
+epoch=11/11 batch=600/640 (93.8%) train_loss=0.029499
+epoch=11/11 batch=640/640 (100.0%) train_loss=0.029439
+new best epoch=11 score=-0.010423 val_loss=0.010423
+epoch=11 done train_loss=0.029439 val_loss=0.010423 best_score=-0.010423 minutes=10.23
+Training complete.
+best: /kaggle/working/dc_v2/s5_val44b6/best.pt
+last: /kaggle/working/dc_v2/s5_val44b6/checkpoint_last.pt
+DRIVER {"seed": 5, "from": 11, "to": 16, "elapsed_min": 115.85}
+== Full-frame center detector training ==
+data_dir: /kaggle/input/competitions/biohub-cell-tracking-during-development/train
+output_dir: /kaggle/working/dc_v2/s5_val44b6
+{
+  "base_channels": 24,
+  "batch_size": 8,
+  "bg_quantile": 0.4,
+  "brightness_jitter": 0.2,
+  "epochs": 16,
+  "frames_per_movie": 40,
+  "gauss_sigma": 1.0,
+  "grad_clip_norm": 1.0,
+  "learning_rate": 0.0001,
+  "movie_limit": null,
+  "norm_clip_hi": 6.0,
+  "norm_clip_lo": -0.5,
+  "norm_hi_pct": 99.5,
+  "norm_lo_pct": 50.0,
+  "num_workers": 2,
+  "pool_factor": 4,
+  "pos_thresh": 0.05,
+  "random_flip": true,
+  "seed": 5,
+  "val_fraction": 0.1,
+  "w_bg": 1.0,
+  "w_ignore": 0.05,
+  "w_pos": 12.0,
+  "weight_decay": 0.0001
+}
+/usr/local/lib/python3.12/dist-packages/dask/array/image.py:7: FutureWarning: `find_available_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.
+  from skimage.io import imread as sk_imread
+/usr/lib/python3.12/importlib/__init__.py:90: FutureWarning: `reset_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.
+  return _bootstrap._gcd_import(name[level:], package, level)
+samples: total=199 train=128 val=71
+train sample examples: ['6bba_05b6850b', '6bba_05db0fb1', '6bba_062c8d37', '6bba_07477033', '6bba_07e24132']
+val sample examples: ['44b6_0113de3b', '44b6_0b24845f', '44b6_0c582fdc', '44b6_0db75fae', '44b6_12dfb391']
+frames: train=5120 val=2840
+device: Tesla T4
+Resumed from epoch 11; best_score=-0.010423
+epoch=12/16 batch=1/640 (0.2%) train_loss=0.034073
+epoch=12/16 batch=50/640 (7.8%) train_loss=0.028598
+epoch=12/16 batch=100/640 (15.6%) train_loss=0.028964
+epoch=12/16 batch=150/640 (23.4%) train_loss=0.028752
+epoch=12/16 batch=200/640 (31.2%) train_loss=0.028703
+epoch=12/16 batch=250/640 (39.1%) train_loss=0.028876
+epoch=12/16 batch=300/640 (46.9%) train_loss=0.028946
+epoch=12/16 batch=350/640 (54.7%) train_loss=0.029034
+epoch=12/16 batch=400/640 (62.5%) train_loss=0.029011
+epoch=12/16 batch=450/640 (70.3%) train_loss=0.029109
+epoch=12/16 batch=500/640 (78.1%) train_loss=0.028957
+epoch=12/16 batch=550/640 (85.9%) train_loss=0.028873
+epoch=12/16 batch=600/640 (93.8%) train_loss=0.028867
+epoch=12/16 batch=640/640 (100.0%) train_loss=0.028744
+epoch=12 done train_loss=0.028744 val_loss=0.010531 best_score=-0.010423 minutes=10.22
+epoch=13/16 batch=1/640 (0.2%) train_loss=0.034026
+epoch=13/16 batch=50/640 (7.8%) train_loss=0.028260
+epoch=13/16 batch=100/640 (15.6%) train_loss=0.028075
+epoch=13/16 batch=150/640 (23.4%) train_loss=0.028167
+epoch=13/16 batch=200/640 (31.2%) train_loss=0.028003
+epoch=13/16 batch=250/640 (39.1%) train_loss=0.028083
+epoch=13/16 batch=300/640 (46.9%) train_loss=0.027942
+epoch=13/16 batch=350/640 (54.7%) train_loss=0.027996
+epoch=13/16 batch=400/640 (62.5%) train_loss=0.028202
+epoch=13/16 batch=450/640 (70.3%) train_loss=0.028149
+epoch=13/16 batch=500/640 (78.1%) train_loss=0.028036
+epoch=13/16 batch=550/640 (85.9%) train_loss=0.028081
+epoch=13/16 batch=600/640 (93.8%) train_loss=0.028076
+epoch=13/16 batch=640/640 (100.0%) train_loss=0.028137
+epoch=13 done train_loss=0.028137 val_loss=0.010726 best_score=-0.010423 minutes=10.20
+epoch=14/16 batch=1/640 (0.2%) train_loss=0.026658
+epoch=14/16 batch=50/640 (7.8%) train_loss=0.026399
+epoch=14/16 batch=100/640 (15.6%) train_loss=0.026831
+epoch=14/16 batch=150/640 (23.4%) train_loss=0.027255
+epoch=14/16 batch=200/640 (31.2%) train_loss=0.027355
+epoch=14/16 batch=250/640 (39.1%) train_loss=0.027369
+epoch=14/16 batch=300/640 (46.9%) train_loss=0.027414
+epoch=14/16 batch=350/640 (54.7%) train_loss=0.027710
+epoch=14/16 batch=400/640 (62.5%) train_loss=0.027670
+epoch=14/16 batch=450/640 (70.3%) train_loss=0.027540
+epoch=14/16 batch=500/640 (78.1%) train_loss=0.027589
+epoch=14/16 batch=550/640 (85.9%) train_loss=0.027563
+epoch=14/16 batch=600/640 (93.8%) train_loss=0.027603
+epoch=14/16 batch=640/640 (100.0%) train_loss=0.027574
+epoch=14 done train_loss=0.027574 val_loss=0.011705 best_score=-0.010423 minutes=10.19
+epoch=15/16 batch=1/640 (0.2%) train_loss=0.032536
+epoch=15/16 batch=50/640 (7.8%) train_loss=0.026072
+epoch=15/16 batch=100/640 (15.6%) train_loss=0.026726
+epoch=15/16 batch=150/640 (23.4%) train_loss=0.026913
+epoch=15/16 batch=200/640 (31.2%) train_loss=0.026669
+epoch=15/16 batch=250/640 (39.1%) train_loss=0.026739
+epoch=15/16 batch=300/640 (46.9%) train_loss=0.026777
+epoch=15/16 batch=350/640 (54.7%) train_loss=0.026925
+epoch=15/16 batch=400/640 (62.5%) train_loss=0.026960
+epoch=15/16 batch=450/640 (70.3%) train_loss=0.027076
+epoch=15/16 batch=500/640 (78.1%) train_loss=0.027090
+epoch=15/16 batch=550/640 (85.9%) train_loss=0.027174
+epoch=15/16 batch=600/640 (93.8%) train_loss=0.027148
+epoch=15/16 batch=640/640 (100.0%) train_loss=0.027083
+epoch=15 done train_loss=0.027083 val_loss=0.011427 best_score=-0.010423 minutes=10.17
+epoch=16/16 batch=1/640 (0.2%) train_loss=0.028137
+epoch=16/16 batch=50/640 (7.8%) train_loss=0.027201
+epoch=16/16 batch=100/640 (15.6%) train_loss=0.026777
+epoch=16/16 batch=150/640 (23.4%) train_loss=0.027181
+epoch=16/16 batch=200/640 (31.2%) train_loss=0.027044
+epoch=16/16 batch=250/640 (39.1%) train_loss=0.026892
+epoch=16/16 batch=300/640 (46.9%) train_loss=0.026812
+epoch=16/16 batch=350/640 (54.7%) train_loss=0.026881
+epoch=16/16 batch=400/640 (62.5%) train_loss=0.026701
+epoch=16/16 batch=450/640 (70.3%) train_loss=0.026726
+epoch=16/16 batch=500/640 (78.1%) train_loss=0.026641
+epoch=16/16 batch=550/640 (85.9%) train_loss=0.026760
+epoch=16/16 batch=600/640 (93.8%) train_loss=0.026737
+epoch=16/16 batch=640/640 (100.0%) train_loss=0.026693
+epoch=16 done train_loss=0.026693 val_loss=0.012300 best_score=-0.010423 minutes=10.16
+Training complete.
+best: /kaggle/working/dc_v2/s5_val44b6/best.pt
+last: /kaggle/working/dc_v2/s5_val44b6/checkpoint_last.pt
+DRIVER {"seed": 5, "from": 16, "to": 21, "elapsed_min": 167.98}
+== Full-frame center detector training ==
+data_dir: /kaggle/input/competitions/biohub-cell-tracking-during-development/train
+output_dir: /kaggle/working/dc_v2/s5_val44b6
+{
+  "base_channels": 24,
+  "batch_size": 8,
+  "bg_quantile": 0.4,
+  "brightness_jitter": 0.2,
+  "epochs": 21,
+  "frames_per_movie": 40,
+  "gauss_sigma": 1.0,
+  "grad_clip_norm": 1.0,
+  "learning_rate": 0.0001,
+  "movie_limit": null,
+  "norm_clip_hi": 6.0,
+  "norm_clip_lo": -0.5,
+  "norm_hi_pct": 99.5,
+  "norm_lo_pct": 50.0,
+  "num_workers": 2,
+  "pool_factor": 4,
+  "pos_thresh": 0.05,
+  "random_flip": true,
+  "seed": 5,
+  "val_fraction": 0.1,
+  "w_bg": 1.0,
+  "w_ignore": 0.05,
+  "w_pos": 12.0,
+  "weight_decay": 0.0001
+}
+/usr/local/lib/python3.12/dist-packages/dask/array/image.py:7: FutureWarning: `find_available_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.
+  from skimage.io import imread as sk_imread
+/usr/lib/python3.12/importlib/__init__.py:90: FutureWarning: `reset_plugins` is deprecated since version 0.25 and will be removed in version 0.27. The plugin infrastructure of `skimage.io` is deprecated. Instead, use `imageio` or other I/O packages directly.
+  return _bootstrap._gcd_import(name[level:], package, level)
+samples: total=199 train=128 val=71
+train sample examples: ['6bba_05b6850b', '6bba_05db0fb1', '6bba_062c8d37', '6bba_07477033', '6bba_07e24132']
+val sample examples: ['44b6_0113de3b', '44b6_0b24845f', '44b6_0c582fdc', '44b6_0db75fae', '44b6_12dfb391']
+frames: train=5120 val=2840
+device: Tesla T4
+Resumed from epoch 16; best_score=-0.010423
+epoch=17/21 batch=1/640 (0.2%) train_loss=0.030834
+epoch=17/21 batch=50/640 (7.8%) train_loss=0.026039
+epoch=17/21 batch=100/640 (15.6%) train_loss=0.026369
+epoch=17/21 batch=150/640 (23.4%) train_loss=0.026154
+epoch=17/21 batch=200/640 (31.2%) train_loss=0.026086
+epoch=17/21 batch=250/640 (39.1%) train_loss=0.026246
+epoch=17/21 batch=300/640 (46.9%) train_loss=0.026334
+epoch=17/21 batch=350/640 (54.7%) train_loss=0.026431
+epoch=17/21 batch=400/640 (62.5%) train_loss=0.026430
+epoch=17/21 batch=450/640 (70.3%) train_loss=0.026558
+epoch=17/21 batch=500/640 (78.1%) train_loss=0.026443
+epoch=17/21 batch=550/640 (85.9%) train_loss=0.026385
+epoch=17/21 batch=600/640 (93.8%) train_loss=0.026391
+epoch=17/21 batch=640/640 (100.0%) train_loss=0.026280
+epoch=17 done train_loss=0.026280 val_loss=0.014083 best_score=-0.010423 minutes=10.15
+epoch=18/21 batch=1/640 (0.2%) train_loss=0.031389
+epoch=18/21 batch=50/640 (7.8%) train_loss=0.026044
+epoch=18/21 batch=100/640 (15.6%) train_loss=0.025880
+epoch=18/21 batch=150/640 (23.4%) train_loss=0.025973
+epoch=18/21 batch=200/640 (31.2%) train_loss=0.025811
+epoch=18/21 batch=250/640 (39.1%) train_loss=0.025887
+epoch=18/21 batch=300/640 (46.9%) train_loss=0.025748
+epoch=18/21 batch=350/640 (54.7%) train_loss=0.025806
+epoch=18/21 batch=400/640 (62.5%) train_loss=0.026010
+epoch=18/21 batch=450/640 (70.3%) train_loss=0.025961
+epoch=18/21 batch=500/640 (78.1%) train_loss=0.025859
+epoch=18/21 batch=550/640 (85.9%) train_loss=0.025898
+epoch=18/21 batch=600/640 (93.8%) train_loss=0.025899
+epoch=18/21 batch=640/640 (100.0%) train_loss=0.025962
+epoch=18 done train_loss=0.025962 val_loss=0.014974 best_score=-0.010423 minutes=10.15
+epoch=19/21 batch=1/640 (0.2%) train_loss=0.024769
+epoch=19/21 batch=50/640 (7.8%) train_loss=0.024568
+epoch=19/21 batch=100/640 (15.6%) train_loss=0.024982
+epoch=19/21 batch=150/640 (23.4%) train_loss=0.025375
+epoch=19/21 batch=200/640 (31.2%) train_loss=0.025419
+epoch=19/21 batch=250/640 (39.1%) train_loss=0.025434
+epoch=19/21 batch=300/640 (46.9%) train_loss=0.025477
+epoch=19/21 batch=350/640 (54.7%) train_loss=0.025769
+epoch=19/21 batch=400/640 (62.5%) train_loss=0.025744
+epoch=19/21 batch=450/640 (70.3%) train_loss=0.025637
+epoch=19/21 batch=500/640 (78.1%) train_loss=0.025684
+epoch=19/21 batch=550/640 (85.9%) train_loss=0.025668
+epoch=19/21 batch=600/640 (93.8%) train_loss=0.025722
+epoch=19/21 batch=640/640 (100.0%) train_loss=0.025698
+epoch=19 done train_loss=0.025698 val_loss=0.016328 best_score=-0.010423 minutes=10.15
+epoch=20/21 batch=1/640 (0.2%) train_loss=0.030522
+epoch=20/21 batch=50/640 (7.8%) train_loss=0.024375
+epoch=20/21 batch=100/640 (15.6%) train_loss=0.025014
+epoch=20/21 batch=150/640 (23.4%) train_loss=0.025213
+epoch=20/21 batch=200/640 (31.2%) train_loss=0.024999
+epoch=20/21 batch=250/640 (39.1%) train_loss=0.025069
+epoch=20/21 batch=300/640 (46.9%) train_loss=0.025110
+epoch=20/21 batch=350/640 (54.7%) train_loss=0.025244
+epoch=20/21 batch=400/640 (62.5%) train_loss=0.025294
+epoch=20/21 batch=450/640 (70.3%) train_loss=0.025413
+epoch=20/21 batch=500/640 (78.1%) train_loss=0.025432
+epoch=20/21 batch=550/640 (85.9%) train_loss=0.025526
+epoch=20/21 batch=600/640 (93.8%) train_loss=0.025505
+epoch=20/21 batch=640/640 (100.0%) train_loss=0.025444
+epoch=20 done train_loss=0.025444 val_loss=0.015739 best_score=-0.010423 minutes=10.16
+epoch=21/21 batch=1/640 (0.2%) train_loss=0.026838
+epoch=21/21 batch=50/640 (7.8%) train_loss=0.025660
+epoch=21/21 batch=100/640 (15.6%) train_loss=0.025264
+epoch=21/21 batch=150/640 (23.4%) train_loss=0.025665
+epoch=21/21 batch=200/640 (31.2%) train_loss=0.025532
+epoch=21/21 batch=250/640 (39.1%) train_loss=0.025384
+epoch=21/21 batch=300/640 (46.9%) train_loss=0.025329
+epoch=21/21 batch=350/640 (54.7%) train_loss=0.025392
+epoch=21/21 batch=400/640 (62.5%) train_loss=0.025217
+epoch=21/21 batch=450/640 (70.3%) train_loss=0.025236
+epoch=21/21 batch=500/640 (78.1%) train_loss=0.025149
+epoch=21/21 batch=550/640 (85.9%) train_loss=0.025258
+epoch=21/21 batch=600/640 (93.8%) train_loss=0.025267
+epoch=21/21 batch=640/640 (100.0%) train_loss=0.025246
+epoch=21 done train_loss=0.025246 val_loss=0.016022 best_score=-0.010423 minutes=10.15
+Training complete.
+best: /kaggle/working/dc_v2/s5_val44b6/best.pt
+last: /kaggle/working/dc_v2/s5_val44b6/checkpoint_last.pt
+DRIVER_DONE {"seed": 5, "status": "early_stop(best_epoch=11)"}

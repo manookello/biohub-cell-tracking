@@ -1,0 +1,61 @@
+{
+  "generator": "build_dctrain_notebook.py",
+  "trainer_sha256": "96f39e25901fc3f728d08d945efa62c5eac28d4ef771d71889053b65396cde5e",
+  "train_args": [
+    "--learning-rate",
+    "1e-4",
+    "--weight-decay",
+    "1e-4",
+    "--grad-clip-norm",
+    "1.0",
+    "--brightness-jitter",
+    "0.2",
+    "--frames-per-movie",
+    "40",
+    "--batch-size",
+    "8",
+    "--num-workers",
+    "2",
+    "--val-batches",
+    "24"
+  ],
+  "budget_min_per_run": 240.0,
+  "patience_epochs": 10,
+  "shipped_train_embryos": [],
+  "failures": {
+    "compare": {
+      "error": "AttributeError(\"'NoneType' object has no attribute '__dict__'\")",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/ipykernel_24/1641556900.py\", line 141, in <cell line: 0>\n    _dc_compare_all()\n  File \"/tmp/ipykernel_24/1641556900.py\", line 16, in _dc_compare_all\n    _dc_spec.loader.exec_module(dct)\n  File \"<frozen importlib._bootstrap_external>\", line 999, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/kaggle/working/dc_v2/train_full_frame_center_detector.py\", line 38, in <module>\n    @dataclass\n     ^^^^^^^^^\n  File \"/usr/lib/python3.12/dataclasses.py\", line 1275, in dataclass\n    return wrap(cls)\n           ^^^^^^^^^\n  File \"/usr/lib/python3.12/dataclasses.py\", line 1265, in wrap\n    return _process_class(cls, init, repr, eq, order, unsafe_hash,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/dataclasses.py\", line 983, in _process_class\n    and _is_type(type, cls, dataclasses, dataclasses.KW_ONLY,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/dataclasses.py\", line 749, in _is_type\n    ns = sys.modules.get(cls.__module__).__dict__\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute '__dict__'. Did you mean: '__dir__'?\n"
+    }
+  },
+  "runs": {
+    "s2026_val6bba": {
+      "name": "s2026_val6bba",
+      "seed": 2026,
+      "val_embryo": "6bba",
+      "gpu": 0,
+      "files": {
+        "best.pt": "334f42d87b6c11d69151cf6cd08236442742cb949431fc998b56acfbe6e275a9",
+        "checkpoint_last.pt": "5ce3387e6c3c4a71202d335cd29b696963031f3bd1728870fc0dbe677f0af7ad",
+        "config.json": "16c4a8e0e9e1c339301fff73aac8c68603f88f914a16f51c02bf557114c4977a",
+        "history.csv": "811bf3ecfff6b93482085b243616f7f8252b036c460971bee8e879e403054335",
+        "split_manifest.json": "c1cc5b597fa9bc647390920affdd5bc4cb27ee1ea84e1cedb59d108a68c2a845"
+      },
+      "compare": {}
+    },
+    "s5_val44b6": {
+      "name": "s5_val44b6",
+      "seed": 5,
+      "val_embryo": "44b6",
+      "gpu": 1,
+      "files": {
+        "best.pt": "e97caf4d32dcb3d2926ebda7dfb261a927ef4d31f41682c78cef4064c6a46c37",
+        "checkpoint_last.pt": "357520194257dfda89ed4532a727830010841fe71e5a5541c58cfa8306981e11",
+        "config.json": "2ae235bdf8690f481a74e920ba61ef5cf4aa235c0015da914fa4cb402e3ceabc",
+        "history.csv": "caed91ab9a98a65c63decd5a7ed20f84781a6813bd05114dc101c2d122597def",
+        "split_manifest.json": "33191e142cdb247c6fc13a71b1d2934afb672f843d209d0362c03026aa2b8ef4"
+      },
+      "compare": {}
+    }
+  }
+}

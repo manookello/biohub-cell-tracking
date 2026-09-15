@@ -1,0 +1,64 @@
+dump: /kaggle/input/biohub-divdump-crops/divdump | 57 films | stopped early at None
+  zs01_zsns001tail_z150y424x424_t320: 54823 candidates, 2 pos, 49642 neg
+  zs01_zsns001tail_z150y424x786_t320: 8779 candidates, 0 pos, 7791 neg
+  zs01_zsns001tail_z150y62x786_t320: 55372 candidates, 2 pos, 51722 neg
+  zs01_zsns001tail_z150y786x424_t320: 51084 candidates, 7 pos, 45164 neg
+  zs01_zsns001tail_z150y786x62_t320: 20179 candidates, 2 pos, 18433 neg
+  zs01_zsns001tail_z22y62x786_t320: 14603 candidates, 0 pos, 11227 neg
+  zs01_zsns001tail_z278y424x424_t320: 10199 candidates, 1 pos, 7945 neg
+  zs01_zsns001tail_z278y424x62_t320: 3834 candidates, 2 pos, 2690 neg
+  zs01_zsns001tail_z278y62x424_t320: 2716 candidates, 1 pos, 1990 neg
+  zs03_zsns003_z150y1203x267_t240: 83177 candidates, 10 pos, 68580 neg
+  zs03_zsns003_z150y1203x519_t240: 14641 candidates, 1 pos, 12297 neg
+  zs03_zsns003_z150y1443x1023_t240: 10923 candidates, 1 pos, 9451 neg
+  zs03_zsns003_z150y1443x267_t240: 38095 candidates, 1 pos, 31393 neg
+  zs03_zsns003_z150y1443x519_t240: 123284 candidates, 5 pos, 100041 neg
+  zs03_zsns003_z150y1443x771_t240: 41807 candidates, 6 pos, 36106 neg
+  zs03_zsns003_z150y1683x771_t240: 31885 candidates, 1 pos, 20262 neg
+  zs03_zsns003_z150y723x267_t240: 20928 candidates, 0 pos, 13649 neg
+  zs03_zsns003_z150y963x267_t240: 43325 candidates, 3 pos, 39856 neg
+  zs03_zsns003_z22y1203x1527_t240: 21692 candidates, 2 pos, 16520 neg
+  zs03_zsns003_z22y243x1023_t240: 17217 candidates, 2 pos, 12675 neg
+  zs03_zsns003_z22y243x267_t240: 21516 candidates, 3 pos, 16412 neg
+  zs03_zsns003_z22y243x519_t240: 68753 candidates, 7 pos, 31224 neg
+  zs03_zsns003_z22y483x267_t240: 59693 candidates, 8 pos, 27593 neg
+  zs03_zsns003_z22y723x1527_t240: 6240 candidates, 0 pos, 4780 neg
+  zs03_zsns003_z22y963x1527_t240: 20763 candidates, 0 pos, 17798 neg
+  zs04_zsns004_z150y243x1033_t300: 25526 candidates, 5 pos, 13909 neg
+  zs04_zsns004_z150y243x1287_t300: 22354 candidates, 8 pos, 13510 neg
+  zs04_zsns004_z150y243x1541_t300: 12607 candidates, 3 pos, 10083 neg
+  zs04_zsns004_z150y243x779_t300: 48141 candidates, 8 pos, 24573 neg
+  zs04_zsns004_z150y3x1033_t300: 48139 candidates, 3 pos, 13716 neg
+  zs04_zsns004_z150y3x1287_t300: 28692 candidates, 0 pos, 8942 neg
+  zs04_zsns004_z150y3x1541_t300: 11280 candidates, 1 pos, 4765 neg
+  zs04_zsns004_z150y483x525_t300: 70135 candidates, 20 pos, 50145 neg
+  zs04_zsns004_z150y723x271_t300: 40611 candidates, 13 pos, 30607 neg
+  zs04_zsns004_z150y723x525_t300: 92603 candidates, 37 pos, 71089 neg
+  zs04_zsns004_z150y963x525_t300: 101614 candidates, 44 pos, 80145 neg
+  zs04_zsns004_z22y1203x1541_t300: 1029 candidates, 0 pos, 855 neg
+  zs04_zsns004_z22y1203x525_t300: 67292 candidates, 17 pos, 48168 neg
+  zs04_zsns004_z22y1203x779_t300: 28184 candidates, 19 pos, 21501 neg
+  zs04_zsns004_z22y243x1795_t300: 33669 candidates, 9 pos, 16997 neg
+  zs04_zsns004_z22y3x1795_t300: 31115 candidates, 6 pos, 9228 neg
+  zs05_zsns005_z150y1191x1795_t300: 14037 candidates, 4 pos, 12520 neg
+  zs05_zsns005_z150y1191x525_t300: 118945 candidates, 43 pos, 90958 neg
+  zs05_zsns005_z150y1191x779_t300: 16489 candidates, 10 pos, 13747 neg
+  zs05_zsns005_z150y1429x1795_t300: 31952 candidates, 16 pos, 25359 neg
+  zs05_zsns005_z150y1429x525_t300: 72552 candidates, 26 pos, 60681 neg
+  zs05_zsns005_z150y1429x779_t300: 96080 candidates, 50 pos, 79093 neg
+  zs05_zsns005_z150y1667x779_t300: 30948 candidates, 14 pos, 21720 neg
+  zs05_zsns005_z150y953x525_t300: 50367 candidates, 18 pos, 39902 neg
+  zs05_zsns005_z22y1191x2049_t300: 77845 candidates, 23 pos, 32073 neg
+  zs05_zsns005_z22y1429x1541_t300: 67328 candidates, 24 pos, 30198 neg
+  zs05_zsns005_z22y1429x1795_t300: 96754 candidates, 28 pos, 41197 neg
+  zs05_zsns005_z22y1429x2049_t300: 41158 candidates, 12 pos, 21047 neg
+  zs05_zsns005_z22y239x779_t300: 44381 candidates, 15 pos, 36352 neg
+  zs05_zsns005_z22y477x525_t300: 99373 candidates, 42 pos, 83410 neg
+  zs05_zsns005_z22y477x779_t300: 29288 candidates, 6 pos, 19916 neg
+  zs05_zsns005_z22y953x2049_t300: 31786 candidates, 11 pos, 18152 neg
+
+candidates: {'candidates': 2427802, 'positive': 602, 'negative': 1699799}
+reachability zs01: {'gt_divisions': 225, 'parent_matched': 90, 'both_daughters_matched': 16, 'child_is_daughter': 16, 'candidate_for_other_daughter': 16, 'stock_forked_here': 1}
+reachability zs03: {'gt_divisions': 267, 'parent_matched': 197, 'both_daughters_matched': 52, 'child_is_daughter': 49, 'candidate_for_other_daughter': 49, 'stock_forked_here': 0}
+reachability zs04: {'gt_divisions': 409, 'parent_matched': 308, 'both_daughters_matched': 176, 'child_is_daughter': 159, 'candidate_for_other_daughter': 157, 'stock_forked_here': 0}
+reachability zs05: {'gt_divisions': 780, 'parent_matched': 633, 'both_daughters_matched': 339, 'child_is_daughter': 315, 'candidate_for_other_daughter': 305, 'stock_forked_here': 0}

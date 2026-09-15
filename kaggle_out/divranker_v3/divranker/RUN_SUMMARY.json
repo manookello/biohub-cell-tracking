@@ -1,0 +1,267 @@
+{
+  "dump_dir": "/kaggle/input/notebooks/amosokello451/biohub-divdump/divdump",
+  "train_dump_dir": "/kaggle/input/biohub-divdump-crops/divdump",
+  "protocol": "external",
+  "steps": {
+    "replay_gate": {
+      "returncode": 0,
+      "minutes": 6.7,
+      "log_tail": [
+        "  OK   6bba_bb9f20c3 ",
+        "  OK   6bba_c328f2fd ",
+        "  OK   6bba_cdcfe533 ",
+        "  OK   6bba_d1acb6ff ",
+        "  OK   6bba_d2b9fc0c ",
+        "  OK   6bba_d3da753b ",
+        "  OK   6bba_debd7bfa ",
+        "  OK   6bba_df673a83 ",
+        "  OK   6bba_e16ffc58 ",
+        "  OK   6bba_ebdf3b34 ",
+        "  OK   6bba_ef7b4f7e ",
+        "  OK   6bba_f20478e9 ",
+        "  OK   6bba_f8ffd5e7 ",
+        "  OK   6bba_fc5f39dc ",
+        "  OK   6bba_fe670320 ",
+        "  OK   6bba_07477033 ",
+        "  OK   6bba_0c7fa718 ",
+        "  OK   6bba_13f19531 ",
+        "  OK   6bba_15403b9a ",
+        "  OK   6bba_1ebfb80d ",
+        "  OK   6bba_1f58c2f6 ",
+        "  OK   6bba_23af9eeb ",
+        "  OK   6bba_2540cd90 ",
+        "",
+        "REPLAY GATE: 102/102 films reproduce the kernel exactly"
+      ]
+    },
+    "replay_gate_train": {
+      "returncode": 0,
+      "minutes": 1.3,
+      "log_tail": [
+        "  OK   zs04_zsns004_z150y723x525_t300 ",
+        "  OK   zs04_zsns004_z150y963x525_t300 ",
+        "  OK   zs04_zsns004_z22y1203x1541_t300 ",
+        "  OK   zs04_zsns004_z22y1203x525_t300 ",
+        "  OK   zs04_zsns004_z22y1203x779_t300 ",
+        "  OK   zs04_zsns004_z22y243x1795_t300 ",
+        "  OK   zs04_zsns004_z22y3x1795_t300 ",
+        "  OK   zs05_zsns005_z150y1191x1795_t300 ",
+        "  OK   zs05_zsns005_z150y1191x525_t300 ",
+        "  OK   zs05_zsns005_z150y1191x779_t300 ",
+        "  OK   zs05_zsns005_z150y1429x1795_t300 ",
+        "  OK   zs05_zsns005_z150y1429x525_t300 ",
+        "  OK   zs05_zsns005_z150y1429x779_t300 ",
+        "  OK   zs05_zsns005_z150y1667x779_t300 ",
+        "  OK   zs05_zsns005_z150y953x525_t300 ",
+        "  OK   zs05_zsns005_z22y1191x2049_t300 ",
+        "  OK   zs05_zsns005_z22y1429x1541_t300 ",
+        "  OK   zs05_zsns005_z22y1429x1795_t300 ",
+        "  OK   zs05_zsns005_z22y1429x2049_t300 ",
+        "  OK   zs05_zsns005_z22y239x779_t300 ",
+        "  OK   zs05_zsns005_z22y477x525_t300 ",
+        "  OK   zs05_zsns005_z22y477x779_t300 ",
+        "  OK   zs05_zsns005_z22y953x2049_t300 ",
+        "",
+        "REPLAY GATE: 57/57 films reproduce the kernel exactly"
+      ]
+    },
+    "tables": {
+      "returncode": 0,
+      "minutes": 3.1,
+      "log_tail": [
+        "  6bba_cdcfe533: 144197 candidates, 4 pos, 7595 neg",
+        "  6bba_d1acb6ff: 65685 candidates, 1 pos, 2207 neg",
+        "  6bba_d2b9fc0c: 92730 candidates, 2 pos, 2001 neg",
+        "  6bba_d3da753b: 64936 candidates, 1 pos, 3145 neg",
+        "  6bba_debd7bfa: 40704 candidates, 3 pos, 1828 neg",
+        "  6bba_df673a83: 100307 candidates, 2 pos, 3388 neg",
+        "  6bba_e16ffc58: 7156 candidates, 1 pos, 792 neg",
+        "  6bba_ebdf3b34: 528792 candidates, 1 pos, 7468 neg",
+        "  6bba_ef7b4f7e: 7304 candidates, 2 pos, 798 neg",
+        "  6bba_f20478e9: 5060 candidates, 1 pos, 609 neg",
+        "  6bba_f8ffd5e7: 187265 candidates, 2 pos, 2464 neg",
+        "  6bba_fc5f39dc: 86834 candidates, 2 pos, 2588 neg",
+        "  6bba_fe670320: 37154 candidates, 1 pos, 760 neg",
+        "  6bba_07477033: 5706 candidates, 0 pos, 602 neg",
+        "  6bba_0c7fa718: 56000 candidates, 0 pos, 2183 neg",
+        "  6bba_13f19531: 6059 candidates, 0 pos, 448 neg",
+        "  6bba_15403b9a: 11480 candidates, 0 pos, 823 neg",
+        "  6bba_1ebfb80d: 48851 candidates, 0 pos, 2058 neg",
+        "  6bba_1f58c2f6: 222015 candidates, 0 pos, 1800 neg",
+        "  6bba_23af9eeb: 4933 candidates, 0 pos, 140 neg",
+        "  6bba_2540cd90: 1982 candidates, 0 pos, 2 neg",
+        "",
+        "candidates: {'candidates': 12536345, 'positive': 118, 'negative': 271682}",
+        "reachability 44b6: {'gt_divisions': 26, 'parent_matched': 26, 'both_daughters_matched': 22, 'child_is_daughter': 21, 'candidate_for_other_daughter': 21, 'stock_forked_here': 3}",
+        "reachability 6bba: {'gt_divisions': 122, 'parent_matched': 120, 'both_daughters_matched': 98, 'child_is_daughter': 95, 'candidate_for_other_daughter': 93, 'stock_forked_here': 15}"
+      ]
+    },
+    "tables_train": {
+      "returncode": 0,
+      "minutes": 0.8,
+      "log_tail": [
+        "  zs04_zsns004_z22y1203x779_t300: 28184 candidates, 19 pos, 21501 neg",
+        "  zs04_zsns004_z22y243x1795_t300: 33669 candidates, 9 pos, 16997 neg",
+        "  zs04_zsns004_z22y3x1795_t300: 31115 candidates, 6 pos, 9228 neg",
+        "  zs05_zsns005_z150y1191x1795_t300: 14037 candidates, 4 pos, 12520 neg",
+        "  zs05_zsns005_z150y1191x525_t300: 118945 candidates, 43 pos, 90958 neg",
+        "  zs05_zsns005_z150y1191x779_t300: 16489 candidates, 10 pos, 13747 neg",
+        "  zs05_zsns005_z150y1429x1795_t300: 31952 candidates, 16 pos, 25359 neg",
+        "  zs05_zsns005_z150y1429x525_t300: 72552 candidates, 26 pos, 60681 neg",
+        "  zs05_zsns005_z150y1429x779_t300: 96080 candidates, 50 pos, 79093 neg",
+        "  zs05_zsns005_z150y1667x779_t300: 30948 candidates, 14 pos, 21720 neg",
+        "  zs05_zsns005_z150y953x525_t300: 50367 candidates, 18 pos, 39902 neg",
+        "  zs05_zsns005_z22y1191x2049_t300: 77845 candidates, 23 pos, 32073 neg",
+        "  zs05_zsns005_z22y1429x1541_t300: 67328 candidates, 24 pos, 30198 neg",
+        "  zs05_zsns005_z22y1429x1795_t300: 96754 candidates, 28 pos, 41197 neg",
+        "  zs05_zsns005_z22y1429x2049_t300: 41158 candidates, 12 pos, 21047 neg",
+        "  zs05_zsns005_z22y239x779_t300: 44381 candidates, 15 pos, 36352 neg",
+        "  zs05_zsns005_z22y477x525_t300: 99373 candidates, 42 pos, 83410 neg",
+        "  zs05_zsns005_z22y477x779_t300: 29288 candidates, 6 pos, 19916 neg",
+        "  zs05_zsns005_z22y953x2049_t300: 31786 candidates, 11 pos, 18152 neg",
+        "",
+        "candidates: {'candidates': 2427802, 'positive': 602, 'negative': 1699799}",
+        "reachability zs01: {'gt_divisions': 225, 'parent_matched': 90, 'both_daughters_matched': 16, 'child_is_daughter': 16, 'candidate_for_other_daughter': 16, 'stock_forked_here': 1}",
+        "reachability zs03: {'gt_divisions': 267, 'parent_matched': 197, 'both_daughters_matched': 52, 'child_is_daughter': 49, 'candidate_for_other_daughter': 49, 'stock_forked_here': 0}",
+        "reachability zs04: {'gt_divisions': 409, 'parent_matched': 308, 'both_daughters_matched': 176, 'child_is_daughter': 159, 'candidate_for_other_daughter': 157, 'stock_forked_here': 0}",
+        "reachability zs05: {'gt_divisions': 780, 'parent_matched': 633, 'both_daughters_matched': 339, 'child_is_daughter': 315, 'candidate_for_other_daughter': 305, 'stock_forked_here': 0}"
+      ]
+    },
+    "ranker": {
+      "returncode": 2,
+      "minutes": 32.3,
+      "log_tail": [
+        "EXTERNAL: train ['zs01', 'zs03', 'zs04', 'zs05'] (57 films)",
+        "  labelled rows: 1700401 (602 positive)",
+        "    inner geometry               AP=0.0037 F0.5=0.0135 @ pct 0.999",
+        "    inner geometry+claim         AP=0.0040 F0.5=0.0152 @ pct 0.999",
+        "    inner geometry+claim+image   AP=0.0034 F0.5=0.0099 @ pct 0.998",
+        "    inner all                    AP=0.0034 F0.5=0.0096 @ pct 0.998",
+        "",
+        "EXTERNAL -> eval 44b6 (29 films)",
+        "  chosen geometry+claim @ pct 0.999; eval ranking {'ap': 0.004912001032903677, 'auc': 0.8341136150257022, 'positives': 23, 'rows': 54992}",
+        "  none            proxy=0.90714 adj=0.90714 divJ=0.0000 tp/fp/fn=0/0/26 forks=0 T_pred/T_true=0.752",
+        "  stock           proxy=0.92472 adj=0.90806 divJ=0.1667 tp/fp/fn=7/16/19 forks=604 T_pred/T_true=0.752",
+        "  ranker          proxy=0.91775 adj=0.90545 divJ=0.1231 tp/fp/fn=8/39/18 forks=2335 T_pred/T_true=0.753",
+        "  ranker_nosteal  proxy=0.91852 adj=0.90640 divJ=0.1212 tp/fp/fn=8/40/18 forks=2285 T_pred/T_true=0.753",
+        "  G-A external->44b6: FAIL",
+        "",
+        "EXTERNAL -> eval 6bba (73 films)",
+        "  chosen geometry+claim @ pct 0.999; eval ranking {'ap': 0.008356565329901103, 'auc': 0.8971306217026788, 'positives': 95, 'rows': 216808}",
+        "  none            proxy=0.90305 adj=0.90305 divJ=0.0000 tp/fp/fn=0/0/122 forks=0 T_pred/T_true=1.030",
+        "  stock           proxy=0.91423 adj=0.90312 divJ=0.1111 tp/fp/fn=19/49/103 forks=1096 T_pred/T_true=1.031",
+        "  ranker          proxy=0.90419 adj=0.90177 divJ=0.0242 tp/fp/fn=6/126/116 forks=3231 T_pred/T_true=1.032",
+        "  ranker_nosteal  proxy=0.90509 adj=0.90244 divJ=0.0264 tp/fp/fn=6/105/116 forks=2724 T_pred/T_true=1.032",
+        "  G-A external->6bba: FAIL",
+        "",
+        "GATE G-A (all folds): FAIL -> /kaggle/working/divranker/report.json",
+        "final model: geometry+claim @ pct 0.999 on 1700401 rows -> /kaggle/working/divranker"
+      ]
+    }
+  },
+  "started": "2026-09-15 20:59:45",
+  "versions": {
+    "numpy": "2.0.2",
+    "scipy": "1.16.3",
+    "sklearn": "1.6.1"
+  },
+  "finished": "2026-09-15 21:43:59",
+  "replay_gate_passed": true,
+  "gate_G_A": "FAIL",
+  "folds": {
+    "X-44b6": {
+      "chosen": "geometry+claim",
+      "threshold": 0.999,
+      "eval_ranking": {
+        "ap": 0.004912001032903677,
+        "auc": 0.8341136150257022,
+        "positives": 23,
+        "rows": 54992
+      },
+      "none": {
+        "proxy_score": 0.9071351017632658,
+        "adjusted_edge_jaccard": 0.9071351017632658,
+        "division_jaccard": 0.0,
+        "div_tp": 0,
+        "div_fp": 0,
+        "div_fn": 26,
+        "forks_added": 0
+      },
+      "stock": {
+        "proxy_score": 0.924722829283077,
+        "adjusted_edge_jaccard": 0.9080561626164103,
+        "division_jaccard": 0.16666666666666666,
+        "div_tp": 7,
+        "div_fp": 16,
+        "div_fn": 19,
+        "forks_added": 604
+      },
+      "ranker": {
+        "proxy_score": 0.9177543355605933,
+        "adjusted_edge_jaccard": 0.9054466432529009,
+        "division_jaccard": 0.12307692307692308,
+        "div_tp": 8,
+        "div_fp": 39,
+        "div_fn": 18,
+        "forks_added": 2335
+      },
+      "ranker_nosteal": {
+        "proxy_score": 0.9185213324888584,
+        "adjusted_edge_jaccard": 0.9064001203676463,
+        "division_jaccard": 0.12121212121212122,
+        "div_tp": 8,
+        "div_fp": 40,
+        "div_fn": 18,
+        "forks_added": 2285
+      },
+      "gate": false
+    },
+    "X-6bba": {
+      "chosen": "geometry+claim",
+      "threshold": 0.999,
+      "eval_ranking": {
+        "ap": 0.008356565329901103,
+        "auc": 0.8971306217026788,
+        "positives": 95,
+        "rows": 216808
+      },
+      "none": {
+        "proxy_score": 0.9030543146610431,
+        "adjusted_edge_jaccard": 0.9030543146610431,
+        "division_jaccard": 0.0,
+        "div_tp": 0,
+        "div_fp": 0,
+        "div_fn": 122,
+        "forks_added": 0
+      },
+      "stock": {
+        "proxy_score": 0.9142291747560938,
+        "adjusted_edge_jaccard": 0.9031180636449827,
+        "division_jaccard": 0.1111111111111111,
+        "div_tp": 19,
+        "div_fp": 49,
+        "div_fn": 103,
+        "forks_added": 1096
+      },
+      "ranker": {
+        "proxy_score": 0.9041850590587442,
+        "adjusted_edge_jaccard": 0.9017657042200345,
+        "division_jaccard": 0.024193548387096774,
+        "div_tp": 6,
+        "div_fp": 126,
+        "div_fn": 116,
+        "forks_added": 3231
+      },
+      "ranker_nosteal": {
+        "proxy_score": 0.9050853116780349,
+        "adjusted_edge_jaccard": 0.9024421398718675,
+        "division_jaccard": 0.02643171806167401,
+        "div_tp": 6,
+        "div_fp": 105,
+        "div_fn": 116,
+        "forks_added": 2724
+      },
+      "gate": false
+    }
+  }
+}
