@@ -1,0 +1,27 @@
+{
+  "id": "amosokello451/biohub-hoctmeasure",
+  "title": "Biohub hoctmeasure",
+  "code_file": "biohub-hoctmeasure.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "pilkwang/biohub-deepcenter-unet3d-center-prior-v1",
+    "pilkwang/biohub-temporal-unet3d-seed314159-v1",
+    "pilkwang/biohub-tracking-support-pack-50ep-v1",
+    "musculer/biohub-hoct-general-v0-official",
+    "sjlee101/biohub-hoct-020-wheels"
+  ],
+  "kernel_sources": [
+    "amosokello451/biohub-divdump"
+  ],
+  "competition_sources": [
+    "biohub-cell-tracking-during-development"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461"
+}

@@ -1,0 +1,149 @@
+{
+  "films": {
+    "ok": 102
+  },
+  "base_mismatch": [],
+  "groups": {
+    "44b6": {
+      "films": 29,
+      "nodes": 778226,
+      "hoct_seconds": 9816.2,
+      "base": {
+        "proxy_score": 0.924722829283077,
+        "adjusted_edge_jaccard": 0.9080561626164103,
+        "division_jaccard": 0.16666666666666666,
+        "div_tp": 7,
+        "div_fp": 16,
+        "div_fn": 19
+      },
+      "mode1": {
+        "proxy_score": 0.9245641965163915,
+        "adjusted_edge_jaccard": 0.9078975298497248,
+        "division_jaccard": 0.16666666666666666,
+        "div_tp": 7,
+        "div_fp": 16,
+        "div_fn": 19,
+        "delta_proxy": -0.00015863276668548476,
+        "ci95": [
+          -0.0015102848696114835,
+          0.0012560618305834795
+        ],
+        "p_positive": 0.411,
+        "films_better": 3,
+        "films_worse": 10,
+        "edges_removed": 1261
+      },
+      "mode2": {
+        "proxy_score": 0.9212558780823673,
+        "adjusted_edge_jaccard": 0.9080979833455252,
+        "division_jaccard": 0.13157894736842105,
+        "div_tp": 5,
+        "div_fp": 12,
+        "div_fn": 21,
+        "delta_proxy": -0.0034669512007097225,
+        "ci95": [
+          -0.009731403026764831,
+          0.0013868323000672893
+        ],
+        "p_positive": 0.1115,
+        "films_better": 4,
+        "films_worse": 9,
+        "edges_removed": 1459
+      }
+    },
+    "6bba": {
+      "films": 73,
+      "nodes": 1290658,
+      "hoct_seconds": 17586.7,
+      "base": {
+        "proxy_score": 0.9142291747560938,
+        "adjusted_edge_jaccard": 0.9031180636449827,
+        "division_jaccard": 0.1111111111111111,
+        "div_tp": 19,
+        "div_fp": 49,
+        "div_fn": 103
+      },
+      "mode1": {
+        "proxy_score": 0.9160963430706742,
+        "adjusted_edge_jaccard": 0.9049852319595632,
+        "division_jaccard": 0.1111111111111111,
+        "div_tp": 19,
+        "div_fp": 49,
+        "div_fn": 103,
+        "delta_proxy": 0.0018671683145804474,
+        "ci95": [
+          0.0013076042263777926,
+          0.002450513574351984
+        ],
+        "p_positive": 1.0,
+        "films_better": 47,
+        "films_worse": 10,
+        "edges_removed": 4599
+      },
+      "mode2": {
+        "proxy_score": 0.9151811829572294,
+        "adjusted_edge_jaccard": 0.9051811829572294,
+        "division_jaccard": 0.1,
+        "div_tp": 15,
+        "div_fp": 28,
+        "div_fn": 107,
+        "delta_proxy": 0.0009520082011356124,
+        "ci95": [
+          -0.00189564467819969,
+          0.0032341900104778582
+        ],
+        "p_positive": 0.7635,
+        "films_better": 48,
+        "films_worse": 11,
+        "edges_removed": 5069
+      }
+    },
+    "all": {
+      "films": 102,
+      "nodes": 2068884,
+      "hoct_seconds": 27402.9,
+      "base": {
+        "proxy_score": 0.9158652964398508,
+        "adjusted_edge_jaccard": 0.9036587236698977,
+        "division_jaccard": 0.12206572769953052,
+        "div_tp": 26,
+        "div_fp": 65,
+        "div_fn": 122
+      },
+      "mode1": {
+        "proxy_score": 0.9175109799994786,
+        "adjusted_edge_jaccard": 0.9053044072295255,
+        "division_jaccard": 0.12206572769953052,
+        "div_tp": 26,
+        "div_fp": 65,
+        "div_fn": 122,
+        "delta_proxy": 0.0016456835596277974,
+        "ci95": [
+          0.0011006205866698287,
+          0.0022397187276003093
+        ],
+        "p_positive": 1.0,
+        "films_better": 50,
+        "films_worse": 20,
+        "edges_removed": 5860
+      },
+      "mode2": {
+        "proxy_score": 0.9161391043558964,
+        "adjusted_edge_jaccard": 0.905500806483556,
+        "division_jaccard": 0.10638297872340426,
+        "div_tp": 20,
+        "div_fp": 40,
+        "div_fn": 128,
+        "delta_proxy": 0.0002738079160455875,
+        "ci95": [
+          -0.0022979627137371173,
+          0.0024879384156341524
+        ],
+        "p_positive": 0.618,
+        "films_better": 52,
+        "films_worse": 20,
+        "edges_removed": 6528
+      }
+    }
+  }
+}
