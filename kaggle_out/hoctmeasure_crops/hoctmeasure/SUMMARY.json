@@ -1,0 +1,243 @@
+{
+  "films": {
+    "ok": 57
+  },
+  "base_mismatch": [],
+  "groups": {
+    "zs01": {
+      "films": 9,
+      "nodes": 33303,
+      "hoct_seconds": 260.8,
+      "base": {
+        "proxy_score": 0.4255410185940742,
+        "adjusted_edge_jaccard": 0.4251043373713668,
+        "division_jaccard": 0.004366812227074236,
+        "div_tp": 1,
+        "div_fp": 4,
+        "div_fn": 224
+      },
+      "mode1": {
+        "proxy_score": 0.4255291171567441,
+        "adjusted_edge_jaccard": 0.42509243593403667,
+        "division_jaccard": 0.004366812227074236,
+        "div_tp": 1,
+        "div_fp": 4,
+        "div_fn": 224,
+        "delta_proxy": -1.190143733015292e-05,
+        "ci95": [
+          -0.00013009206323600365,
+          6.213617011006226e-05
+        ],
+        "p_positive": 0.4325,
+        "films_better": 3,
+        "films_worse": 1,
+        "edges_removed": 19
+      },
+      "mode2": {
+        "proxy_score": 0.42553790338336805,
+        "adjusted_edge_jaccard": 0.42509930689214,
+        "division_jaccard": 0.0043859649122807015,
+        "div_tp": 1,
+        "div_fp": 3,
+        "div_fn": 224,
+        "delta_proxy": -3.1152107061727108e-06,
+        "ci95": [
+          -0.0001250460808781925,
+          8.69947140186469e-05
+        ],
+        "p_positive": 0.5085,
+        "films_better": 3,
+        "films_worse": 1,
+        "edges_removed": 20
+      }
+    },
+    "zs03": {
+      "films": 16,
+      "nodes": 88520,
+      "hoct_seconds": 736.5,
+      "base": {
+        "proxy_score": 0.6830390492637766,
+        "adjusted_edge_jaccard": 0.6823222033856403,
+        "division_jaccard": 0.007168458781362007,
+        "div_tp": 2,
+        "div_fp": 12,
+        "div_fn": 265
+      },
+      "mode1": {
+        "proxy_score": 0.6830456001039193,
+        "adjusted_edge_jaccard": 0.6823287542257831,
+        "division_jaccard": 0.007168458781362007,
+        "div_tp": 2,
+        "div_fp": 12,
+        "div_fn": 265,
+        "delta_proxy": 6.550840142782732e-06,
+        "ci95": [
+          -7.59397494749986e-05,
+          9.614775659817217e-05
+        ],
+        "p_positive": 0.569,
+        "films_better": 5,
+        "films_worse": 5,
+        "edges_removed": 46
+      },
+      "mode2": {
+        "proxy_score": 0.6830266423644575,
+        "adjusted_edge_jaccard": 0.6823046207038077,
+        "division_jaccard": 0.007220216606498195,
+        "div_tp": 2,
+        "div_fp": 10,
+        "div_fn": 265,
+        "delta_proxy": -1.2406899319028497e-05,
+        "ci95": [
+          -0.0001230165200028749,
+          9.039111246931238e-05
+        ],
+        "p_positive": 0.431,
+        "films_better": 5,
+        "films_worse": 5,
+        "edges_removed": 48
+      }
+    },
+    "zs04": {
+      "films": 16,
+      "nodes": 103611,
+      "hoct_seconds": 828.7,
+      "base": {
+        "proxy_score": 0.4659566328224282,
+        "adjusted_edge_jaccard": 0.4659566328224282,
+        "division_jaccard": 0.0,
+        "div_tp": 0,
+        "div_fp": 33,
+        "div_fn": 409
+      },
+      "mode1": {
+        "proxy_score": 0.4659924004898772,
+        "adjusted_edge_jaccard": 0.4659924004898772,
+        "division_jaccard": 0.0,
+        "div_tp": 0,
+        "div_fp": 33,
+        "div_fn": 409,
+        "delta_proxy": 3.5767667449004836e-05,
+        "ci95": [
+          -3.455163519058557e-05,
+          0.00011541226391057747
+        ],
+        "p_positive": 0.8375,
+        "films_better": 7,
+        "films_worse": 4,
+        "edges_removed": 83
+      },
+      "mode2": {
+        "proxy_score": 0.465986876950516,
+        "adjusted_edge_jaccard": 0.465986876950516,
+        "division_jaccard": 0.0,
+        "div_tp": 0,
+        "div_fp": 28,
+        "div_fn": 409,
+        "delta_proxy": 3.0244128087775213e-05,
+        "ci95": [
+          -3.6184918809781254e-05,
+          0.0001050279938785564
+        ],
+        "p_positive": 0.808,
+        "films_better": 6,
+        "films_worse": 5,
+        "edges_removed": 89
+      }
+    },
+    "zs05": {
+      "films": 16,
+      "nodes": 125647,
+      "hoct_seconds": 1164.5,
+      "base": {
+        "proxy_score": 0.647132180921813,
+        "adjusted_edge_jaccard": 0.6468843494472157,
+        "division_jaccard": 0.0024783147459727386,
+        "div_tp": 2,
+        "div_fp": 27,
+        "div_fn": 778
+      },
+      "mode1": {
+        "proxy_score": 0.647139496644748,
+        "adjusted_edge_jaccard": 0.6468916651701507,
+        "division_jaccard": 0.0024783147459727386,
+        "div_tp": 2,
+        "div_fp": 27,
+        "div_fn": 778,
+        "delta_proxy": 7.315722934997382e-06,
+        "ci95": [
+          -0.00010632529841409776,
+          0.00014205445059219387
+        ],
+        "p_positive": 0.5275,
+        "films_better": 5,
+        "films_worse": 8,
+        "edges_removed": 96
+      },
+      "mode2": {
+        "proxy_score": 0.6471577511869637,
+        "adjusted_edge_jaccard": 0.6469093039819948,
+        "division_jaccard": 0.002484472049689441,
+        "div_tp": 2,
+        "div_fp": 25,
+        "div_fn": 778,
+        "delta_proxy": 2.557026515070948e-05,
+        "ci95": [
+          -9.34618941196258e-05,
+          0.00016711631005927592
+        ],
+        "p_positive": 0.628,
+        "films_better": 6,
+        "films_worse": 7,
+        "edges_removed": 100
+      }
+    },
+    "all": {
+      "films": 57,
+      "nodes": 351081,
+      "hoct_seconds": 2990.5,
+      "base": {
+        "proxy_score": 0.5633986985059297,
+        "adjusted_edge_jaccard": 0.5631141225241426,
+        "division_jaccard": 0.0028457598178713715,
+        "div_tp": 5,
+        "div_fp": 76,
+        "div_fn": 1676
+      },
+      "mode1": {
+        "proxy_score": 0.5634113108955997,
+        "adjusted_edge_jaccard": 0.5631267349138126,
+        "division_jaccard": 0.0028457598178713715,
+        "div_tp": 5,
+        "div_fp": 76,
+        "div_fn": 1676,
+        "delta_proxy": 1.2612389669985902e-05,
+        "ci95": [
+          -4.1117271493265606e-05,
+          6.360357498919883e-05
+        ],
+        "p_positive": 0.6845,
+        "films_better": 20,
+        "films_worse": 18,
+        "edges_removed": 244
+      },
+      "mode2": {
+        "proxy_score": 0.5634127712387516,
+        "adjusted_edge_jaccard": 0.5631265663160269,
+        "division_jaccard": 0.0028620492272467086,
+        "div_tp": 5,
+        "div_fp": 66,
+        "div_fn": 1676,
+        "delta_proxy": 1.4072732821834855e-05,
+        "ci95": [
+          -4.1983734502204495e-05,
+          6.848158112104089e-05
+        ],
+        "p_positive": 0.703,
+        "films_better": 20,
+        "films_worse": 18,
+        "edges_removed": 257
+      }
+    }
+  }
+}
