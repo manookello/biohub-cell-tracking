@@ -61,17 +61,24 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-# Base changed 2026-09-07 to redoctopusk/biohub-942tta: the public 0.942 plus one
-# cell-4 patch. The pipeline's detection TTA already runs 8 augmented views
-# through model.encode(), which returns (unet_features, det_logits) -- and the
-# baseline averages only det_logits, discarding all 8 augmented FEATURE maps.
-# unet_out is what feeds the edge transformer, so the edge model has been scoring
-# on a single un-augmented pass the whole time. That patch accumulates and
-# un-augments the features too: TTA-ensembled edge features for no extra GPU.
-# It matters here because divtrace says 16/29 divisions have the second daughter
-# linked to the WRONG node -- better edge features attack that at source, where
-# add_claimed_divisions only repairs it afterwards.
-SOURCE = ROOT / "public" / "redoctopusk__biohub-942tta" / "biohub-942tta.ipynb"
+# Base changed 2026-09-22 to baselines/baseline-0947-harmonic-fusion.ipynb, our
+# best-scoring notebook (public LB 0.947, submissions 56182589 / 56371162). It
+# is the direct descendant of the previous base, redoctopusk/biohub-942tta --
+# 86/86 top-level defs, same names, only three env knobs and four function
+# bodies apart -- so every patch below still applies. That was verified: all
+# ten anchors hit exactly once, in cells 0, 2, 5, 9 and 10 as expected.
+#
+# What the 942tta base contributed and this one inherits: the pipeline's
+# detection TTA already runs 8 augmented views through model.encode(), which
+# returns (unet_features, det_logits), and the stock notebook averages only
+# det_logits while discarding all 8 augmented FEATURE maps. unet_out is what
+# feeds the edge transformer, so the edge model had been scoring on a single
+# un-augmented pass. The cell-4 patch accumulates and un-augments the features
+# too: TTA-ensembled edge features for no extra GPU. It matters here because
+# divtrace says 16/29 divisions have the second daughter linked to the WRONG
+# node -- better edge features attack that at source, where add_claimed_divisions
+# only repairs it afterwards.
+SOURCE = ROOT / "baselines" / "baseline-0947-harmonic-fusion.ipynb"
 TARGET = ROOT / "biohub-claimdiv.ipynb"
 SLUG = "biohub-claimdiv"
 TITLE = "Biohub claimdiv"
@@ -100,6 +107,21 @@ C0_VAL_NEW = (
     'os.environ["BIOHUB_VALIDATOR_N_PER_TYPE"] = "10"  # the 20 volumes / 29 GT divisions\n'
     "#   the trace was measured on, so div_tp and div_fn stay comparable with tp=7 fn=22."
 )
+
+# The sweep must not be allowed to ship its own pick. Cell 10 calls
+# write_test_submission(selected_label) whenever a candidate clears the margin,
+# which REWRITES submission.csv. On 2026-09-07 it selected tight55 on a +0.00225
+# proxy delta and the LB went 0.946 (56080632) -> 0.944 (56083842): a proxy
+# measured on train films the U-Net memorised does not transfer at this size.
+# Pinning the margin to 99 keeps the whole sweep table -- which is the entire
+# point of this run, since the margin ladder is the experiment -- while making
+# what we ship deterministic. Read div_tp/div_fn from the table, then set the
+# winning margin as a hard env value in a follow-up run.
+C0_PIN_OLD = 'os.environ["BIOHUB_PPSWEEP_SELECT_MARGIN"] = "0.001"'
+C0_PIN_NEW = 'os.environ["BIOHUB_PPSWEEP_SELECT_MARGIN"] = "99"'
+
+C1_GUARD_OLD = "_EXPECTED_NUMERIC = {"
+C1_GUARD_NEW = '_EXPECTED_NUMERIC = {\n    "BIOHUB_PPSWEEP_SELECT_MARGIN": 99,'
 
 C2_OLD = 'MOTION_RELINK_MAX_FRAME_NODES = int(os.environ.get("BIOHUB_MOTION_RELINK_MAX_FRAME_NODES", "2600"))'
 C2_NEW = C2_OLD + '''
@@ -344,6 +366,8 @@ C10_NEW = '''PP_CANDIDATES: dict[str, dict] = {
 PATCHES: list[tuple[int, str, str]] = [
     (0, C0_LABEL_OLD, C0_LABEL_NEW),
     (0, C0_VAL_OLD, C0_VAL_NEW),
+    (0, C0_PIN_OLD, C0_PIN_NEW),
+    (1, C1_GUARD_OLD, C1_GUARD_NEW),
     (2, C2_OLD, C2_NEW),
     (5, C5_STATS_OLD, C5_STATS_NEW),
     (5, C5_FUNC_ANCHOR, C5_FUNC),
@@ -397,6 +421,11 @@ def main() -> None:
         "DeepCenter epoch 2": 'os.environ["BIOHUB_DEEPCENTER_EXPECTED_EPOCH"] = "2"',
         "holdout 20": 'os.environ["BIOHUB_VALIDATOR_N_PER_TYPE"] = "10"',
         "resubmit path": "write_test_submission(selected_label)",
+        # The sweep must be measurement-only. Both halves matter: the environ
+        # line is what cell 10 reads, and the guard entry is what makes cell 1
+        # abort if a later edit reverts it.
+        "sweep pinned": 'os.environ["BIOHUB_PPSWEEP_SELECT_MARGIN"] = "99"',
+        "sweep pin guarded": '"BIOHUB_PPSWEEP_SELECT_MARGIN": 99,',
         # The base's own contribution: augmented encoder features are reused for
         # the edge model instead of being discarded. Its no-op abort must survive,
         # or a silent failure would read as a clean null result.

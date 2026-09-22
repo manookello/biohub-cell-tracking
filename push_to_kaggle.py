@@ -103,6 +103,31 @@ RUN_ONLY = {
 # scored normally -- including a control resubmitted 40 minutes after the first
 # blank one, which scored 0.905. Until that is understood, submit from here.
 SUBMIT_NOTEBOOKS = {
+    # --- 0.947 lineage (baselines/baseline-0947-harmonic-fusion.ipynb) ------
+    # The baseline's cell 10 runs a post-process sweep on held-out TRAIN
+    # volumes and, if any candidate beats base by BIOHUB_PPSWEEP_SELECT_MARGIN,
+    # calls write_test_submission() again -- it REWRITES submission.csv with a
+    # different configuration. We ran that margin at 0.001, half the code
+    # default, against a proxy scored on films the U-Net was trained on.
+    #
+    # It has already cost us: 56080632 (942tta base) scored 0.946 and 56083842
+    # (same base, sweep-selected tight55 on a +0.00225 proxy delta) scored
+    # 0.944. So `pinned` sets the margin to 99 -- the sweep still runs and
+    # still prints its table, but it can no longer change what we ship. That
+    # makes it a pure measurement instrument and makes the submitted config
+    # knowable, which the 0.947 run's was not.
+    "biohub-0947-pinned.ipynb": (
+        "biohub-0947-pinned", "Biohub 0947 pinned", "gpu",
+    ),
+    # One knob off `pinned`: SECONDARY_EDGE_WEIGHT 0.15 -> 0.20, the setting
+    # rishabhr0y/biohub-948-sew20 names in its own title. Treat as a coin
+    # flip -- zhuzhenghaomax's 0.948 is byte-identical to sew20 except it
+    # reverts this knob to 0.15, with a comment saying 0.20 measured 0.935.
+    # Both kernels are titled 0.948 and they disagree on its sign.
+    "biohub-0947-sew20.ipynb": (
+        "biohub-0947-sew20", "Biohub 0947 sew20", "gpu",
+    ),
+
     # --- 0.933 lineage (baselines/baseline-0933-bidir30.ipynb) ---------------
     # Phase 1 knob ladder: copies of the 0.933 baseline with exactly one knob
     # moved, produced by make_0933_variant.py, which refuses to write unless
@@ -179,6 +204,18 @@ SUBMIT_NOTEBOOKS = {
 # unattached dataset does not fail at push time -- it fails minutes into the
 # run, after the accelerator has already been spent.
 DATASET_SOURCES = {
+    # The 0.947 lineage resolves its DeepCenter checkpoint from a hardcoded
+    # path under this slug. The metadata template does not carry it, and a
+    # missing mount is silent: load_deepcenter_veto_detector() finds no
+    # checkpoint, every veto becomes a no-op, and the run still produces a
+    # plausible submission. Cell 11 prints `DeepCenter veto: loaded=...` --
+    # check it.
+    "biohub-0947-pinned.ipynb": [
+        "pilkwang/biohub-deepcenter-unet3d-center-prior-v1",
+    ],
+    "biohub-0947-sew20.ipynb": [
+        "pilkwang/biohub-deepcenter-unet3d-center-prior-v1",
+    ],
     "biohub-submit-ilp-a0-d15-fill-ranker.ipynb": [
         "pilkwang/biohub-local-association-ranker-unet300-v1",
     ],
