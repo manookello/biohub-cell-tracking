@@ -8,7 +8,11 @@ cannot be imported here. What can be proven locally is proven:
    `_ft_load_init` loads a full state dict and refuses a partial one (the failure
    `--unet-weights` hides), `_cycle` re-iterates without caching, and the three new
    augmentations keep shapes and do what they claim.
-3. The build: fold A is embryo-disjoint and twin-free, cells 0-3 are verbatim,
+3. The encoder freeze, on the pack's real TemporalUNet3D: training steps leave every
+   encoder tensor -- BatchNorm running statistics included -- bit-identical while the
+   decoder moves, and the same steps without the freeze do move the encoder (so the
+   check can fail). The summary cell's drift measure agrees with both.
+4. The build: fold A is embryo-disjoint and twin-free, cells 0-3 are verbatim,
    the embedded trainer is the patched text, and the structural lint passes.
 
     python test_unetft_patches.py
@@ -17,10 +21,14 @@ cannot be imported here. What can be proven locally is proven:
 from __future__ import annotations
 
 import base64
+import copy
 import json
+import os
 import re
 import sys
 import tempfile
+import textwrap
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -54,8 +62,12 @@ def test_patches() -> str:
     for needle in ("weight[div_rows] = DIV_LOSS_WEIGHT", "_ft_load_init(model, _ft_init)",
                    "seed=args.seed,", '"--seed", type=int', "edge_predictor_last.pth",
                    "BIOHUB_FT_BUDGET_MIN", "Initial checkpoint", "BIOHUB_FT_OUTPUT_ROOT",
-                   "Path(name).is_absolute()"):
+                   "Path(name).is_absolute()", "BIOHUB_FT_FREEZE",
+                   "    model.train()\n    _ft_freeze(model)",
+                   "AdamW([p for p in model.parameters() if p.requires_grad], lr=lr)"):
         check(f"patched trainer carries {needle!r}", needle in patched)
+    check("the freeze is applied after the init checkpoint loads",
+          patched.index("_ft_load_init(model, _ft_init)") < patched.index("{_ft_freeze(model):,}"))
     check("itertools.cycle is gone", "from itertools import cycle" not in patched)
     check("the shipped no-op is gone", "weight[div_rows] = 1.0" not in patched)
     return patched
@@ -126,6 +138,113 @@ def test_helpers(patched: str) -> None:
     check("default augmentations stay brightness + flip when unset", names == ["<lambda>", "<lambda>"])
 
 
+def load_temporal_unet():
+    """The pack's TemporalUNet3D, executed from archive.zip (pure torch, no Kaggle-only imports)."""
+    with zipfile.ZipFile(builder.PACK) as zf:
+        source = zf.read(builder.UNET_MEMBER).decode("utf-8")
+    ns: dict = {"__name__": "temporal_unet_under_test"}
+    exec(compile(source, builder.UNET_MEMBER, "exec"), ns)
+    return ns["TemporalUNet3D"]
+
+
+def is_encoder(key: str) -> bool:
+    return any(key.startswith(p + ".") for p in builder.ENCODER_PREFIXES)
+
+
+def train_steps(patched: str, freeze: list[str]):
+    """Init -> freeze patch -> 3 steps of (train-mode patch, forward, optimizer patch's AdamW)."""
+    os.environ["BIOHUB_FT_FREEZE"] = ",".join(freeze)
+    try:
+        ns: dict = {"torch": torch, "os": os}
+        exec(slice_text(patched, "def _cycle(iterable):", "def compute_gt_transition_matrix("), ns)
+    finally:
+        os.environ.pop("BIOHUB_FT_FREEZE", None)
+    temporal_unet = load_temporal_unet()
+
+    class Model(nn.Module):  # UNetNodeTransformer's attribute layout, without tracksdata
+        def __init__(self):
+            super().__init__()
+            self.unet = temporal_unet(in_channels=1, out_channels=4, layers=(4, 8, 16))
+            self.detect_head = nn.Conv3d(4, 1, kernel_size=1)
+            self.transformer = nn.Linear(4, 4)
+
+    torch.manual_seed(0)
+    model = Model()
+    init = copy.deepcopy(model.state_dict())
+    frozen = ns["_ft_freeze"](model)
+    scope = {"torch": torch, "model": model, "lr": 1e-2, "_ft_freeze": ns["_ft_freeze"]}
+    exec(textwrap.dedent(builder.P_OPTIM_NEW), scope)
+    gen = torch.Generator().manual_seed(1)
+    for _ in range(3):
+        exec(textwrap.dedent(builder.P_TRAIN_MODE_NEW), scope)
+        out = model.unet(torch.rand(2, 2, 1, 8, 16, 16, generator=gen))
+        loss = (model.detect_head(out[:, 0]).pow(2).mean()
+                + model.transformer(out.mean(dim=(1, 3, 4, 5))).pow(2).mean())
+        scope["optimizer"].zero_grad()
+        loss.backward()
+        scope["optimizer"].step()
+    return ns, model, init, copy.deepcopy(model.state_dict()), frozen, scope["optimizer"]
+
+
+def test_freeze(patched: str) -> dict:
+    print("\nencoder freeze, executed on the pack's TemporalUNet3D")
+    ns, model, init, tuned, frozen, optimizer = train_steps(patched, builder.ENCODER_PREFIXES)
+    enc = [k for k in init if is_encoder(k)]
+    check("the encoder has parameters and BatchNorm buffers to protect",
+          any(k.endswith("running_mean") for k in enc) and any(k.endswith("num_batches_tracked") for k in enc))
+    check("every encoder tensor is bit-identical after training (BatchNorm stats included)",
+          all(torch.equal(init[k], tuned[k]) for k in enc),
+          f"{[k for k in enc if not torch.equal(init[k], tuned[k])][:4]}")
+    check("the decoder and detection head still train",
+          all(not torch.equal(init[k], tuned[k]) for k in init
+              if k.endswith(".weight") and (k.startswith("unet.decoder_blocks.") or k.startswith("detect_head."))))
+    encoder_params = sum(p.numel() for n, p in model.named_parameters() if is_encoder(n))
+    check("_ft_freeze reports the encoder's parameter count", frozen == encoder_params > 0, f"{frozen} vs {encoder_params}")
+    check("the optimizer holds exactly the trainable parameters",
+          sum(p.numel() for g in optimizer.param_groups for p in g["params"])
+          == sum(p.numel() for p in model.parameters()) - encoder_params)
+
+    _, _, init_free, tuned_free, _, _ = train_steps(patched, [])
+    moved = [n for n, _ in model.named_parameters() if is_encoder(n) and not torch.equal(init_free[n], tuned_free[n])]
+    stats_moved = [k for k in enc if k.endswith("running_mean") and not torch.equal(init_free[k], tuned_free[k])]
+    check("without the freeze the same steps move encoder weights AND BatchNorm stats (the check can fail)",
+          bool(moved) and bool(stats_moved), f"{len(moved)} weights, {len(stats_moved)} stats")
+
+    os.environ["BIOHUB_FT_FREEZE"] = "unet.no_such_block"
+    try:
+        bad: dict = {"torch": torch, "os": os}
+        exec(slice_text(patched, "def _cycle(iterable):", "def compute_gt_transition_matrix("), bad)
+    finally:
+        os.environ.pop("BIOHUB_FT_FREEZE", None)
+    try:
+        bad["_ft_freeze"](model)
+        check("an unknown freeze prefix is refused", False, "no exception")
+    except RuntimeError as exc:
+        check("an unknown freeze prefix is refused", "no_such_block" in str(exc))
+    return {"init": init, "frozen": tuned, "free": tuned_free}
+
+
+def test_drift(states: dict) -> None:
+    print("\nsummary cell's encoder drift, executed")
+    nb = json.loads(builder.TARGET.read_text(encoding="utf-8"))
+    summary = next("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code"
+                   and "# >>> encoder drift" in "".join(c["source"]))
+    ns: dict = {"_ft_torch": torch, "FT_ENCODER_PREFIXES": builder.ENCODER_PREFIXES}
+    exec(slice_text(summary, "# >>> encoder drift", "# <<< encoder drift"), ns)
+    frozen = ns["_ft_encoder_drift"](states["init"], states["frozen"])
+    free = ns["_ft_encoder_drift"](states["init"], states["free"])
+    check("frozen arm: zero changed tensors, zero relative L2",
+          frozen["tensors"] > 0 and frozen["changed"] == 0 and frozen["relative_l2"] == 0.0, f"{frozen}")
+    check("free arm: changed tensors and positive relative L2",
+          free["changed"] > 0 and free["relative_l2"] > 0, f"{free}")
+    with tempfile.TemporaryDirectory() as raw:
+        path = Path(raw) / "init.pth"
+        torch.save({"model_state_dict": {k.replace("unet.", "unet.module.", 1): v
+                                         for k, v in states["init"].items()}}, path)
+        check("_ft_state reads the training-checkpoint format and strips DataParallel prefixes",
+              ns["_ft_state"](path).keys() == states["init"].keys())
+
+
 def test_build(patched: str) -> None:
     print("\nbuild")
     builder.main()
@@ -148,10 +267,32 @@ def test_build(patched: str) -> None:
     check("structural lint passes", len(test_notebooks.failures) == before, f"{test_notebooks.failures[before:]}")
     meta = json.loads((builder.STAGE_DIR / "kernel-metadata.json").read_text())
     check("the crop kernel is mounted as input", meta["kernel_sources"] == [builder.EXTERNAL_KERNEL])
-    check("arms are control and zebrahub with one recipe",
-          [a["name"] for a in builder.ARMS] == ["control", "zebrahub"]
-          and len({(a["div_loss_weight"], tuple(a["augmentations"])) for a in builder.ARMS}) == 1)
+    check("published to a new slug, so v1's control checkpoint survives",
+          meta["id"] == "amosokello451/biohub-unetft-d2" and meta["id"] != builder.V1_CONTROL["kernel"])
+    check("arms are zebrahub and zebrahub_frozen: one recipe, one dataset, only the freeze differs",
+          [a["name"] for a in builder.ARMS] == ["zebrahub", "zebrahub_frozen"]
+          and len({(a["div_loss_weight"], tuple(a["augmentations"]), a["external"]) for a in builder.ARMS}) == 1
+          and [a["freeze"] for a in builder.ARMS] == [[], builder.ENCODER_PREFIXES])
+    check("the launch passes each arm's freeze list", '"BIOHUB_FT_FREEZE": ",".join(arm["freeze"])' in code[5])
+    check("v1 control constants match its downloaded manifest", v1_control_matches())
     check("hold-out embryo substituted", f'FT_EXTERNAL_HOLDOUT = "{builder.EXTERNAL_HOLDOUT_EMBRYO}"' in code[4])
+
+
+def v1_control_matches() -> bool:
+    path = Path(__file__).resolve().parent / "kaggle_out" / "unetft" / "unetft" / "RUN_MANIFEST.json"
+    if not path.exists():
+        print(f"        (skipped: {path} not downloaded)")
+        return True
+    manifest = json.loads(path.read_text())
+    arm = manifest["arms"]["control"]
+    v1 = builder.V1_CONTROL
+    return (arm["initial_score"] == v1["initial_score"] and arm["best_score"] == v1["best_score"]
+            and arm["best_epoch"] == v1["best_epoch"] and arm["epochs_completed"] == v1["epochs_completed"]
+            and manifest["patched_trainer_sha256"] == v1["patched_trainer_sha256"]
+            and manifest["common_args"] == builder.COMMON_ARGS
+            and manifest["splits"] == builder.fold_a_splits()
+            and arm["div_loss_weight"] == builder.ARMS[0]["div_loss_weight"]
+            and arm["augmentations"] == builder.ARMS[0]["augmentations"])
 
 
 def external_block() -> str:
@@ -195,12 +336,11 @@ def test_external_splits() -> None:
         work = tmp / "work"
         work.mkdir()
         ns = run_block(tmp / "input", work)
-        control = json.loads((work / "splits_foldA_control.json").read_text())[0]
         zebra = json.loads((work / "splits_foldA_zebrahub.json").read_text())[0]
-        check("control trains on competition films only", control["train"] == ["6bba_a", "6bba_b"])
+        frozen = json.loads((work / "splits_foldA_zebrahub_frozen.json").read_text())[0]
         check("zebrahub arm adds only valid, present, non-holdout crops",
               zebra["train"] == ["6bba_a", "6bba_b", str(root / "zs01_a")], f"{zebra['train']}")
-        check("both arms evaluate on the same films", control["test"] == zebra["test"] == ["44b6_c"])
+        check("both arms train and evaluate on the same data", zebra == frozen and zebra["test"] == ["44b6_c"])
         check("hold-out embryo recorded, never trained", ns["FT_EXTERNAL"]["holdout"] == [str(root / "zs05_c")])
         check("no failure recorded when crops exist", ns["FT_FAILED"] == {})
         check("over-divided ZSNS001 crops are excluded and recorded, the tail is kept",
@@ -212,15 +352,16 @@ def test_external_splits() -> None:
         work2 = tmp / "work2"
         work2.mkdir()
         ns = run_block(empty, work2)
-        check("missing crops drop the external arm instead of raising",
-              [a["name"] for a in ns["FT_ARMS"]] == ["control"] and "external_crops" in ns["FT_FAILED"])
-        check("control split is still written", (work2 / "splits_foldA_control.json").exists())
+        check("missing crops drop both external arms and record why, instead of raising",
+              ns["FT_ARMS"] == [] and "external_crops" in ns["FT_FAILED"])
 
 
 def main() -> int:
     patched = test_patches()
     test_helpers(patched)
+    states = test_freeze(patched)
     test_build(patched)
+    test_drift(states)
     test_external_splits()
     print()
     if failures:

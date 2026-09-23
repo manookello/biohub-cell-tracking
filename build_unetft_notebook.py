@@ -1,25 +1,44 @@
-"""Track C, steps C1-C2: fine-tune the secondary U-Net under two recipes on fold A.
+"""Track C, step D2: fine-tune the secondary U-Net on dense Zebrahub crops, with and
+without a frozen encoder, on fold A.
 
 Source cells: baselines/baseline-0947-harmonic-fusion.ipynb (public LB 0.947),
 code cells 0-3 verbatim (config, guard, constants, offline dependencies and the
 integrity-checked materialisation of the support pack and the secondary seed).
 
-Why a recipe pair
------------------
+Why recipe pairs
+----------------
 
 The seed314159 U-Net every public kernel mounts was trained on all 199 films,
 including the 4 public-LB twins, with its "validation" drawn from its own
 training set. Any checkpoint fine-tuned from it has seen both embryos, so
 nothing trained here can be compared honestly against it. What CAN be compared
-honestly is two fine-tunes from the same base, on the same fold, differing only
-in the recipe: the contamination is shared and the delta is the recipe's.
+honestly is fine-tunes from the same base, on the same fold, differing only in
+the recipe: the contamination is shared and the delta is the recipe's.
 
-    control     competition 6bba films only (the C2 control recipe)
-    zebrahub    the same films plus dense Zebrahub crops (every embryo but zs05)
+    control           competition 6bba films only -- NOT re-run here, see below
+    zebrahub          the same films plus dense Zebrahub crops (every embryo but zs05)
+    zebrahub_frozen   the same data, the U-Net encoder frozen (conv blocks, temporal
+                      attention and their BatchNorm statistics); the decoder, the
+                      detection head and the edge transformer still train
 
-The first recipe pair (division weight 5 + gamma/noise/contrast) lost: detection
-loss rose x18 and held-out recall fell 0.975 -> 0.962. Those augmentations stay
-available through BIOHUB_FT_AUGMENTATIONS, but neither arm uses them now.
+The control is `amosokello451/biohub-unetft` version 1 (2026-09-13): the same
+recipe, seed, arguments and fold, and a trainer that differs only by patches that
+are no-ops for it (absolute split paths, an empty freeze list). Re-running it would
+spend a T4 for four hours to reproduce a known number, so this build publishes to a
+NEW slug and leaves version 1's output -- the control checkpoint -- intact.
+
+zebrahub vs zebrahub_frozen asks whether dense external data helps only when the
+low-level features are protected. The first recipe pair (division weight 5 +
+gamma/noise/contrast) lost: detection loss rose x18 and held-out recall fell 0.975
+-> 0.962, the signature of an encoder pulled off its features. The summary measures
+that drift directly: the relative L2 change of the encoder's weights, per arm; the
+frozen arm must show exactly zero changed tensors.
+
+The freeze is deliberately the encoder, not "the detection head only". The
+detection head is a 1x1 conv over 32 features: retraining it alone can only
+re-weight features the frozen trunk already computes, and the crop failure it
+would have to fix is recall on unfamiliar imaging (0.44-0.77 per embryo). Freezing
+more is one ARMS entry away (`"freeze": ["unet"]`).
 
 Fold A trains on embryo 6bba (every non-twin film) and evaluates on the 44b6
 films that carry a GT division. Both arms start from the exact secondary
@@ -35,12 +54,14 @@ sha256-pinned; the kernel verifies the materialised original before using it):
     augmentations                   -> BIOHUB_FT_AUGMENTATIONS       (adds gamma, noise, contrast)
     output directory                -> BIOHUB_FT_OUTPUT_ROOT         (the default is the read-only weights symlink)
     itertools.cycle                 -> a re-iterating generator      (cycle caches every batch it yields)
+    all parameters train            -> BIOHUB_FT_FREEZE              (named modules: no grad, eval-mode BatchNorm)
     per epoch                       -> history.csv, edge_predictor_last.pth, BIOHUB_FT_BUDGET_MIN stop
     before epoch 0                  -> the base checkpoint's held-out score, the shared reference
 
-Gate G-C (evaluated by the follow-up validator run, not here): the zebrahub arm
+Gate G-C (evaluated by the follow-up validator run, not here): an external arm
 must beat control on the pipeline's total score on the 44b6 division films AND on
-the held-out Zebrahub embryo zs05, with T_pred/T_true reported per film.
+the held-out Zebrahub embryo zs05, with T_pred/T_true reported per film. Here each
+arm only gets the trainer's own held-out acc*recall, printed beside version 1's.
 
 Measurement only: writes no submission.csv.
 
@@ -64,6 +85,7 @@ BASE_CODE_CELLS = 4
 
 PACK = ROOT / "archive.zip"
 TRAINER_MEMBER = "repo/scripts/train_unet_transformer.py"
+UNET_MEMBER = "repo/src/biohub_tracking/models/temporal_unet.py"
 # The support-pack integrity manifest in the baseline's cell 3 pins the same bytes.
 TRAINER_SHA256 = "c4f6317736bb3bb1ec8f3f6e9a6d935a463e3f0f1f685481b2d13218d35dc9ea"
 # seed314159 edge_predictor_best.pth: the 0.947 pipeline's secondary model.
@@ -72,8 +94,9 @@ CENSUS = ROOT / "train_gt_census.csv"
 
 TARGET = ROOT / "biohub-unetft.ipynb"
 STAGE_DIR = ROOT / "kaggle_push" / "unetft"
-SLUG = "biohub-unetft"
-TITLE = "Biohub unetft"
+# Not "biohub-unetft": pushing there would replace version 1's output, the control checkpoint.
+SLUG = "biohub-unetft-d2"
+TITLE = "Biohub unetft d2"
 
 DOCKER_IMAGE = (
     "gcr.io/kaggle-private-byod/python@sha256:"
@@ -89,14 +112,22 @@ PUBLIC_TWINS = {"44b6_0113de3b", "44b6_0b24845f", "6bba_05b6850b", "6bba_05db0fb
 TRAIN_EMBRYO = "6bba"
 EVAL_EMBRYO = "44b6"
 
-# Both arms run the C2 control's recipe, one T4 each. The only difference is the data:
-# the competition's 6bba films alone, or those plus the dense Zebrahub crops.
+# TemporalUNet3D's down path: the conv blocks and the temporal attention between them.
+ENCODER_PREFIXES = ["unet.encoder_blocks", "unet.temporal_blocks"]
+# Both arms run the C2 control's recipe on the same data, one T4 each. The only
+# difference is whether the encoder may move.
 ARMS = [
-    {"name": "control", "gpu": 0, "div_loss_weight": 1.0,
-     "augmentations": ["brightness", "flip"], "external": False},
-    {"name": "zebrahub", "gpu": 1, "div_loss_weight": 1.0,
-     "augmentations": ["brightness", "flip"], "external": True},
+    {"name": "zebrahub", "gpu": 0, "div_loss_weight": 1.0,
+     "augmentations": ["brightness", "flip"], "external": True, "freeze": []},
+    {"name": "zebrahub_frozen", "gpu": 1, "div_loss_weight": 1.0,
+     "augmentations": ["brightness", "flip"], "external": True, "freeze": ENCODER_PREFIXES},
 ]
+# The control arm, already run: kernel amosokello451/biohub-unetft v1, RUN_MANIFEST.json.
+V1_CONTROL = {
+    "kernel": "amosokello451/biohub-unetft", "version": 1,
+    "initial_score": 0.9748360694147826, "best_score": 0.975124701868645, "best_epoch": 2,
+    "epochs_completed": 4, "patched_trainer_sha256": "a92019de6aa4ca38e9a1e2c1614f36c2c37496d79481fea5a35a417859c9274c",
+}
 # Crops come from this kernel's output -- a measurement mount; nothing here is submitted.
 EXTERNAL_KERNEL = "amosokello451/biohub-zebrahub-crops"
 # Never trained on by either arm (or by the base), so a check on it is honest for all three.
@@ -154,6 +185,31 @@ def _ft_load_init(model, path):
             f"unexpected={list(unexpected)[:5]}"
         )
     return len(state)
+
+
+FT_FREEZE = [p.strip() for p in os.environ.get("BIOHUB_FT_FREEZE", "").split(",") if p.strip()]
+
+
+def _ft_frozen_modules(model):
+    """The submodules BIOHUB_FT_FREEZE names, also found through a DataParallel wrapper."""
+    named = dict(model.named_modules())
+    modules = []
+    for prefix in FT_FREEZE:
+        module = named.get(prefix, named.get(prefix.replace("unet.", "unet.module.", 1)))
+        if module is None:
+            raise RuntimeError(f"BIOHUB_FT_FREEZE names no module of the model: {prefix!r}")
+        modules.append(module)
+    return modules
+
+
+def _ft_freeze(model):
+    """No gradients, and eval mode: BatchNorm running statistics are encoder state too."""
+    frozen = 0
+    for module in _ft_frozen_modules(model):
+        module.requires_grad_(False)
+        module.eval()
+        frozen += sum(p.numel() for p in module.parameters())
+    return frozen
 '''
 
 P_LOSS_OLD = "    weight[div_rows] = 1.0\n"
@@ -213,7 +269,18 @@ P_INIT_NEW = P_INIT_OLD + '''
         _ft_tensors = _ft_load_init(model, _ft_init)
         print(f"Initialised the FULL model from {_ft_init} ({_ft_tensors} tensors, 0 missing, 0 unexpected)",
               flush=True)
+    if FT_FREEZE:
+        if not _ft_init:
+            raise RuntimeError("BIOHUB_FT_FREEZE without BIOHUB_FT_INIT_CHECKPOINT would freeze random weights")
+        print(f"Frozen {FT_FREEZE}: {_ft_freeze(model):,} parameters, BatchNorm statistics included",
+              flush=True)
 '''
+
+P_TRAIN_MODE_OLD = "    model.train()\n"
+P_TRAIN_MODE_NEW = "    model.train()\n    _ft_freeze(model)  # model.train() just put the frozen BatchNorms back in training mode\n"
+
+P_OPTIM_OLD = "    optimizer = torch.optim.AdamW(model.parameters(), lr=lr)\n"
+P_OPTIM_NEW = "    optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=lr)\n"
 
 P_LOOP_OLD = "    for epoch in pbar:\n"
 P_LOOP_NEW = '''    _ft_history_path = output_dir / "history.csv"
@@ -279,7 +346,9 @@ TRAINER_PATCHES: list[tuple[str, str, str]] = [
     ("division loss weight", P_LOSS_OLD, P_LOSS_NEW),
     ("augmentations", P_AUG_OLD, P_AUG_NEW),
     ("output directory", P_OUTPUT_OLD, P_OUTPUT_NEW),
-    ("full-model init", P_INIT_OLD, P_INIT_NEW),
+    ("full-model init + freeze", P_INIT_OLD, P_INIT_NEW),
+    ("freeze survives model.train()", P_TRAIN_MODE_OLD, P_TRAIN_MODE_NEW),
+    ("optimizer over trainable parameters", P_OPTIM_OLD, P_OPTIM_NEW),
     ("initial eval + history", P_LOOP_OLD, P_LOOP_NEW),
     ("per-epoch record + budget", P_EPOCH_OLD, P_EPOCH_NEW),
     ("seed argument", P_ARG_OLD, P_ARG_NEW),
@@ -287,22 +356,23 @@ TRAINER_PATCHES: list[tuple[str, str, str]] = [
     ("absolute split paths", P_FILES_OLD, P_FILES_NEW),
 ]
 
-INTRO_MD = """# Biohub unetft -- dense Zebrahub supervision for the secondary U-Net (D2)
+INTRO_MD = """# Biohub unetft d2 -- dense Zebrahub supervision, full vs frozen encoder
 
 Generated by `build_unetft_notebook.py`; do not edit by hand.
 
 Both arms fine-tune the exact secondary checkpoint the 0.947 pipeline runs with the same
-recipe, evaluated on the **44b6** films that carry a GT division. The base saw both
-competition embryos, so on 44b6 only the control-vs-zebrahub delta is honest; the held-out
+recipe and the same data, evaluated on the **44b6** films that carry a GT division. The base
+saw both competition embryos, so on 44b6 only deltas between arms are honest; the held-out
 Zebrahub embryo **zs05** is seen by nobody and gives an honest absolute check later.
 
-| arm | training data | division loss weight | augmentations |
+| arm | training data | frozen | augmentations |
 |---|---|---|---|
-| control | competition 6bba films | 1 | brightness, flip |
-| zebrahub | 6bba films + dense Zebrahub crops (all embryos but zs05) | 1 | brightness, flip |
+| control (not re-run: `biohub-unetft` v1) | competition 6bba films | nothing | brightness, flip |
+| zebrahub | 6bba films + dense Zebrahub crops (all embryos but zs05) | nothing | brightness, flip |
+| zebrahub_frozen | the same | U-Net encoder + its BatchNorm statistics | brightness, flip |
 
 Outputs: `unetft/<arm>/unet_transformer_ft_<arm>/split_0/`, `unetft/external_crops.json`,
-`unetft/RUN_MANIFEST.json`. Writes no submission.csv.
+`unetft/RUN_MANIFEST.json` (with each arm's encoder drift). Writes no submission.csv.
 """
 
 CELL_CONFIG = r'''# ---- C1: patched trainer, fold-A split, pinned init checkpoint --------------
@@ -315,6 +385,8 @@ FT_ARMS = json.loads(r"""__ARMS__""")
 FT_COMMON_ARGS = json.loads(r"""__COMMON_ARGS__""")
 FT_SPLITS = json.loads(r"""__SPLITS__""")
 FT_BUDGET_MIN = __BUDGET_MIN__
+FT_ENCODER_PREFIXES = json.loads(r"""__ENCODER_PREFIXES__""")
+FT_V1_CONTROL = json.loads(r"""__V1_CONTROL__""")
 FT_TRAINER_SHA256 = "__TRAINER_SHA256__"
 FT_PATCHED_SHA256 = "__PATCHED_SHA256__"
 FT_INIT_SHA256 = "__INIT_SHA256__"
@@ -427,6 +499,7 @@ def _ft_launch(arm: dict, gpu: int):
         "BIOHUB_FT_OUTPUT_ROOT": str(FT_ROOT / arm["name"]),
         "BIOHUB_FT_INIT_CHECKPOINT": str(FT_INIT_CHECKPOINT),
         "BIOHUB_FT_BUDGET_MIN": str(_ft_budget),
+        "BIOHUB_FT_FREEZE": ",".join(arm["freeze"]),
     }
     cmd = [
         sys.executable, str(FT_TRAINER_PATH.relative_to(REPO_DIR)),
@@ -476,14 +549,41 @@ _ft_manifest = {
     "splits": FT_SPLITS,
     "external": {k: (len(v) if isinstance(v, list) else v) for k, v in FT_EXTERNAL.items()},
     "failures": FT_FAILED,
+    "encoder_prefixes": FT_ENCODER_PREFIXES,
+    "control_v1": FT_V1_CONTROL,
     "arms": {},
 }
-print(f"{'arm':<10} {'initial':>8} {'best':>8} {'best_ep':>7} {'epochs':>6}")
+
+
+# >>> encoder drift
+def _ft_state(path) -> dict:
+    state = _ft_torch.load(path, map_location="cpu", weights_only=False)
+    if isinstance(state, dict) and "model_state_dict" in state:
+        state = state["model_state_dict"]
+    return {k.replace("unet.module.", "unet.", 1): v for k, v in state.items()}
+
+
+def _ft_encoder_drift(init: dict, tuned: dict) -> dict:
+    """How far the encoder moved: tensors changed at all (buffers included), and relative L2 of the floats."""
+    keys = sorted(k for k in init if any(k.startswith(p + ".") for p in FT_ENCODER_PREFIXES))
+    changed = [k for k in keys if not _ft_torch.equal(init[k], tuned[k])]
+    floats = [k for k in keys if init[k].is_floating_point()]
+    num = sum(float(((tuned[k].double() - init[k].double()) ** 2).sum()) for k in floats)
+    den = sum(float((init[k].double() ** 2).sum()) for k in floats)
+    return {"tensors": len(keys), "changed": len(changed), "changed_keys": changed[:10],
+            "relative_l2": (num / den) ** 0.5 if den else None}
+# <<< encoder drift
+
+
+_ft_init_state = _ft_state(FT_INIT_CHECKPOINT)
+print(f"control (v1, not re-run): initial {FT_V1_CONTROL['initial_score']:.4f}, best "
+      f"{FT_V1_CONTROL['best_score']:.4f} @ epoch {FT_V1_CONTROL['best_epoch']}")
+print(f"{'arm':<16} {'initial':>8} {'best':>8} {'vs ctrl':>8} {'best_ep':>7} {'epochs':>6} {'enc drift':>10} {'enc chg':>8}")
 for arm in FT_ARMS:
     out = FT_ROOT / arm["name"] / f"unet_transformer_ft_{arm['name']}" / "split_0"
     if not (out / "history.csv").exists():
         _ft_manifest["arms"][arm["name"]] = {**arm, "failed": FT_FAILED.get(arm["name"], "no history.csv")}
-        print(f"{arm['name']:<10} FAILED -- no history.csv")
+        print(f"{arm['name']:<16} FAILED -- no history.csv")
         continue
     history = list(csv.DictReader((out / "history.csv").open()))
     initial = next(float(r["score"]) for r in history if int(float(r["epoch"])) == -1)
@@ -491,14 +591,24 @@ for arm in FT_ARMS:
     best = max(tuned, key=lambda r: float(r["score"])) if tuned else None
     files = {name: _ft_sha256(out / name) for name in ("edge_predictor_best.pth", "edge_predictor_last.pth",
                                                         "config.json", "history.csv") if (out / name).exists()}
+    drift = {name: _ft_encoder_drift(_ft_init_state, _ft_state(out / name))
+             for name in ("edge_predictor_best.pth", "edge_predictor_last.pth") if (out / name).exists()}
+    # Recorded, never raised (see _ft_wait): a leaky freeze voids the arm, not the run.
+    if arm["freeze"] and any(d["changed"] for d in drift.values()):
+        FT_FAILED[f"{arm['name']}_freeze_leaked"] = drift
+        print(f"FREEZE LEAKED in {arm['name']}: {drift}", flush=True)
     _ft_manifest["arms"][arm["name"]] = {
         **arm, "initial_score": initial,
         "best_score": float(best["score"]) if best else None,
         "best_epoch": int(float(best["epoch"])) if best else None,
-        "epochs_completed": len(tuned), "files": files,
+        "epochs_completed": len(tuned), "files": files, "encoder_drift": drift,
     }
-    print(f"{arm['name']:<10} {initial:>8.4f} {float(best['score']) if best else float('nan'):>8.4f} "
-          f"{int(float(best['epoch'])) if best else -1:>7} {len(tuned):>6}")
+    best_drift = drift.get("edge_predictor_best.pth", {})
+    best_score = float(best["score"]) if best else float("nan")
+    print(f"{arm['name']:<16} {initial:>8.4f} {best_score:>8.4f} "
+          f"{best_score - FT_V1_CONTROL['best_score']:>+8.4f} {int(float(best['epoch'])) if best else -1:>7} "
+          f"{len(tuned):>6} {best_drift.get('relative_l2') or 0.0:>10.2e} "
+          f"{best_drift.get('changed', -1):>4}/{best_drift.get('tensors', -1):<3}")
 (FT_ROOT / "RUN_MANIFEST.json").write_text(json.dumps(_ft_manifest, indent=2) + "\n")
 
 for _ft_scratch in (REPO_DIR, WORKING_DIR / "secondary_seed_weights"):
@@ -560,6 +670,14 @@ def main() -> None:
             raise SystemExit(f"Guard failed -- base cells 0-3 lack {needle!r}")
 
     patched = patched_trainer()
+    # A frozen prefix that names no module fails on the GPU hours later; check the model source now.
+    with zipfile.ZipFile(PACK) as zf:
+        unet_source = zf.read(UNET_MEMBER).decode("utf-8")
+    for prefix in sorted({p for arm in ARMS for p in arm["freeze"]}):
+        # "unet.x" is TemporalUNet3D.x; anything else is an attribute of UNetNodeTransformer.
+        source, attribute = (unet_source, prefix[5:]) if prefix.startswith("unet.") else (patched, prefix)
+        if "." in attribute or f"        self.{attribute} = " not in source:
+            raise SystemExit(f"Guard failed -- freeze prefix {prefix!r} names no attribute of the model")
     splits = fold_a_splits()
     if len(splits[0]["train"]) < 100 or not splits[0]["test"]:
         raise SystemExit(f"implausible fold A: {len(splits[0]['train'])} train, {len(splits[0]['test'])} test")
@@ -570,6 +688,8 @@ def main() -> None:
         "__COMMON_ARGS__": json.dumps(COMMON_ARGS),
         "__SPLITS__": json.dumps(splits),
         "__BUDGET_MIN__": repr(BUDGET_MIN),
+        "__ENCODER_PREFIXES__": json.dumps(ENCODER_PREFIXES),
+        "__V1_CONTROL__": json.dumps(V1_CONTROL),
         "__TRAINER_SHA256__": TRAINER_SHA256,
         "__PATCHED_SHA256__": hashlib.sha256(patched.encode("utf-8")).hexdigest(),
         "__INIT_SHA256__": INIT_SHA256,
