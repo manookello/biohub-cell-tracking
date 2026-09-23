@@ -42,8 +42,14 @@ more is one ARMS entry away (`"freeze": ["unet"]`).
 
 Fold A trains on embryo 6bba (every non-twin film) and evaluates on the 44b6
 films that carry a GT division. Both arms start from the exact secondary
-checkpoint the 0.947 pipeline runs (sha256 pinned) and run concurrently, one T4
-each, batch 4 (a single T4 cannot hold the shipped batch 8 at full resolution).
+checkpoint the 0.947 pipeline runs (sha256 pinned), one T4 each, batch 4 (a
+single T4 cannot hold the shipped batch 8 at full resolution).
+
+d2 v1 (2026-09-23) ran both crop arms concurrently and the host OOM-killed
+zebrahub_frozen (rc -9) after loading: dense crops pad every window to ~627 nodes
+against 33 for competition films. Crop arms now run one at a time, and
+`--arms zebrahub_frozen` stages that arm alone under its own slug
+(biohub-unetft-d2-zebrahub-frozen), leaving d2 v1's full-arm output in place.
 
 Trainer changes (applied here at build time, each anchor-guarded, embedded
 sha256-pinned; the kernel verifies the materialised original before using it):
@@ -70,6 +76,7 @@ Never hand-edit the generated notebook; re-run this instead.
 
 from __future__ import annotations
 
+import argparse
 import base64
 import copy
 import csv
@@ -477,7 +484,9 @@ import torch as _ft_torch
 _ft_gpus = _ft_torch.cuda.device_count()
 if _ft_gpus < 1:
     raise RuntimeError("a CUDA GPU is required")
-_ft_concurrent = _ft_gpus >= len(FT_ARMS)
+# Dense crops pad every window to ~627 nodes (competition films: 33). Two crop arms loading at
+# once OOM-killed the host in d2 v1 (rc -9), so at most one crop arm may run at a time.
+_ft_concurrent = _ft_gpus >= len(FT_ARMS) and sum(bool(a["external"]) for a in FT_ARMS) <= 1
 _ft_budget = FT_BUDGET_MIN if _ft_concurrent else FT_BUDGET_MIN / len(FT_ARMS)
 
 
@@ -654,7 +663,27 @@ def code_cell(source: str) -> dict:
             "source": source.splitlines(keepends=True)}
 
 
-def main() -> None:
+def select_arms(spec: str | None) -> tuple[list[dict], str, str, Path, Path]:
+    """(arms, slug, title, notebook, stage dir). A subset gets its own slug, so it never
+    replaces the output of a kernel that ran the other arms."""
+    if not spec:
+        return ARMS, SLUG, TITLE, TARGET, STAGE_DIR
+    names = [n.strip() for n in spec.split(",") if n.strip()]
+    unknown = sorted(set(names) - {a["name"] for a in ARMS})
+    if unknown or not names:
+        raise SystemExit(f"--arms: unknown arm(s) {unknown}; choose from {[a['name'] for a in ARMS]}")
+    # Renumber GPUs from 0: an arm's slot in the full pair means nothing on its own.
+    arms = [{**arm, "gpu": i} for i, arm in enumerate(a for a in ARMS if a["name"] in names)]
+    suffix = "-".join(a["name"] for a in arms).replace("_", "-")
+    slug = f"{SLUG}-{suffix}"
+    stage = ROOT / "kaggle_push" / slug.removeprefix("biohub-")
+    return arms, slug, f"{TITLE} {suffix.replace('-', ' ')}", stage / TARGET.name, stage
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--arms", help="comma-separated subset of ARMS, staged under its own slug")
+    arms, slug, title, target, stage_dir = select_arms(parser.parse_args(argv).arms)
     raw = BASE.read_bytes()
     if hashlib.sha256(raw).hexdigest() != BASE_SHA256:
         raise SystemExit(f"{BASE.name} changed since it was pinned")
@@ -673,7 +702,7 @@ def main() -> None:
     # A frozen prefix that names no module fails on the GPU hours later; check the model source now.
     with zipfile.ZipFile(PACK) as zf:
         unet_source = zf.read(UNET_MEMBER).decode("utf-8")
-    for prefix in sorted({p for arm in ARMS for p in arm["freeze"]}):
+    for prefix in sorted({p for arm in arms for p in arm["freeze"]}):
         # "unet.x" is TemporalUNet3D.x; anything else is an attribute of UNetNodeTransformer.
         source, attribute = (unet_source, prefix[5:]) if prefix.startswith("unet.") else (patched, prefix)
         if "." in attribute or f"        self.{attribute} = " not in source:
@@ -684,7 +713,7 @@ def main() -> None:
 
     config = CELL_CONFIG
     for token, value in {
-        "__ARMS__": json.dumps(ARMS),
+        "__ARMS__": json.dumps(arms),
         "__COMMON_ARGS__": json.dumps(COMMON_ARGS),
         "__SPLITS__": json.dumps(splits),
         "__BUDGET_MIN__": repr(BUDGET_MIN),
@@ -714,9 +743,8 @@ def main() -> None:
         "nbformat_minor": base.get("nbformat_minor", 4),
     }
     text = json.dumps(notebook, indent=1) + "\n"
-    TARGET.write_text(text, encoding="utf-8")
     metadata = {
-        "id": f"amosokello451/{SLUG}", "title": TITLE, "code_file": TARGET.name,
+        "id": f"amosokello451/{slug}", "title": title, "code_file": target.name,
         "language": "python", "kernel_type": "notebook", "is_private": True,
         "enable_gpu": True, "enable_tpu": False, "enable_internet": False, "keywords": ["gpu"],
         "dataset_sources": DATASET_SOURCES, "kernel_sources": [EXTERNAL_KERNEL],
@@ -724,11 +752,14 @@ def main() -> None:
         "docker_image": DOCKER_IMAGE, "machine_shape": "NvidiaTeslaT4",
     }
     meta_text = json.dumps(metadata, indent=2) + "\n"
-    (TARGET.parent / f"{SLUG}.kernel-metadata.json").write_text(meta_text, encoding="utf-8")
-    STAGE_DIR.mkdir(parents=True, exist_ok=True)
-    (STAGE_DIR / TARGET.name).write_text(text, encoding="utf-8")
-    (STAGE_DIR / "kernel-metadata.json").write_text(meta_text, encoding="utf-8")
-    print(f"Wrote {TARGET.name} ({TARGET.stat().st_size} bytes) and staged it in {STAGE_DIR.relative_to(ROOT)}")
+    if target == TARGET:  # the full build also keeps its copy at the repo root; a subset lives only in its stage dir
+        TARGET.write_text(text, encoding="utf-8")
+        (TARGET.parent / f"{slug}.kernel-metadata.json").write_text(meta_text, encoding="utf-8")
+    stage_dir.mkdir(parents=True, exist_ok=True)
+    (stage_dir / target.name).write_text(text, encoding="utf-8")
+    (stage_dir / "kernel-metadata.json").write_text(meta_text, encoding="utf-8")
+    print(f"Wrote {slug} ({len(text)} bytes), arms {[a['name'] for a in arms]}, staged in "
+          f"{stage_dir.relative_to(ROOT)}")
     print(f"{len(TRAINER_PATCHES)} trainer patches applied once; fold A train {len(splits[0]['train'])} / "
           f"eval {len(splits[0]['test'])}")
 

@@ -247,7 +247,7 @@ def test_drift(states: dict) -> None:
 
 def test_build(patched: str) -> None:
     print("\nbuild")
-    builder.main()
+    builder.main([])
     splits = builder.fold_a_splits()[0]
     check("train is all 6bba", all(s.startswith("6bba_") for s in splits["train"]))
     check("eval is all 44b6", all(s.startswith("44b6_") for s in splits["test"]))
@@ -275,6 +275,34 @@ def test_build(patched: str) -> None:
           and [a["freeze"] for a in builder.ARMS] == [[], builder.ENCODER_PREFIXES])
     check("the launch passes each arm's freeze list", '"BIOHUB_FT_FREEZE": ",".join(arm["freeze"])' in code[5])
     check("v1 control constants match its downloaded manifest", v1_control_matches())
+    check("two crop arms never load at once (d2 v1 OOM)",
+          'sum(bool(a["external"]) for a in FT_ARMS) <= 1' in code[5])
+
+
+def test_subset() -> None:
+    print("\nsubset build (--arms)")
+    builder.main(["--arms", "zebrahub_frozen"])
+    stage = builder.ROOT / "kaggle_push" / "unetft-d2-zebrahub-frozen"
+    meta = json.loads((stage / "kernel-metadata.json").read_text())
+    check("subset gets its own slug, so d2 v1's full-arm output survives",
+          meta["id"] == "amosokello451/biohub-unetft-d2-zebrahub-frozen" and meta["code_file"] == builder.TARGET.name)
+    nb_path = stage / builder.TARGET.name
+    code = ["".join(c["source"]) for c in json.loads(nb_path.read_text(encoding="utf-8"))["cells"]
+            if c["cell_type"] == "code"]
+    arms = json.loads(re.search(r'FT_ARMS = json\.loads\(r"""(.*?)"""\)', code[4]).group(1))
+    check("only the frozen arm, renumbered to GPU 0, freeze intact",
+          [(a["name"], a["gpu"], a["freeze"]) for a in arms]
+          == [("zebrahub_frozen", 0, builder.ENCODER_PREFIXES)], f"{arms}")
+    root_meta = json.loads((builder.ROOT / f"{builder.SLUG}.kernel-metadata.json").read_text())
+    check("the full build's root files are untouched by a subset build", root_meta["id"].endswith(builder.SLUG))
+    before = len(test_notebooks.failures)
+    test_notebooks.test_cells(nb_path)
+    check("subset notebook passes the structural lint", len(test_notebooks.failures) == before)
+    try:
+        builder.main(["--arms", "control"])
+        check("an arm not in ARMS is refused", False, "no exception")
+    except SystemExit as exc:
+        check("an arm not in ARMS is refused", "unknown arm" in str(exc))
     check("hold-out embryo substituted", f'FT_EXTERNAL_HOLDOUT = "{builder.EXTERNAL_HOLDOUT_EMBRYO}"' in code[4])
 
 
@@ -362,6 +390,7 @@ def main() -> int:
     states = test_freeze(patched)
     test_build(patched)
     test_drift(states)
+    test_subset()
     test_external_splits()
     print()
     if failures:
