@@ -9,6 +9,11 @@ arms on each resample. The aggregate is the notebook's `aggregate_official`:
 G-C passes when zebrahub_frozen beats control on BOTH sets with a 95% interval above 0.
 
     python analyze_unetgate.py kaggle_out/unetgate/gate
+
+With the calibration run added (its re-run of `base` becomes `base#1`, the anchor):
+
+    python analyze_unetgate.py kaggle_out/unetgate/gate kaggle_out/unetgate_calib/gate \
+        --pair base#1:base --pair base_t880:base --pair zebrahub_frozen:base_t880
 """
 
 from __future__ import annotations
@@ -24,12 +29,19 @@ DIVISION_WEIGHT = 0.1
 PAIRS = [("zebrahub_frozen", "control"), ("zebrahub_frozen", "base"), ("control", "base")]
 
 
-def load(gate_dir: Path) -> dict[tuple[str, str], dict[str, dict]]:
-    """{(set, arm): {stem: row}}"""
+def load(gate_dirs: list[Path]) -> dict[tuple[str, str], dict[str, dict]]:
+    """{(set, arm): {stem: row}} over one or more runs. Films are the same crops and films in
+    every run, so arms pair across runs. An arm name a later run repeats (e.g. calib's
+    re-run of `base`) is kept apart as `name#<run index>`: it is a reproducibility check."""
     out: dict[tuple[str, str], dict[str, dict]] = {}
-    with (gate_dir / "rows.csv").open() as handle:
-        for row in csv.DictReader(handle):
-            out.setdefault((row["set"], row["arm"]), {})[row["stem"]] = row
+    for index, gate_dir in enumerate(gate_dirs):
+        run: dict[tuple[str, str], dict[str, dict]] = {}
+        with (gate_dir / "rows.csv").open() as handle:
+            for row in csv.DictReader(handle):
+                run.setdefault((row["set"], row["arm"]), {})[row["stem"]] = row
+        for (set_name, arm), rows in run.items():
+            key = (set_name, arm if (set_name, arm) not in out else f"{arm}#{index}")
+            out[key] = rows
     return out
 
 
@@ -63,25 +75,28 @@ def t_ratio(rows: dict[str, dict]) -> float:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("gate_dir", type=Path)
+    parser.add_argument("gate_dirs", type=Path, nargs="+", help="one or more unetgate `gate/` directories")
+    parser.add_argument("--pair", action="append", default=[], metavar="A:B",
+                        help="extra arm pair to compare (A - B); repeatable")
     parser.add_argument("--boot", type=int, default=5000)
     parser.add_argument("--seed", type=int, default=20260924)
     args = parser.parse_args(argv)
-    data = load(args.gate_dir)
+    data = load(args.gate_dirs)
     sets = sorted({s for s, _ in data})
+    pairs = [*PAIRS, *(tuple(p.split(":", 1)) for p in args.pair)]
 
-    print(f"{'set':<6} {'arm':<16} {'proxy':>8} {'T_pred/T_true':>13} {'films':>5}")
+    print(f"{'set':<6} {'arm':<18} {'proxy':>8} {'T_pred/T_true':>13} {'films':>5}")
     for (set_name, arm), rows in sorted(data.items()):
-        print(f"{set_name:<6} {arm:<16} {aggregate(list(rows.values())):>8.5f} {t_ratio(rows):>13.3f} {len(rows):>5}")
+        print(f"{set_name:<6} {arm:<18} {aggregate(list(rows.values())):>8.5f} {t_ratio(rows):>13.3f} {len(rows):>5}")
 
-    print(f"\n{'set':<6} {'pair':<34} {'delta':>9} {'95% CI':>22} {'films +/-':>10}")
+    print(f"\n{'set':<6} {'pair':<36} {'delta':>9} {'95% CI':>22} {'films +/-':>10}")
     verdict = {}
     for set_name in sets:
-        for a, b in PAIRS:
+        for a, b in pairs:
             if (set_name, a) not in data or (set_name, b) not in data:
                 continue
             r = paired(data[(set_name, a)], data[(set_name, b)], args.boot, args.seed)
-            print(f"{set_name:<6} {a + ' - ' + b:<34} {r['delta']:>+9.5f} "
+            print(f"{set_name:<6} {a + ' - ' + b:<36} {r['delta']:>+9.5f} "
                   f"[{r['lo']:>+9.5f}, {r['hi']:>+9.5f}] {r['better']:>4}/{r['worse']:<4}")
             if (a, b) == ("zebrahub_frozen", "control"):
                 verdict[set_name] = r["lo"] > 0

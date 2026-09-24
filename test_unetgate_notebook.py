@@ -50,7 +50,7 @@ def sha(path: Path) -> str:
 
 def test_build() -> None:
     print("\nbuild")
-    builder.main()
+    builder.main([])
     nb = json.loads(builder.TARGET.read_text(encoding="utf-8"))
     code = ["".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code"]
     base = json.loads(builder.BASE.read_text(encoding="utf-8"))
@@ -79,7 +79,7 @@ def test_build() -> None:
         "zebrahub_frozen": builder.ROOT / "kaggle_out/unetft_d2_frozen/unetft/zebrahub_frozen/"
                                           "unet_transformer_ft_zebrahub_frozen/split_0",
     }
-    for arm in builder.ARMS:
+    for arm in builder.arms("gate"):
         if arm["name"] in local and (local[arm["name"]] / "edge_predictor_best.pth").exists():
             check(f"{arm['name']} sha256 matches the downloaded checkpoint",
                   sha(local[arm["name"]] / "edge_predictor_best.pth") == arm["sha256"])
@@ -109,14 +109,14 @@ def fake_world(tmp: Path) -> dict:
     inp = tmp / "input"
     kernels = inp / "notebooks" / builder.OWNER
     checkpoints = {}
-    for arm in builder.ARMS:
-        if arm["kernel"] is None:
+    for name, spec in builder.CHECKPOINTS.items():
+        if spec["kernel"] is None:
             continue
-        ckpt = kernels / arm["kernel"].split("/")[1] / arm["path"]
+        ckpt = kernels / spec["kernel"].split("/")[1] / spec["path"]
         ckpt.parent.mkdir(parents=True)
-        ckpt.write_bytes(f"weights-{arm['name']}".encode())
+        ckpt.write_bytes(f"weights-{name}".encode())
         (ckpt.parent / "config.json").write_text('{"window_size": 2}')
-        checkpoints[arm["name"]] = ckpt
+        checkpoints[name] = ckpt
     shipped = tmp / "secondary" / "edge_predictor_best.pth"
     shipped.parent.mkdir(parents=True)
     shipped.write_bytes(b"weights-shipped")
@@ -145,15 +145,16 @@ def fake_world(tmp: Path) -> dict:
     return {"input": inp, "checkpoints": checkpoints, "comp": comp, "eval_44b6": eval_44b6}
 
 
-def run_gate(tmp: Path, world: dict, arms: list[dict], fail_merge_for: str | None = None) -> dict:
+def run_gate(tmp: Path, world: dict, checkpoints: dict, fail_merge_for: str | None = None,
+             variant: str = "gate") -> dict:
     """Execute the generated gate cell with every pipeline dependency stubbed."""
-    saved_arms, saved_cfg = builder.ARMS, builder.CONFIG_SHA256
-    builder.ARMS = arms
+    saved_ckpt, saved_cfg = builder.CHECKPOINTS, builder.CONFIG_SHA256
+    builder.CHECKPOINTS = checkpoints
     builder.CONFIG_SHA256 = sha(world["checkpoints"]["base"].parent / "config.json")
     try:
-        source = builder.gate_cell()
+        source = builder.gate_cell(variant)
     finally:
-        builder.ARMS, builder.CONFIG_SHA256 = saved_arms, saved_cfg
+        builder.CHECKPOINTS, builder.CONFIG_SHA256 = saved_ckpt, saved_cfg
 
     launches: list[dict] = []
 
@@ -223,11 +224,12 @@ def run_gate(tmp: Path, world: dict, arms: list[dict], fail_merge_for: str | Non
     return ns
 
 
-def arms_for(world: dict) -> list[dict]:
-    arms = copy.deepcopy(builder.ARMS)
-    for arm in arms:
-        arm["sha256"] = sha(world["checkpoints"][arm["name"]])
-    return arms
+def arms_for(world: dict) -> dict:
+    """builder.CHECKPOINTS with the fake files' sha256s."""
+    checkpoints = copy.deepcopy(builder.CHECKPOINTS)
+    for name, spec in checkpoints.items():
+        spec["sha256"] = sha(world["checkpoints"][name])
+    return checkpoints
 
 
 def test_gate_executed() -> None:
@@ -274,7 +276,7 @@ def test_gate_executed() -> None:
               and list(manifest["failures"]) == ["zs05/base"])
 
         bad = arms_for(world)
-        bad[1]["sha256"] = "0" * 64
+        bad["zebrahub_frozen"]["sha256"] = "0" * 64
         world["checkpoints"]["control"].parent.joinpath("config.json").write_text('{"window_size": 3}')
         ns = run_gate(tmp, world, bad)
         check("a wrong checkpoint sha and a drifted config each drop their arm, recorded",
@@ -289,6 +291,41 @@ def test_gate_executed() -> None:
         ns = run_gate(tmp, world, arms_for(world))
         check("two mounts of one kernel are refused, not guessed between",
               "checkpoint/control" in ns["GATE_FAILED"] and "expected one mount" in ns["GATE_FAILED"]["checkpoint/control"])
+
+
+def test_calib() -> None:
+    print("\ncalib variant")
+    builder.main(["--variant", "calib"])
+    slug, _, target, stage = builder.paths("calib")
+    meta = json.loads((stage / "kernel-metadata.json").read_text())
+    check("calib: own slug, mounts only the crops kernel",
+          meta["id"] == f"{builder.OWNER}/biohub-unetgate-calib" and meta["kernel_sources"] == [builder.CROPS_KERNEL])
+    before = len(test_notebooks.failures)
+    test_notebooks.test_cells(target)
+    check("calib notebook passes the structural lint", len(test_notebooks.failures) == before)
+    gate_meta = json.loads((builder.STAGE_DIR / "kernel-metadata.json").read_text())
+    check("the gate variant's staging is untouched", gate_meta["id"] == f"{builder.OWNER}/biohub-unetgate")
+
+    with tempfile.TemporaryDirectory() as raw:
+        tmp = Path(raw)
+        world = fake_world(tmp)
+        ns = run_gate(tmp, world, arms_for(world), variant="calib")
+        check("calib: zs05 only, no failures", list(ns["GATE_SETS"]) == ["zs05"] and ns["GATE_FAILED"] == {},
+              f"{list(ns['GATE_SETS'])} {ns['GATE_FAILED']}")
+        thresholds: dict[str, set[str]] = {}
+        for launch in ns["_launches"]:
+            method = launch["cmd"][launch["cmd"].index("--method") + 1].rsplit("_gpu", 1)[0]
+            thresholds.setdefault(method, set()).add(launch["cmd"][launch["cmd"].index("--det-threshold") + 1])
+            check_env = launch["env"]["BIOHUB_SECONDARY_WEIGHTS"] == str(world["checkpoints"]["base"])
+            if not check_env:
+                check("calib: every run uses the shipped secondary", False, launch["env"]["BIOHUB_SECONDARY_WEIGHTS"])
+        check("calib: each arm predicts at its own threshold, the anchor at the pinned 0.965",
+              thresholds == {"gate_zs05_base": {"0.965"}, "gate_zs05_base_t950": {"0.95"},
+                             "gate_zs05_base_t920": {"0.92"}, "gate_zs05_base_t880": {"0.88"},
+                             "gate_zs05_base_t800": {"0.8"}}, f"{thresholds}")
+        check("calib: rows record the threshold actually used",
+              {(r["arm"], r["det_threshold"]) for r in ns["GATE_ROWS"]}
+              == {("base", 0.965), ("base_t950", 0.95), ("base_t920", 0.92), ("base_t880", 0.88), ("base_t800", 0.8)})
 
 
 def test_analyzer() -> None:
@@ -334,6 +371,7 @@ def test_analyzer() -> None:
 def main() -> int:
     test_build()
     test_gate_executed()
+    test_calib()
     test_analyzer()
     print()
     if failures:
