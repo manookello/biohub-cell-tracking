@@ -236,6 +236,12 @@ CAP2_ORIGINAL_RELINK = motion_relink_edges
 CAP2_INDEX: dict[str, object] = {"generator": "build_cap2_notebook.py", "films": {}, "failed": {},
                                  "skipped_budget": [], "stage_failed": CAP2_STAGE_FAILED}
 _cap2_state: dict[str, object] = {"dataset": None, "relink": []}
+# The constants an offline replay of motion_relink_edges (and later stages) must reuse exactly.
+CAP2_INDEX["constants"] = {
+    k: v for k, v in globals().items()
+    if k.startswith(("MOTION_RELINK_", "READMIT_", "OUTPUT_", "GAP", "SAFE_DIV_", "VOXEL_SCALE", "LOWDET", "DET_"))
+    and isinstance(v, (bool, int, float, str, tuple, list))
+}
 
 
 def _cap2_dump(path: Path, payload) -> None:

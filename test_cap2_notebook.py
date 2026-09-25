@@ -126,6 +126,7 @@ def wrap_namespace(tmp: Path, films: list[str], filter_impl, t0: float) -> dict:
     ns = {
         "os": os, "time": time, "json": json, "np": np, "Path": Path,
         "_cap2_shutil": __import__("shutil"), "CAP2_ROOT": tmp / "cap2", "CAP2_SIDECAR_RAW": raw,
+        "MOTION_RELINK_TIGHT_UM": 5.5, "_private_thing": object(),
         "CAP2_SET": set(films), "CAP2_STAGE_FAILED": {},
         "filter_output_graph": filter_impl,
         "motion_relink_edges": lambda nodes, stats, probs: [{"source_id": 1, "target_id": 2, "edge_prob": None}],
@@ -176,6 +177,8 @@ def test_wrap_executed() -> None:
             return nodes_by_id, relinked, {"safe_divisions_added": 0, "motion_relink_edges": len(relinked)}
 
         ns = wrap_namespace(tmp, films, original_filter, t0=time.time())
+        check("relink/post-process constants recorded for the offline replay",
+              ns["CAP2_INDEX"]["constants"].get("MOTION_RELINK_TIGHT_UM") == 5.5, f"{ns['CAP2_INDEX']['constants']}")
         nodes = {1: {"node_id": 1, "t": 0, "z": 1.0, "y": 2.0, "x": 3.0}, 2: {"node_id": 2, "t": 1, "z": 1.0, "y": 2.0, "x": 3.0}}
         edges = [{"source_id": 1, "target_id": 2, "edge_prob": 0.8}]
         result = ns["filter_output_graph"](copy.deepcopy(nodes), copy.deepcopy(edges), dataset="6bba_ok")
