@@ -1,0 +1,7 @@
+{
+  "title": "biohub coordhead v1",
+  "id": "amosokello451/biohub-coordhead-v1",
+  "subtitle": "Own V1284-format coordinate head trained on 383k detection-GT pairs",
+  "description": "Drop-in replacement for the V1284 coordinate head (same architecture and file format: state_dict, mean, scale). Trained by train_coord_head.py on biohub-coordcap pairs: all non-twin competition train films (6bba, 44b6) plus dense Zebrahub crops (zs01, zs03, zs04); zs05 held out. Held-out zs05: mean distance to GT -11.8% (public v1284 head: -6.0%).",
+  "licenses": [{"name": "CC0-1.0"}]
+}
