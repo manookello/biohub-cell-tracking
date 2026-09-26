@@ -1,4 +1,5 @@
-"""The 0.953 with our association head in the relink (and optionally our coordinate head).
+"""The 0.953 with our association head in the relink and/or our admission head in readmit/gap-fill
+(and optionally our coordinate head).
 
 Source: baselines/baseline-0953-v1284.ipynb (public LB 0.953). Three insertions, no other change:
 
@@ -14,6 +15,9 @@ Source: baselines/baseline-0953-v1284.ipynb (public LB 0.953). Three insertions,
       GT), scores every pair with the association head, and runs the stock relink again with
       those probabilities in `learned_edge_probs` and the head's trained bonus. Any failure
       falls back to the stock relink for that call, recorded in assoc_head_report.json.
+      --det-head: before each test film's post-process, the admission head re-ranks the free
+      sub-threshold peaks in the cache (detcap features), rank for rank onto the stock scores,
+      so readmit / gap-fill admit as many peaks as before, chosen by the head.
 
 The assoccap / relink_replay sources are embedded sha256-pinned; the head file comes from our
 private Kaggle Dataset and is sha256-pinned too.
@@ -42,7 +46,7 @@ BASE, BASE_SHA256 = cap2.BASE, cap2.BASE_SHA256
 OWNER = cap2.OWNER
 C4_LAUNCH_OLD = "start_time = time.time()\navailable_gpu_count = _torch.cuda.device_count()\n"
 C5_RUN_OLD = '\nwrite_test_submission("base")'
-EMBEDDED = ["relink_replay.py", "assoccap.py"]
+EMBEDDED = ["relink_replay.py", "assoccap.py", "detcap.py"]
 
 CELL4_HOOKS = r'''# ---- assoc submit: predictor sidecars for the TEST films (build_assoc_submit_notebook.py) ----
 ASSOC_SCRIPT_PATCHES = json.loads(r"""__SCRIPT_PATCHES__""")
@@ -81,18 +85,34 @@ for _assoc_name, _assoc_sha, _assoc_src in json.loads(r"""__EMBEDDED__"""):
     exec(compile(_assoc_code.decode("utf-8"), _assoc_name, "exec"), _assoc_mod.__dict__)
 import assoccap as _assoc_assoccap  # noqa: E402
 
-_assoc_found = sorted(Path("/kaggle/input").rglob("__ASSOC_DATASET_SLUG__/__ASSOC_HEAD_NAME__"))
-if len(_assoc_found) != 1:
-    raise RuntimeError(("association head mount mismatch", [str(p) for p in _assoc_found]))
-if _assoc_hashlib.sha256(_assoc_found[0].read_bytes()).hexdigest() != "__ASSOC_HEAD_SHA__":
-    raise RuntimeError("association head sha256 mismatch")
-ASSOC_HEAD = _assoc_torch.load(_assoc_found[0], map_location="cpu", weights_only=False)
-_assoc_net = _assoc_torch.nn.Sequential(_assoc_torch.nn.Linear(ASSOC_HEAD["n_in"], 64), _assoc_torch.nn.SiLU(),
-                                        _assoc_torch.nn.Linear(64, 1))
-_assoc_net.load_state_dict(ASSOC_HEAD["state_dict"])
-_assoc_net.eval()
-ASSOC_BONUS = float(ASSOC_HEAD["bonus"])
-ASSOC_REPORT: dict[str, object] = {"bonus": ASSOC_BONUS, "films": {}, "fallbacks": {}}
+import detcap as _assoc_detcap  # noqa: E402
+
+ASSOC_ON = __ASSOC_ON__
+DET_ON = __DET_ON__
+
+
+def _assoc_load_head(slug: str, name: str, sha: str):
+    found = sorted(Path("/kaggle/input").rglob(f"{slug}/{name}"))
+    if len(found) != 1:
+        raise RuntimeError(("head mount mismatch", slug, [str(p) for p in found]))
+    if _assoc_hashlib.sha256(found[0].read_bytes()).hexdigest() != sha:
+        raise RuntimeError(f"{name}: sha256 mismatch")
+    saved = _assoc_torch.load(found[0], map_location="cpu", weights_only=False)
+    net = _assoc_torch.nn.Sequential(_assoc_torch.nn.Linear(saved["n_in"], 64), _assoc_torch.nn.SiLU(),
+                                     _assoc_torch.nn.Linear(64, 1))
+    net.load_state_dict(saved["state_dict"])
+    net.eval()
+    return saved, net
+
+
+if ASSOC_ON:
+    ASSOC_HEAD, _assoc_net = _assoc_load_head("__ASSOC_DATASET_SLUG__", "__ASSOC_HEAD_NAME__", "__ASSOC_HEAD_SHA__")
+    ASSOC_BONUS = float(ASSOC_HEAD["bonus"])
+else:
+    ASSOC_HEAD, _assoc_net, ASSOC_BONUS = None, None, None
+if DET_ON:
+    DET_HEAD, _det_net = _assoc_load_head("__DET_DATASET_SLUG__", "__DET_HEAD_NAME__", "__DET_HEAD_SHA__")
+ASSOC_REPORT: dict[str, object] = {"bonus": ASSOC_BONUS, "films": {}, "fallbacks": {}, "det": {}}
 ASSOC_ORIGINAL_FILTER = filter_output_graph
 ASSOC_ORIGINAL_RELINK = motion_relink_edges
 _assoc_state: dict[str, object] = {"dataset": None, "sidecar": None}
@@ -117,7 +137,7 @@ def _assoc_sidecar(stem: str) -> dict:
 
 def _assoc_relink(nodes_by_id, stats, learned_edge_probs):
     dataset = _assoc_state["dataset"]
-    if dataset is None:
+    if dataset is None or not ASSOC_ON:
         return ASSOC_ORIGINAL_RELINK(nodes_by_id, stats, learned_edge_probs)
     try:
         stock = ASSOC_ORIGINAL_RELINK(nodes_by_id, dict(stats), learned_edge_probs)
@@ -151,8 +171,45 @@ def _assoc_relink(nodes_by_id, stats, learned_edge_probs):
         return ASSOC_ORIGINAL_RELINK(nodes_by_id, stats, learned_edge_probs)
 
 
+def _det_rewrite(dataset: str, nodes_by_id: dict) -> None:
+    """Replace the cache's low_score of the free peaks, rank for rank, by the admission head."""
+    cache = Path(os.environ.get("BIOHUB_CACHE_DIR", "")) / f"{dataset}.npz"
+    with np.load(cache) as data:
+        cz = {k: data[k] for k in data.files}
+    side = _assoc_state["sidecar"] = _assoc_state["sidecar"] or _assoc_sidecar(dataset)
+    film = _assoc_detcap.build_film(dataset, {"low_coords": side["low_coords"], "low_score": side["low_score"],
+                                              "low_features": side["low_features"]}, nodes_by_id, None)
+    x = np.concatenate([film["features"].astype(np.float32), film["geo"]], axis=1)
+    z = (x - DET_HEAD["mean"].numpy()) / DET_HEAD["scale"].numpy()
+    with _assoc_torch.no_grad():
+        prob = _assoc_torch.sigmoid(_det_net(_assoc_torch.from_numpy(z.astype(np.float32)))[:, 0]).numpy()
+    stock = film["geo"][:, 0]
+    remapped = np.empty_like(stock)
+    remapped[np.argsort(-prob, kind="stable")] = np.sort(stock)[::-1]
+    vox = (film["grid"].astype(np.float64)[:, 1:] * np.array([1.0, 4.0, 4.0])).astype(np.int16)
+    key = {(int(t), int(a), int(b), int(c)): float(v) for t, (a, b, c), v in zip(film["grid"][:, 0], vox, remapped)}
+    low = np.asarray(cz["low_coords"]).reshape(-1, 4)
+    new_score = np.asarray(cz["low_score"], dtype=np.float32).copy()
+    hits = 0
+    for i, (t, a, b, c) in enumerate(low.astype(np.int64)):
+        v = key.get((int(t), int(a), int(b), int(c)))
+        if v is not None:
+            new_score[i] = v
+            hits += 1
+    cz["low_score"] = new_score
+    np.savez_compressed(cache, **cz)
+    ASSOC_REPORT["det"][dataset] = {"free_peaks": int(len(stock)), "rewritten": hits,
+                                    "admit_0.965_stock": int((stock >= 0.965).sum()),
+                                    "admit_0.965_head": int((remapped >= 0.965).sum())}
+
+
 def _assoc_filter(nodes_by_id, raw_edges, dataset=None, deepcenter_bundle=None):
     _assoc_state["dataset"], _assoc_state["sidecar"] = dataset, None
+    if DET_ON and dataset is not None:
+        try:
+            _det_rewrite(dataset, nodes_by_id)
+        except Exception as exc:
+            ASSOC_REPORT["fallbacks"].setdefault(dataset, []).append("det: " + repr(exc)[:500])
     try:
         return ASSOC_ORIGINAL_FILTER(nodes_by_id, raw_edges, dataset=dataset, deepcenter_bundle=deepcenter_bundle)
     finally:
@@ -162,7 +219,7 @@ def _assoc_filter(nodes_by_id, raw_edges, dataset=None, deepcenter_bundle=None):
 
 filter_output_graph = _assoc_filter
 motion_relink_edges = _assoc_relink
-print(f"ASSOC: association head installed (bonus {ASSOC_BONUS}, {ASSOC_HEAD.get('rows')} training rows)", flush=True)
+print(f"ASSOC: association head {'on, bonus ' + str(ASSOC_BONUS) if ASSOC_ON else 'off'}; admission head {'on' if DET_ON else 'off'}", flush=True)
 '''
 
 
@@ -184,21 +241,25 @@ def fill(template: str, tokens: dict[str, str], label: str) -> str:
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--assoc-head", type=Path, required=True)
-    parser.add_argument("--assoc-dataset", required=True)
+    parser.add_argument("--assoc-head", type=Path)
+    parser.add_argument("--assoc-dataset")
+    parser.add_argument("--det-head", type=Path)
+    parser.add_argument("--det-dataset")
     parser.add_argument("--coordhead", type=Path)
     parser.add_argument("--coordhead-dataset")
     parser.add_argument("--slug", help="kernel slug (default derived from the datasets)")
     args = parser.parse_args(argv)
-    if (args.coordhead is None) != (args.coordhead_dataset is None):
-        raise SystemExit("--coordhead and --coordhead-dataset go together")
-    for ds in filter(None, (args.assoc_dataset, args.coordhead_dataset)):
+    for head, ds, name in ((args.assoc_head, args.assoc_dataset, "assoc"), (args.det_head, args.det_dataset, "det"),
+                           (args.coordhead, args.coordhead_dataset, "coordhead")):
+        if (head is None) != (ds is None):
+            raise SystemExit(f"--{name} head and dataset go together")
+    if not (args.assoc_head or args.det_head):
+        raise SystemExit("need --assoc-head and/or --det-head")
+    for ds in filter(None, (args.assoc_dataset, args.det_dataset, args.coordhead_dataset)):
         if ds.split("/")[0] != OWNER:
             raise SystemExit(f"{ds}: must be one of ours ({OWNER}/...)")
-    assoc_sha = hashlib.sha256(args.assoc_head.read_bytes()).hexdigest()
-    parts = [args.assoc_dataset.split("/")[1].removeprefix("biohub-")]
-    if args.coordhead_dataset:
-        parts.append(args.coordhead_dataset.split("/")[1].removeprefix("biohub-"))
+    sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest() if p else ""
+    parts = [d.split("/")[1].removeprefix("biohub-") for d in (args.assoc_dataset, args.det_dataset, args.coordhead_dataset) if d]
     slug = args.slug or f"biohub-0953-{'-'.join(parts)}"
     target = ROOT / f"{slug}.ipynb"
     stage_dir = ROOT / "kaggle_push" / slug.removeprefix("biohub-")
@@ -229,8 +290,13 @@ def main(argv: list[str] | None = None) -> None:
             f"    if _head_hashlib.sha256(_myhead[0].read_bytes()).hexdigest() != '{head_sha}':\n"
             f"        raise RuntimeError('coordinate head sha256 mismatch')\n"))
     wrap = fill(CELL5_WRAP, {"__EMBEDDED__": json.dumps(embedded_sources()),
-                             "__ASSOC_DATASET_SLUG__": args.assoc_dataset.split("/")[1],
-                             "__ASSOC_HEAD_NAME__": args.assoc_head.name, "__ASSOC_HEAD_SHA__": assoc_sha},
+                             "__ASSOC_ON__": repr(bool(args.assoc_head)), "__DET_ON__": repr(bool(args.det_head)),
+                             "__ASSOC_DATASET_SLUG__": args.assoc_dataset.split("/")[1] if args.assoc_dataset else "",
+                             "__ASSOC_HEAD_NAME__": args.assoc_head.name if args.assoc_head else "",
+                             "__ASSOC_HEAD_SHA__": sha(args.assoc_head),
+                             "__DET_DATASET_SLUG__": args.det_dataset.split("/")[1] if args.det_dataset else "",
+                             "__DET_HEAD_NAME__": args.det_head.name if args.det_head else "",
+                             "__DET_HEAD_SHA__": sha(args.det_head)},
                 "cell 5 wrap")
     c5 = c5.replace(C5_RUN_OLD, wrap + C5_RUN_OLD)
     code[4]["source"] = c4.splitlines(keepends=True)
@@ -240,7 +306,7 @@ def main(argv: list[str] | None = None) -> None:
 
     datasets = [d for d in cap2.coordcap.DATASET_SOURCES
                 if not (args.coordhead_dataset and d == coordhead.PUBLIC_HEAD_DATASET)]
-    datasets += [args.assoc_dataset] + ([args.coordhead_dataset] if args.coordhead_dataset else [])
+    datasets += [d for d in (args.assoc_dataset, args.det_dataset, args.coordhead_dataset) if d]
     text = json.dumps(nb, indent=1) + "\n"
     metadata = {
         "id": f"{OWNER}/{slug}", "title": slug.replace("biohub-", "Biohub ").replace("-", " "),

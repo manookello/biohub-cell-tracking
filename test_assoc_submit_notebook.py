@@ -156,6 +156,95 @@ def test_wrap_executed(head: Path, target: Path, tmp: Path) -> None:
     check("report written", (tmp / "assoc_head_report.json").exists())
 
 
+def test_det_executed(tmp: Path) -> None:
+    print("\nadmission head (--det-head only), executed")
+    import gzip
+    import pickle
+    import detcap
+    import test_detcap
+    import train_det_head
+    rng = np.random.default_rng(7)
+    cap = tmp / "detcap_cap2"
+    (cap / "graphs").mkdir(parents=True)
+    (cap / "sidecar").mkdir()
+    gt = {}
+    for stem in [f"zs03_c{i}" for i in range(4)]:
+        side, raw_nodes, g = test_detcap.synth(rng, dense=True)
+        with gzip.open(cap / "graphs" / f"{stem}.pkl.gz", "wb") as h:
+            pickle.dump({"raw": {"nodes_by_id": raw_nodes, "edges": []}}, h)
+        np.savez_compressed(cap / "sidecar" / f"{stem}.npz", **side)
+        gt[stem] = g
+    with gzip.open(cap / "gt.pkl.gz", "wb") as h:
+        pickle.dump(gt, h)
+    detcap.main([str(cap), "--out", str(tmp / "det_tables")])
+    head = tmp / "dethead_test.pt"
+    train_det_head.main(["--tables", str(tmp / "det_tables"), "--epochs", "20", "--final", str(head)])
+    builder.main(["--det-head", str(head), "--det-dataset", f"{builder.OWNER}/biohub-dethead-test",
+                  "--slug", "biohub-det-submit-test"])
+    target = builder.ROOT / "biohub-det-submit-test.ipynb"
+    try:
+        before = len(test_notebooks.failures)
+        test_notebooks.test_cells(target)
+        check("det-only build passes the structural lint", len(test_notebooks.failures) == before)
+        c5 = code_cells(target)[5]
+        wrap = c5[c5.index("# ---- assoc submit: association head"):c5.rindex(builder.C5_RUN_OLD)]
+        wrap = wrap.replace('Path("/kaggle/input")', "Path(INPUT)")
+        mount = tmp / "input2" / "datasets" / builder.OWNER / "biohub-dethead-test"
+        mount.mkdir(parents=True)
+        (mount / head.name).write_bytes(head.read_bytes())
+        side, raw_nodes, (gt_nodes, _, _) = test_detcap.synth(np.random.default_rng(99), dense=True)
+        raw = tmp / "det_sidecar_raw" / "zs05_test"
+        raw.mkdir(parents=True)
+        lg = side["low_coords"]
+        for t in sorted(set(lg[:, 0].astype(int).tolist())):
+            m = lg[:, 0].astype(int) == t
+            np.savez(raw / f"low_{t:04d}.npz", coords=lg[m], score=side["low_score"][m], features=side["low_features"][m])
+        np.savez_compressed(raw / "edges.npz", coords=np.zeros((0, 4), np.float32), cand_src=np.zeros(0, np.int32),
+                            cand_tgt=np.zeros(0, np.int32), cand_prob=np.zeros(0, np.float32))
+        cache_dir = tmp / "edge_cache"
+        cache_dir.mkdir()
+        vox = (lg[:, 1:] * np.array([1.0, 4.0, 4.0])).astype(np.int16)
+        low_cache = np.concatenate([lg[:, :1].astype(np.int16), vox], axis=1)
+        np.savez_compressed(cache_dir / "zs05_test.npz", coords=np.zeros((0, 4)), low_coords=low_cache,
+                            low_score=side["low_score"])
+        seen = {}
+
+        def fake_filter(nodes_by_id, raw_edges, dataset=None, deepcenter_bundle=None):
+            with np.load(cache_dir / f"{dataset}.npz") as data:
+                seen["score"] = data["low_score"].copy()
+            return nodes_by_id, [], {}
+
+        ns = {"json": json, "np": np, "os": os, "Path": Path, "INPUT": str(tmp / "input2"), "WORKING_DIR": tmp,
+              "ASSOC_SIDECAR_RAW": tmp / "det_sidecar_raw", "VOXEL_SCALE_UM": (1.625, 0.40625, 0.40625),
+              "filter_output_graph": fake_filter, "motion_relink_edges": lambda n, s, p: []}
+        os.environ["BIOHUB_CACHE_DIR"] = str(cache_dir)
+        try:
+            exec(compile(wrap, "<det wrap>", "exec"), ns)
+            ns["filter_output_graph"](dict(raw_nodes), [], dataset="zs05_test")
+        finally:
+            os.environ.pop("BIOHUB_CACHE_DIR")
+        report = ns["ASSOC_REPORT"]
+        det = report["det"].get("zs05_test", {})
+        check("the filter sees the rewritten cache, no fallback",
+              det.get("rewritten", 0) > 0 and not report["fallbacks"] and not np.array_equal(seen["score"], side["low_score"]),
+              f"{report}")
+        check("admitted counts at 0.965 unchanged", det.get("admit_0.965_stock") == det.get("admit_0.965_head"), f"{det}")
+        um = lg[:, 1:] * np.array([1.0, 4.0, 4.0]) * detcap.VOXEL_UM
+        gt_um = {t: np.array([v[1:] for v in gt_nodes.values() if v[0] == t]) * detcap.VOXEL_UM for t in range(5)}
+        def real(sel):
+            return int(sum(np.min(np.linalg.norm(gt_um[int(t)] - u, axis=1)) < 1.0 for t, u in zip(lg[sel, 0], um[sel])))
+        check("the head admits more real cells at 0.965 than the stock score",
+              real(seen["score"] >= 0.965) > real(side["low_score"] >= 0.965))
+    finally:
+        for p in (target, builder.ROOT / "biohub-det-submit-test.kernel-metadata.json"):
+            p.unlink(missing_ok=True)
+        stage = builder.ROOT / "kaggle_push" / "det-submit-test"
+        for p in stage.glob("*"):
+            p.unlink()
+        if stage.exists():
+            stage.rmdir()
+
+
 def main() -> int:
     with tempfile.TemporaryDirectory() as raw:
         tmp = Path(raw)
@@ -163,6 +252,7 @@ def main() -> int:
         target = test_build(head, tmp)
         try:
             test_wrap_executed(head, target, tmp)
+            test_det_executed(tmp)
         finally:
             for p in (target, builder.ROOT / "biohub-assoc-submit-test.kernel-metadata.json"):
                 p.unlink(missing_ok=True)
