@@ -94,7 +94,7 @@ def load(dirs: list[Path], max_dist: float) -> Pairs:
 
 
 def fit(train: Pairs, *, epochs: int = 40, lr: float = 2e-3, weight_decay: float = 1e-4, batch: int = 2048,
-        seed: int = 0, val_frac: float = 0.1, verbose: bool = False) -> dict:
+        seed: int = 0, val_frac: float = 0.1, verbose: bool = False, crop_weight: float = 1.0) -> dict:
     """Mean Euclidean error to GT, AdamW, early stop on a film-grouped inner validation split."""
     rng = np.random.default_rng(seed)
     torch.manual_seed(seed)
@@ -106,6 +106,8 @@ def fit(train: Pairs, *, epochs: int = 40, lr: float = 2e-3, weight_decay: float
     scale = fit_rows.features.std(axis=0) + 1e-6
     x = torch.from_numpy((fit_rows.features - mean) / scale)
     y = torch.from_numpy(fit_rows.offset)
+    # Row weights: crop (Zebrahub) rows down-weighted by crop_weight; competition rows 1.
+    w = torch.from_numpy(np.where(np.isin(fit_rows.embryos(), ["6bba", "44b6"]), 1.0, crop_weight).astype(np.float32))
     xv = torch.from_numpy((val_rows.features - mean) / scale)
     yv = torch.from_numpy(val_rows.offset)
     head = make_head()
@@ -116,7 +118,8 @@ def fit(train: Pairs, *, epochs: int = 40, lr: float = 2e-3, weight_decay: float
         order = torch.from_numpy(rng.permutation(len(x)))
         for start in range(0, len(x), batch):
             idx = order[start:start + batch]
-            loss = torch.linalg.vector_norm(bounded(head, x[idx]) - y[idx], dim=-1).mean()
+            err = torch.linalg.vector_norm(bounded(head, x[idx]) - y[idx], dim=-1)
+            loss = (err * w[idx]).sum() / w[idx].sum()
             opt.zero_grad()
             loss.backward()
             opt.step()

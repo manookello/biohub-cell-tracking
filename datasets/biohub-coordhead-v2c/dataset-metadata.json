@@ -1,0 +1,7 @@
+{
+  "title": "biohub coordhead v2c",
+  "id": "amosokello451/biohub-coordhead-v2c",
+  "subtitle": "Own V1284-format coordinate head, competition pairs only",
+  "description": "Drop-in V1284-format coordinate head (state_dict, mean, scale) trained by train_coord_head.py on 109k competition-film detection-GT pairs only (6bba + 44b6, public-LB twins excluded), no Zebrahub crops. Companion to biohub-coordhead-v1 (which mixed in crops); the two are compared end to end by the coordgate validator.",
+  "licenses": [{"name": "CC0-1.0"}]
+}
