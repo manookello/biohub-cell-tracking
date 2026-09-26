@@ -1,0 +1,11 @@
+{
+  "title": "biohub dethead v1",
+  "id": "amosokello451/biohub-dethead-v1",
+  "subtitle": "Admission head v1: ranks the detector's free sub-threshold peaks as real missed ",
+  "description": "Admission head v1: ranks the detector's free sub-threshold peaks as real missed cells (224-d frozen features + context), trained on detcap tables from biohub-cap2. Used rank-for-rank on the cache low_score so readmit/gap-fill admit the same counts.",
+  "licenses": [
+    {
+      "name": "CC0-1.0"
+    }
+  ]
+}
