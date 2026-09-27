@@ -79,8 +79,8 @@ def main() -> int:
         report = json.loads((work / "headtrain" / "REPORT.json").read_text())
         check("all four steps ran without failure", sorted(report["steps"]) == ["assoccap", "assochead", "detcap", "dethead"]
               and not report["failures"], f"{report['failures']}")
-        check("both heads written", (work / "headtrain" / "heads" / "assochead_v1.pt").exists()
-              and (work / "headtrain" / "heads" / "dethead_v1.pt").exists())
+        check("both heads written", (work / "headtrain" / "heads" / "assochead_v2.pt").exists()
+              and (work / "headtrain" / "heads" / "dethead_v2.pt").exists())
         check("table summaries copied out", (work / "headtrain" / "ASSOCCAP_SUMMARY.json").exists()
               and (work / "headtrain" / "DETCAP_SUMMARY.json").exists())
         gate = json.loads((work / "headtrain" / "ASSOCCAP_SUMMARY.json").read_text())

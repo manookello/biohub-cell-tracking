@@ -88,10 +88,10 @@ else:
     ht_step("assoccap", ["assoccap.py", *cap_args, "--out", str(HT_WORK / "assoc_tables")])
     ht_step("assochead", ["train_assoc_head.py", "--tables", str(HT_WORK / "assoc_tables"), "--cap2", *cap_args,
                           "--epochs", str(HT_EPOCHS_ASSOC), "--report",
-                          "--final", str(HT_OUT / "heads" / "assochead_v1.pt")])
+                          "--final", str(HT_OUT / "heads" / "assochead_v2.pt")])
     ht_step("detcap", ["detcap.py", *cap_args, "--out", str(HT_WORK / "det_tables")])
     ht_step("dethead", ["train_det_head.py", "--tables", str(HT_WORK / "det_tables"), "--epochs", str(HT_EPOCHS_DET),
-                        "--report", "--final", str(HT_OUT / "heads" / "dethead_v1.pt")])
+                        "--report", "--final", str(HT_OUT / "heads" / "dethead_v2.pt")])
     for summary in ("assoc_tables/ASSOCCAP_SUMMARY.json", "det_tables/DETCAP_SUMMARY.json"):
         src = HT_WORK / summary
         if src.exists():

@@ -31,7 +31,7 @@ import torch
 import assoccap
 import relink_replay
 
-BONUSES = [0.75, 1.5, 3.0, 5.0, 8.0]
+BONUSES = [0.75, 3.0, 8.0, 12.0, 20.0, 40.0]  # v1 chose the old maximum (8) on every fold
 HOLDOUT_EXTERNAL = "zs05"
 
 
