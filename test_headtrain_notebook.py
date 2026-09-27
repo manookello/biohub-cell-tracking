@@ -69,7 +69,7 @@ def main() -> int:
         work = tmp / "work"
         work.mkdir()
         env = {"BIOHUB_HT_INPUT_ROOT": str(tmp / "input"), "BIOHUB_HT_WORK": str(work),
-               "BIOHUB_HT_EPOCHS_ASSOC": "4", "BIOHUB_HT_EPOCHS_DET": "5"}
+               "BIOHUB_HT_EPOCHS_ASSOC": "4", "BIOHUB_HT_EPOCHS_DET": "5", "BIOHUB_HT_SKIP_DET": "0"}
         os.environ.update(env)
         try:
             exec(compile(cell, "<headtrain>", "exec"), {"__name__": "__main__"})
@@ -79,7 +79,7 @@ def main() -> int:
         report = json.loads((work / "headtrain" / "REPORT.json").read_text())
         check("all four steps ran without failure", sorted(report["steps"]) == ["assoccap", "assochead", "detcap", "dethead"]
               and not report["failures"], f"{report['failures']}")
-        check("both heads written", (work / "headtrain" / "heads" / "assochead_v2.pt").exists()
+        check("both heads written", (work / "headtrain" / "heads" / "assochead_v3.pt").exists()
               and (work / "headtrain" / "heads" / "dethead_v2.pt").exists())
         check("table summaries copied out", (work / "headtrain" / "ASSOCCAP_SUMMARY.json").exists()
               and (work / "headtrain" / "DETCAP_SUMMARY.json").exists())

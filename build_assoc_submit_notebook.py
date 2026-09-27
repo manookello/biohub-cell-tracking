@@ -161,6 +161,9 @@ def _assoc_relink(nodes_by_id, stats, learned_edge_probs):
             out = ASSOC_ORIGINAL_RELINK(nodes_by_id, stats, probs)
         finally:
             globals()["MOTION_RELINK_LEARNED_BONUS"] = saved_bonus
+        drop_tau = float(ASSOC_HEAD.get("drop_tau", 0.0))
+        if drop_tau > 0:  # the relink links whatever is in its gate; drop links the head rejects
+            out = [e for e in out if probs.get((int(e["source_id"]), int(e["target_id"])), 1.0) >= drop_tau]
         changed = len({(e["source_id"], e["target_id"]) for e in out} ^ {(e["source_id"], e["target_id"]) for e in stock})
         rec = ASSOC_REPORT["films"].setdefault(dataset, [])
         rec.append({"rows": int(len(p)), "edges": len(out), "changed_vs_stock": changed,

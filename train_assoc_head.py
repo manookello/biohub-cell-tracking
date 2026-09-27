@@ -31,7 +31,8 @@ import torch
 import assoccap
 import relink_replay
 
-BONUSES = [0.75, 3.0, 8.0, 12.0, 20.0, 40.0]  # v1 chose the old maximum (8) on every fold
+BONUSES = [8.0, 12.0, 20.0]  # v1: 8 (old grid max); v2 grid to 40 picked 12 / 20 best held out
+DROP_TAUS = [0.0, 0.05, 0.1, 0.2, 0.3, 0.4]  # drop relinked edges the head scores below tau
 HOLDOUT_EXTERNAL = "zs05"
 
 
@@ -122,8 +123,10 @@ def relink_eval(ns, saved, film, graphs, gt, bonuses) -> dict:
     out = {"stock": relink_replay.association_counts(ns, nodes, relink_replay.replay(ns, call), gt_nodes, gt_edges)}
     probs = film_probs(saved, film)
     for b in bonuses:
-        out[b] = relink_replay.association_counts(ns, nodes, relink_replay.replay(ns, call, probs=probs, bonus=b),
-                                                  gt_nodes, gt_edges)
+        edges = relink_replay.replay(ns, call, probs=probs, bonus=b)
+        for tau in DROP_TAUS:
+            kept = [e for e in edges if probs.get((int(e["source_id"]), int(e["target_id"])), 1.0) >= tau]
+            out[(b, tau)] = relink_replay.association_counts(ns, nodes, kept, gt_nodes, gt_edges)
     return out
 
 
@@ -161,17 +164,20 @@ def evaluate_fold(name, films, cap2, train, test, epochs, seed=0) -> dict:
         return per
 
     inner_res = run(inner)
-    best = max(BONUSES, key=lambda b: jaccard([r[b] for r in inner_res]))
+    arms = [(b, t) for b in BONUSES for t in DROP_TAUS]
+    best = max(arms, key=lambda a: jaccard([r[a] for r in inner_res]))
     test_res = run(test)
     stock = jaccard([r["stock"] for r in test_res])
     ours = jaccard([r[best] for r in test_res])
     better = sum(jaccard([r[best]]) > jaccard([r["stock"]]) for r in test_res)
     worse = sum(jaccard([r[best]]) < jaccard([r["stock"]]) for r in test_res)
     fp = (sum(r["stock"]["fp"] for r in test_res), sum(r[best]["fp"] for r in test_res))
-    result = {"fold": name, "train_films": len(train), "test_films": len(test), "bonus": best,
+    result = {"fold": name, "train_films": len(train), "test_films": len(test), "bonus": best[0], "drop_tau": best[1],
               "stock_jaccard": stock, "head_jaccard": ours, "delta": ours - stock,
               "films_better": better, "films_worse": worse, "scored_fp_stock_head": fp,
-              "per_bonus": {str(b): jaccard([r[b] for r in test_res]) for b in BONUSES}}
+              "per_arm": {f"{b}/{t}": jaccard([r[(b, t)] for r in test_res]) for b, t in arms},
+              "per_arm_fp_fn": {f"{b}/{t}": [sum(r[(b, t)][k] for r in test_res) for k in ("tp", "fp", "fn")]
+                                for b, t in arms}}
     print(json.dumps(result), flush=True)
     return result
 
@@ -200,7 +206,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.final:
         saved = fit(films, comp + crops, epochs=args.epochs)
         folds_bonus = [r["bonus"] for r in results]
-        saved["bonus"] = float(np.median(folds_bonus)) if folds_bonus else 1.5
+        saved["bonus"] = float(np.median(folds_bonus)) if folds_bonus else 12.0
+        saved["drop_tau"] = float(np.median([r["drop_tau"] for r in results])) if results else 0.0
         saved["report"] = results
         args.final.parent.mkdir(parents=True, exist_ok=True)
         torch.save(saved, args.final)

@@ -35,6 +35,7 @@ SLUG = "biohub-headtrain"
 TARGET = ROOT / f"{SLUG}.ipynb"
 STAGE_DIR = ROOT / "kaggle_push" / "headtrain"
 CAP2_KERNELS = [f"{OWNER}/biohub-cap2-a", f"{OWNER}/biohub-cap2-b"]
+SKIP_DET = "1"  # the admission head gated neutral; v3 retrains only the association head
 SOURCES = ["relink_replay.py", "assoccap.py", "train_assoc_head.py", "detcap.py", "train_det_head.py"]
 NOTEBOOK_REL = "baselines/baseline-0953-v1284.ipynb"
 
@@ -88,10 +89,11 @@ else:
     ht_step("assoccap", ["assoccap.py", *cap_args, "--out", str(HT_WORK / "assoc_tables")])
     ht_step("assochead", ["train_assoc_head.py", "--tables", str(HT_WORK / "assoc_tables"), "--cap2", *cap_args,
                           "--epochs", str(HT_EPOCHS_ASSOC), "--report",
-                          "--final", str(HT_OUT / "heads" / "assochead_v2.pt")])
-    ht_step("detcap", ["detcap.py", *cap_args, "--out", str(HT_WORK / "det_tables")])
-    ht_step("dethead", ["train_det_head.py", "--tables", str(HT_WORK / "det_tables"), "--epochs", str(HT_EPOCHS_DET),
-                        "--report", "--final", str(HT_OUT / "heads" / "dethead_v2.pt")])
+                          "--final", str(HT_OUT / "heads" / "assochead_v3.pt")])
+    if os.environ.get("BIOHUB_HT_SKIP_DET", "__SKIP_DET__") != "1":
+        ht_step("detcap", ["detcap.py", *cap_args, "--out", str(HT_WORK / "det_tables")])
+        ht_step("dethead", ["train_det_head.py", "--tables", str(HT_WORK / "det_tables"), "--epochs", str(HT_EPOCHS_DET),
+                            "--report", "--final", str(HT_OUT / "heads" / "dethead_v2.pt")])
     for summary in ("assoc_tables/ASSOCCAP_SUMMARY.json", "det_tables/DETCAP_SUMMARY.json"):
         src = HT_WORK / summary
         if src.exists():
@@ -111,7 +113,7 @@ def payload() -> list[list[str]]:
 
 
 def cell_source() -> str:
-    src = CELL.replace("__FILES__", json.dumps(payload()))
+    src = CELL.replace("__FILES__", json.dumps(payload())).replace("__SKIP_DET__", SKIP_DET)
     compile(src, "<headtrain>", "exec")
     return src
 
