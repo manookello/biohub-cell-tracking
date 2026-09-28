@@ -148,6 +148,17 @@ def test_wrap_executed(head: Path, target: Path, tmp: Path) -> None:
     check("the changed links are closer to the truth than the stock relink's",
           ours["tp"] > stock["tp"] and ours["fp"] < stock["fp"], f"stock {stock} head {ours}")
     check("the bonus global is restored after the call", ns["MOTION_RELINK_LEARNED_BONUS"] == ns_relink["MOTION_RELINK_LEARNED_BONUS"])
+    # v3 heads carry drop_tau: the relinked edges the head rejects are removed, nothing else changes
+    saved_tau = ns["ASSOC_HEAD"].get("drop_tau")
+    by_tau = {}
+    for tau in (0.0, 0.5, 1.01):
+        ns["ASSOC_HEAD"]["drop_tau"] = tau
+        _, e, _ = ns["filter_output_graph"](dict(nodes), [], dataset="6bba_test")
+        by_tau[tau] = {(x["source_id"], x["target_id"]) for x in e}
+    ns["ASSOC_HEAD"]["drop_tau"] = saved_tau
+    check("drop_tau only removes relinked edges, more as it rises",
+          by_tau[1.01] <= by_tau[0.5] <= by_tau[0.0] and len(by_tau[0.5]) < len(by_tau[0.0]) and not by_tau[1.01],
+          f"{ {t: len(s) for t, s in by_tau.items()} }")
     _, fb_edges, _ = ns["filter_output_graph"](dict(nodes), [], dataset="no_sidecar_film")
     check("no sidecar -> stock relink, recorded as a fallback",
           "no_sidecar_film" in ns["ASSOC_REPORT"]["fallbacks"]

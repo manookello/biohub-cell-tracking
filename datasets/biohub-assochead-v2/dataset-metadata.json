@@ -1,0 +1,11 @@
+{
+  "title": "biohub assochead v2",
+  "id": "amosokello451/biohub-assochead-v2",
+  "subtitle": "Association head v2: same design and data as v1 (assoccap tables from biohub-cap",
+  "description": "Association head v2: same design and data as v1 (assoccap tables from biohub-cap2), retrained with the relink bonus grid widened to 40; inner validation chose 12 (v1: 8, the old grid maximum).",
+  "licenses": [
+    {
+      "name": "CC0-1.0"
+    }
+  ]
+}

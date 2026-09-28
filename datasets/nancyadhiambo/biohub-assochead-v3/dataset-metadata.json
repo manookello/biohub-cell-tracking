@@ -1,0 +1,11 @@
+{
+  "title": "biohub assochead v3",
+  "id": "nancyadhiambo/biohub-assochead-v3",
+  "subtitle": "Association head v3: re-ranks the 0.953's motion relink and drops links it rejects",
+  "description": "Association head v3: same design and data as v1/v2 (assoccap tables from biohub-cap2), plus a drop threshold chosen jointly with the bonus on inner validation: relinked edges with head probability below drop_tau 0.05 are removed. Bonus 8.0. Relink-stage edge Jaccard held out: +0.0086 (6bba+crops->44b6), +0.0069 (44b6+crops->6bba).",
+  "licenses": [
+    {
+      "name": "CC0-1.0"
+    }
+  ]
+}

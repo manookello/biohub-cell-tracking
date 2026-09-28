@@ -251,7 +251,10 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--coordhead", type=Path)
     parser.add_argument("--coordhead-dataset")
     parser.add_argument("--slug", help="kernel slug (default derived from the datasets)")
+    parser.add_argument("--owner", default=OWNER, help="Kaggle account that owns the kernel (a teammate's account "
+                        "when ours is out of GPU quota; our head datasets must then be shared with it)")
     args = parser.parse_args(argv)
+    owner = args.owner
     for head, ds, name in ((args.assoc_head, args.assoc_dataset, "assoc"), (args.det_head, args.det_dataset, "det"),
                            (args.coordhead, args.coordhead_dataset, "coordhead")):
         if (head is None) != (ds is None):
@@ -259,8 +262,8 @@ def main(argv: list[str] | None = None) -> None:
     if not (args.assoc_head or args.det_head):
         raise SystemExit("need --assoc-head and/or --det-head")
     for ds in filter(None, (args.assoc_dataset, args.det_dataset, args.coordhead_dataset)):
-        if ds.split("/")[0] != OWNER:
-            raise SystemExit(f"{ds}: must be one of ours ({OWNER}/...)")
+        if ds.split("/")[0] not in (OWNER, owner):
+            raise SystemExit(f"{ds}: must be one of ours ({OWNER}/... or {owner}/...)")
     sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest() if p else ""
     parts = [d.split("/")[1].removeprefix("biohub-") for d in (args.assoc_dataset, args.det_dataset, args.coordhead_dataset) if d]
     slug = args.slug or f"biohub-0953-{'-'.join(parts)}"
@@ -312,7 +315,7 @@ def main(argv: list[str] | None = None) -> None:
     datasets += [d for d in (args.assoc_dataset, args.det_dataset, args.coordhead_dataset) if d]
     text = json.dumps(nb, indent=1) + "\n"
     metadata = {
-        "id": f"{OWNER}/{slug}", "title": slug.replace("biohub-", "Biohub ").replace("-", " "),
+        "id": f"{owner}/{slug}", "title": slug.replace("biohub-", "Biohub ").replace("-", " "),
         "code_file": target.name, "language": "python", "kernel_type": "notebook", "is_private": True,
         "enable_gpu": True, "enable_tpu": False, "enable_internet": False, "keywords": ["gpu"],
         "dataset_sources": datasets, "kernel_sources": [],

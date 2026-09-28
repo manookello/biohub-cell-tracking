@@ -1,0 +1,11 @@
+{
+  "title": "biohub assochead v1",
+  "id": "nancyadhiambo/biohub-assochead-v1",
+  "subtitle": "Association head v1: scores every candidate link at the 0.953's motion relink (2",
+  "description": "Association head v1: scores every candidate link at the 0.953's motion relink (224-d frozen U-Net features of both nodes + pair geometry), trained on assoccap tables from biohub-cap2 (competition films + Zebrahub zs03/zs04 crops; zs05 held out). Bonus 8.0.",
+  "licenses": [
+    {
+      "name": "CC0-1.0"
+    }
+  ]
+}
