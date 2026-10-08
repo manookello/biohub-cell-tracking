@@ -1,0 +1,511 @@
+{
+  "bonus": 8.0,
+  "films": {
+    "44b6_0113de3b": [
+      {
+        "rows": 85994,
+        "edges": 24940,
+        "changed_vs_stock": 162,
+        "feat_missing": 0
+      },
+      {
+        "rows": 86534,
+        "edges": 25034,
+        "changed_vs_stock": 171,
+        "feat_missing": 0
+      }
+    ],
+    "44b6_0b24845f": [
+      {
+        "rows": 50686,
+        "edges": 18286,
+        "changed_vs_stock": 44,
+        "feat_missing": 0
+      },
+      {
+        "rows": 53422,
+        "edges": 18979,
+        "changed_vs_stock": 58,
+        "feat_missing": 0
+      }
+    ],
+    "6bba_05b6850b": [
+      {
+        "rows": 9108,
+        "edges": 5978,
+        "changed_vs_stock": 18,
+        "feat_missing": 0
+      },
+      {
+        "rows": 9317,
+        "edges": 6063,
+        "changed_vs_stock": 14,
+        "feat_missing": 0
+      }
+    ],
+    "6bba_05db0fb1": [
+      {
+        "rows": 364094,
+        "edges": 66967,
+        "changed_vs_stock": 622,
+        "feat_missing": 0
+      },
+      {
+        "rows": 368119,
+        "edges": 67499,
+        "changed_vs_stock": 568,
+        "feat_missing": 0
+      }
+    ],
+    "44b6_12dfb391": [
+      {
+        "rows": 166786,
+        "edges": 42543,
+        "changed_vs_stock": 54,
+        "feat_missing": 0
+      },
+      {
+        "rows": 167761,
+        "edges": 42709,
+        "changed_vs_stock": 54,
+        "feat_missing": 0
+      }
+    ],
+    "44b6_267148e4": [
+      {
+        "rows": 91653,
+        "edges": 21076,
+        "changed_vs_stock": 299,
+        "feat_missing": 0
+      },
+      {
+        "rows": 93210,
+        "edges": 21354,
+        "changed_vs_stock": 302,
+        "feat_missing": 0
+      }
+    ],
+    "44b6_2a2eff9f": [
+      {
+        "rows": 142218,
+        "edges": 36693,
+        "changed_vs_stock": 75,
+        "feat_missing": 0
+      },
+      {
+        "rows": 145828,
+        "edges": 37321,
+        "changed_vs_stock": 84,
+        "feat_missing": 0
+      }
+    ],
+    "44b6_341df25f": [
+      {
+        "rows": 18146,
+        "edges": 8181,
+        "changed_vs_stock": 10,
+        "feat_missing": 0
+      },
+      {
+        "rows": 18442,
+        "edges": 8244,
+        "changed_vs_stock": 17,
+        "feat_missing": 0
+      }
+    ],
+    "44b6_0c582fdc": [
+      {
+        "rows": 101322,
+        "edges": 25996,
+        "changed_vs_stock": 50,
+        "feat_missing": 0
+      },
+      {
+        "rows": 103368,
+        "edges": 26385,
+        "changed_vs_stock": 54,
+        "feat_missing": 0
+      }
+    ],
+    "44b6_0db75fae": [
+      {
+        "rows": 68234,
+        "edges": 16994,
+        "changed_vs_stock": 129,
+        "feat_missing": 0
+      },
+      {
+        "rows": 69378,
+        "edges": 17191,
+        "changed_vs_stock": 138,
+        "feat_missing": 0
+      }
+    ],
+    "44b6_144b256d": [
+      {
+        "rows": 80321,
+        "edges": 27187,
+        "changed_vs_stock": 12,
+        "feat_missing": 0
+      },
+      {
+        "rows": 82524,
+        "edges": 27654,
+        "changed_vs_stock": 20,
+        "feat_missing": 0
+      }
+    ],
+    "44b6_1574802b": [
+      {
+        "rows": 69537,
+        "edges": 18597,
+        "changed_vs_stock": 53,
+        "feat_missing": 0
+      },
+      {
+        "rows": 71088,
+        "edges": 18857,
+        "changed_vs_stock": 58,
+        "feat_missing": 0
+      }
+    ],
+    "44b6_18ced818": [
+      {
+        "rows": 356602,
+        "edges": 68859,
+        "changed_vs_stock": 317,
+        "feat_missing": 0
+      },
+      {
+        "rows": 365343,
+        "edges": 70044,
+        "changed_vs_stock": 363,
+        "feat_missing": 0
+      }
+    ],
+    "44b6_1d530831": [
+      {
+        "rows": 145839,
+        "edges": 34153,
+        "changed_vs_stock": 104,
+        "feat_missing": 0
+      },
+      {
+        "rows": 148165,
+        "edges": 34494,
+        "changed_vs_stock": 120,
+        "feat_missing": 0
+      }
+    ],
+    "44b6_24264f12": [
+      {
+        "rows": 110973,
+        "edges": 25796,
+        "changed_vs_stock": 47,
+        "feat_missing": 0
+      },
+      {
+        "rows": 112132,
+        "edges": 25994,
+        "changed_vs_stock": 57,
+        "feat_missing": 0
+      }
+    ],
+    "44b6_2f31fc2f": [
+      {
+        "rows": 61820,
+        "edges": 17698,
+        "changed_vs_stock": 206,
+        "feat_missing": 0
+      },
+      {
+        "rows": 64364,
+        "edges": 18220,
+        "changed_vs_stock": 209,
+        "feat_missing": 0
+      }
+    ],
+    "44b6_33b596bf": [
+      {
+        "rows": 95460,
+        "edges": 22865,
+        "changed_vs_stock": 318,
+        "feat_missing": 0
+      },
+      {
+        "rows": 96118,
+        "edges": 22983,
+        "changed_vs_stock": 331,
+        "feat_missing": 0
+      }
+    ],
+    "44b6_3a861e03": [
+      {
+        "rows": 128472,
+        "edges": 35240,
+        "changed_vs_stock": 122,
+        "feat_missing": 0
+      },
+      {
+        "rows": 128852,
+        "edges": 35312,
+        "changed_vs_stock": 127,
+        "feat_missing": 0
+      }
+    ],
+    "44b6_3bb3690f": [
+      {
+        "rows": 53408,
+        "edges": 15367,
+        "changed_vs_stock": 27,
+        "feat_missing": 0
+      },
+      {
+        "rows": 54061,
+        "edges": 15468,
+        "changed_vs_stock": 27,
+        "feat_missing": 0
+      }
+    ],
+    "44b6_40c45f5a": [
+      {
+        "rows": 109579,
+        "edges": 27502,
+        "changed_vs_stock": 85,
+        "feat_missing": 0
+      },
+      {
+        "rows": 113043,
+        "edges": 28050,
+        "changed_vs_stock": 89,
+        "feat_missing": 0
+      }
+    ],
+    "6bba_062c8d37": [
+      {
+        "rows": 7970,
+        "edges": 5666,
+        "changed_vs_stock": 18,
+        "feat_missing": 0
+      },
+      {
+        "rows": 8088,
+        "edges": 5720,
+        "changed_vs_stock": 19,
+        "feat_missing": 0
+      }
+    ],
+    "6bba_07e24132": [
+      {
+        "rows": 99699,
+        "edges": 26525,
+        "changed_vs_stock": 157,
+        "feat_missing": 0
+      },
+      {
+        "rows": 103118,
+        "edges": 27110,
+        "changed_vs_stock": 170,
+        "feat_missing": 0
+      }
+    ],
+    "6bba_09961292": [
+      {
+        "rows": 137190,
+        "edges": 28499,
+        "changed_vs_stock": 328,
+        "feat_missing": 0
+      },
+      {
+        "rows": 139328,
+        "edges": 28791,
+        "changed_vs_stock": 306,
+        "feat_missing": 0
+      }
+    ],
+    "6bba_0e7c0d07": [
+      {
+        "rows": 84699,
+        "edges": 21079,
+        "changed_vs_stock": 321,
+        "feat_missing": 0
+      },
+      {
+        "rows": 86042,
+        "edges": 21327,
+        "changed_vs_stock": 382,
+        "feat_missing": 0
+      }
+    ],
+    "6bba_1d0d8384": [
+      {
+        "rows": 51238,
+        "edges": 16339,
+        "changed_vs_stock": 62,
+        "feat_missing": 0
+      },
+      {
+        "rows": 52996,
+        "edges": 16718,
+        "changed_vs_stock": 75,
+        "feat_missing": 0
+      }
+    ],
+    "6bba_20852818": [
+      {
+        "rows": 27095,
+        "edges": 9663,
+        "changed_vs_stock": 28,
+        "feat_missing": 0
+      },
+      {
+        "rows": 27858,
+        "edges": 9814,
+        "changed_vs_stock": 27,
+        "feat_missing": 0
+      }
+    ],
+    "6bba_2819ca14": [
+      {
+        "rows": 6356,
+        "edges": 4808,
+        "changed_vs_stock": 18,
+        "feat_missing": 0
+      },
+      {
+        "rows": 6423,
+        "edges": 4839,
+        "changed_vs_stock": 18,
+        "feat_missing": 0
+      }
+    ],
+    "6bba_337b1b3a": [
+      {
+        "rows": 94802,
+        "edges": 28501,
+        "changed_vs_stock": 48,
+        "feat_missing": 0
+      },
+      {
+        "rows": 95441,
+        "edges": 28627,
+        "changed_vs_stock": 48,
+        "feat_missing": 0
+      }
+    ],
+    "6bba_3c5691b6": [
+      {
+        "rows": 8572,
+        "edges": 6090,
+        "changed_vs_stock": 2,
+        "feat_missing": 0
+      },
+      {
+        "rows": 8779,
+        "edges": 6160,
+        "changed_vs_stock": 2,
+        "feat_missing": 0
+      }
+    ],
+    "6bba_3fda6b25": [
+      {
+        "rows": 13086,
+        "edges": 8061,
+        "changed_vs_stock": 13,
+        "feat_missing": 0
+      },
+      {
+        "rows": 13578,
+        "edges": 8234,
+        "changed_vs_stock": 15,
+        "feat_missing": 0
+      }
+    ],
+    "6bba_13f19531": [
+      {
+        "rows": 7571,
+        "edges": 5561,
+        "changed_vs_stock": 12,
+        "feat_missing": 0
+      },
+      {
+        "rows": 7717,
+        "edges": 5634,
+        "changed_vs_stock": 12,
+        "feat_missing": 0
+      }
+    ],
+    "6bba_1f58c2f6": [
+      {
+        "rows": 120841,
+        "edges": 30272,
+        "changed_vs_stock": 360,
+        "feat_missing": 0
+      },
+      {
+        "rows": 123822,
+        "edges": 30773,
+        "changed_vs_stock": 327,
+        "feat_missing": 0
+      }
+    ],
+    "6bba_23af9eeb": [
+      {
+        "rows": 5725,
+        "edges": 4055,
+        "changed_vs_stock": 4,
+        "feat_missing": 0
+      },
+      {
+        "rows": 5876,
+        "edges": 4118,
+        "changed_vs_stock": 6,
+        "feat_missing": 0
+      }
+    ],
+    "6bba_2646afc7": [
+      {
+        "rows": 7504,
+        "edges": 5130,
+        "changed_vs_stock": 18,
+        "feat_missing": 0
+      },
+      {
+        "rows": 7638,
+        "edges": 5185,
+        "changed_vs_stock": 20,
+        "feat_missing": 0
+      }
+    ],
+    "6bba_312f0dc3": [
+      {
+        "rows": 19837,
+        "edges": 9241,
+        "changed_vs_stock": 14,
+        "feat_missing": 0
+      },
+      {
+        "rows": 20243,
+        "edges": 9357,
+        "changed_vs_stock": 12,
+        "feat_missing": 0
+      }
+    ],
+    "6bba_3a1849c2": [
+      {
+        "rows": 11721,
+        "edges": 6320,
+        "changed_vs_stock": 16,
+        "feat_missing": 0
+      },
+      {
+        "rows": 12202,
+        "edges": 6456,
+        "changed_vs_stock": 18,
+        "feat_missing": 0
+      }
+    ]
+  },
+  "fallbacks": {},
+  "det": {}
+}

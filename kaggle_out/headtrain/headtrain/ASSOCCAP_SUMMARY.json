@@ -1,0 +1,2482 @@
+[
+  {
+    "stem": "6bba_062c8d37",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 5666 replayed vs 5666 captured edges, 24 differ",
+      "call 1: 5719 replayed vs 5719 captured edges, 24 differ"
+    ],
+    "nodes": 6038,
+    "feat_missing": 0,
+    "rows": 8088,
+    "pos": 898,
+    "neg": 286,
+    "stock_errors": 3
+  },
+  {
+    "stem": "6bba_07e24132",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 26520 replayed vs 26520 captured edges, 24 differ",
+      "call 1: 27105 replayed vs 27105 captured edges, 28 differ"
+    ],
+    "nodes": 28506,
+    "feat_missing": 0,
+    "rows": 103094,
+    "pos": 317,
+    "neg": 1143,
+    "stock_errors": 17
+  },
+  {
+    "stem": "6bba_09961292",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 28483 replayed vs 28483 captured edges, 54 differ",
+      "call 1: 28785 replayed vs 28785 captured edges, 54 differ"
+    ],
+    "nodes": 29833,
+    "feat_missing": 0,
+    "rows": 139371,
+    "pos": 1841,
+    "neg": 15419,
+    "stock_errors": 112
+  },
+  {
+    "stem": "6bba_0e7c0d07",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 21074 replayed vs 21074 captured edges, 100 differ",
+      "call 1: 21307 replayed vs 21307 captured edges, 100 differ"
+    ],
+    "nodes": 22698,
+    "feat_missing": 0,
+    "rows": 86004,
+    "pos": 191,
+    "neg": 830,
+    "stock_errors": 19
+  },
+  {
+    "stem": "6bba_13f19531",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 5561 replayed vs 5561 captured edges, 10 differ",
+      "call 1: 5634 replayed vs 5634 captured edges, 10 differ"
+    ],
+    "nodes": 5904,
+    "feat_missing": 0,
+    "rows": 7717,
+    "pos": 692,
+    "neg": 309,
+    "stock_errors": 12
+  },
+  {
+    "stem": "6bba_1d0d8384",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 16337 replayed vs 16337 captured edges, 32 differ",
+      "call 1: 16717 replayed vs 16717 captured edges, 32 differ"
+    ],
+    "nodes": 17547,
+    "feat_missing": 0,
+    "rows": 53009,
+    "pos": 1318,
+    "neg": 5878,
+    "stock_errors": 104
+  },
+  {
+    "stem": "6bba_1f58c2f6",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 30264 replayed vs 30264 captured edges, 32 differ",
+      "call 1: 30764 replayed vs 30764 captured edges, 30 differ"
+    ],
+    "nodes": 32373,
+    "feat_missing": 0,
+    "rows": 123848,
+    "pos": 282,
+    "neg": 1540,
+    "stock_errors": 53
+  },
+  {
+    "stem": "6bba_20852818",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 9663 replayed vs 9663 captured edges, 8 differ",
+      "call 1: 9810 replayed vs 9810 captured edges, 8 differ"
+    ],
+    "nodes": 10284,
+    "feat_missing": 0,
+    "rows": 27840,
+    "pos": 878,
+    "neg": 1540,
+    "stock_errors": 28
+  },
+  {
+    "stem": "6bba_23af9eeb",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 4055 replayed vs 4055 captured edges, 8 differ",
+      "call 1: 4118 replayed vs 4118 captured edges, 8 differ"
+    ],
+    "nodes": 4304,
+    "feat_missing": 0,
+    "rows": 5876,
+    "pos": 498,
+    "neg": 52,
+    "stock_errors": 2
+  },
+  {
+    "stem": "6bba_2646afc7",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 5130 replayed vs 5130 captured edges, 6 differ",
+      "call 1: 5185 replayed vs 5185 captured edges, 6 differ"
+    ],
+    "nodes": 5411,
+    "feat_missing": 0,
+    "rows": 7638,
+    "pos": 712,
+    "neg": 533,
+    "stock_errors": 14
+  },
+  {
+    "stem": "6bba_2819ca14",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 4808 replayed vs 4808 captured edges, 14 differ",
+      "call 1: 4839 replayed vs 4839 captured edges, 14 differ"
+    ],
+    "nodes": 5101,
+    "feat_missing": 0,
+    "rows": 6423,
+    "pos": 933,
+    "neg": 420,
+    "stock_errors": 19
+  },
+  {
+    "stem": "6bba_312f0dc3",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 9241 replayed vs 9241 captured edges, 66 differ",
+      "call 1: 9356 replayed vs 9356 captured edges, 68 differ"
+    ],
+    "nodes": 9923,
+    "feat_missing": 0,
+    "rows": 20239,
+    "pos": 499,
+    "neg": 262,
+    "stock_errors": 9
+  },
+  {
+    "stem": "6bba_337b1b3a",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 28503 replayed vs 28503 captured edges, 38 differ",
+      "call 1: 28630 replayed vs 28630 captured edges, 38 differ"
+    ],
+    "nodes": 29723,
+    "feat_missing": 0,
+    "rows": 95450,
+    "pos": 1206,
+    "neg": 4922,
+    "stock_errors": 37
+  },
+  {
+    "stem": "6bba_3a1849c2",
+    "gate_ok": true,
+    "gate": [],
+    "nodes": 6728,
+    "feat_missing": 0,
+    "rows": 12209,
+    "pos": 1130,
+    "neg": 801,
+    "stock_errors": 49
+  },
+  {
+    "stem": "6bba_3c5691b6",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 6090 replayed vs 6090 captured edges, 10 differ",
+      "call 1: 6160 replayed vs 6160 captured edges, 10 differ"
+    ],
+    "nodes": 6355,
+    "feat_missing": 0,
+    "rows": 8779,
+    "pos": 744,
+    "neg": 263,
+    "stock_errors": 4
+  },
+  {
+    "stem": "6bba_3fda6b25",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 8060 replayed vs 8060 captured edges, 8 differ",
+      "call 1: 8234 replayed vs 8234 captured edges, 8 differ"
+    ],
+    "nodes": 8587,
+    "feat_missing": 0,
+    "rows": 13583,
+    "pos": 1168,
+    "neg": 705,
+    "stock_errors": 7
+  },
+  {
+    "stem": "6bba_474be664",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 23618 replayed vs 23618 captured edges, 10 differ",
+      "call 1: 24387 replayed vs 24387 captured edges, 12 differ"
+    ],
+    "nodes": 25801,
+    "feat_missing": 0,
+    "rows": 82429,
+    "pos": 253,
+    "neg": 1056,
+    "stock_errors": 42
+  },
+  {
+    "stem": "6bba_4aa14c89",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 6893 replayed vs 6893 captured edges, 10 differ",
+      "call 1: 7006 replayed vs 7006 captured edges, 10 differ"
+    ],
+    "nodes": 7346,
+    "feat_missing": 0,
+    "rows": 14168,
+    "pos": 660,
+    "neg": 766,
+    "stock_errors": 35
+  },
+  {
+    "stem": "6bba_4ffd3da3",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 19429 replayed vs 19429 captured edges, 24 differ",
+      "call 1: 19625 replayed vs 19625 captured edges, 24 differ"
+    ],
+    "nodes": 20436,
+    "feat_missing": 0,
+    "rows": 49923,
+    "pos": 650,
+    "neg": 1974,
+    "stock_errors": 29
+  },
+  {
+    "stem": "6bba_55c70843",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 35400 replayed vs 35400 captured edges, 36 differ",
+      "call 1: 36056 replayed vs 36056 captured edges, 36 differ"
+    ],
+    "nodes": 37891,
+    "feat_missing": 0,
+    "rows": 167849,
+    "pos": 423,
+    "neg": 2941,
+    "stock_errors": 77
+  },
+  {
+    "stem": "6bba_5a4d9360",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 5338 replayed vs 5338 captured edges, 12 differ",
+      "call 1: 5398 replayed vs 5398 captured edges, 12 differ"
+    ],
+    "nodes": 5741,
+    "feat_missing": 0,
+    "rows": 8160,
+    "pos": 709,
+    "neg": 352,
+    "stock_errors": 12
+  },
+  {
+    "stem": "6bba_5c039895",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 7705 replayed vs 7705 captured edges, 10 differ",
+      "call 1: 7792 replayed vs 7792 captured edges, 10 differ"
+    ],
+    "nodes": 8094,
+    "feat_missing": 0,
+    "rows": 13942,
+    "pos": 1138,
+    "neg": 767,
+    "stock_errors": 5
+  },
+  {
+    "stem": "6bba_5dfe9ad1",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 28498 replayed vs 28498 captured edges, 20 differ",
+      "call 1: 28921 replayed vs 28921 captured edges, 22 differ"
+    ],
+    "nodes": 30169,
+    "feat_missing": 0,
+    "rows": 92600,
+    "pos": 1451,
+    "neg": 5249,
+    "stock_errors": 23
+  },
+  {
+    "stem": "6bba_61dd1e0d",
+    "gate_ok": true,
+    "gate": [],
+    "nodes": 9716,
+    "feat_missing": 0,
+    "rows": 18858,
+    "pos": 534,
+    "neg": 165,
+    "stock_errors": 13
+  },
+  {
+    "stem": "6bba_6321a359",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 4478 replayed vs 4478 captured edges, 2 differ",
+      "call 1: 4577 replayed vs 4577 captured edges, 2 differ"
+    ],
+    "nodes": 4806,
+    "feat_missing": 0,
+    "rows": 5876,
+    "pos": 787,
+    "neg": 176,
+    "stock_errors": 10
+  },
+  {
+    "stem": "6bba_67ebd073",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 14708 replayed vs 14708 captured edges, 10 differ",
+      "call 1: 15077 replayed vs 15077 captured edges, 12 differ"
+    ],
+    "nodes": 16050,
+    "feat_missing": 0,
+    "rows": 46303,
+    "pos": 404,
+    "neg": 1189,
+    "stock_errors": 79
+  },
+  {
+    "stem": "6bba_6db0e9b4",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 24145 replayed vs 24145 captured edges, 36 differ",
+      "call 1: 24485 replayed vs 24485 captured edges, 36 differ"
+    ],
+    "nodes": 25640,
+    "feat_missing": 0,
+    "rows": 80973,
+    "pos": 432,
+    "neg": 1722,
+    "stock_errors": 14
+  },
+  {
+    "stem": "6bba_6feeb0b1",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 6716 replayed vs 6716 captured edges, 2 differ",
+      "call 1: 6758 replayed vs 6758 captured edges, 2 differ"
+    ],
+    "nodes": 7054,
+    "feat_missing": 0,
+    "rows": 12132,
+    "pos": 1333,
+    "neg": 1314,
+    "stock_errors": 10
+  },
+  {
+    "stem": "6bba_718b21f9",
+    "gate_ok": true,
+    "gate": [],
+    "nodes": 4122,
+    "feat_missing": 0,
+    "rows": 4567,
+    "pos": 647,
+    "neg": 1,
+    "stock_errors": 0
+  },
+  {
+    "stem": "6bba_767a1e17",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 46447 replayed vs 46447 captured edges, 150 differ",
+      "call 1: 46902 replayed vs 46902 captured edges, 152 differ"
+    ],
+    "nodes": 50136,
+    "feat_missing": 0,
+    "rows": 214836,
+    "pos": 630,
+    "neg": 4662,
+    "stock_errors": 95
+  },
+  {
+    "stem": "6bba_784a78c9",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 12368 replayed vs 12368 captured edges, 8 differ",
+      "call 1: 12509 replayed vs 12509 captured edges, 8 differ"
+    ],
+    "nodes": 12905,
+    "feat_missing": 0,
+    "rows": 26036,
+    "pos": 1737,
+    "neg": 2043,
+    "stock_errors": 8
+  },
+  {
+    "stem": "6bba_789f8168",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 10355 replayed vs 10355 captured edges, 32 differ",
+      "call 1: 10452 replayed vs 10452 captured edges, 32 differ"
+    ],
+    "nodes": 11036,
+    "feat_missing": 0,
+    "rows": 31250,
+    "pos": 679,
+    "neg": 1387,
+    "stock_errors": 15
+  },
+  {
+    "stem": "6bba_7af54fde",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 9826 replayed vs 9826 captured edges, 8 differ",
+      "call 1: 9980 replayed vs 9980 captured edges, 10 differ"
+    ],
+    "nodes": 10412,
+    "feat_missing": 0,
+    "rows": 21777,
+    "pos": 1060,
+    "neg": 1692,
+    "stock_errors": 63
+  },
+  {
+    "stem": "6bba_7d3058ae",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 7266 replayed vs 7266 captured edges, 6 differ",
+      "call 1: 7311 replayed vs 7311 captured edges, 6 differ"
+    ],
+    "nodes": 7546,
+    "feat_missing": 0,
+    "rows": 11596,
+    "pos": 1170,
+    "neg": 440,
+    "stock_errors": 7
+  },
+  {
+    "stem": "6bba_80d12824",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 8185 replayed vs 8185 captured edges, 22 differ",
+      "call 1: 8373 replayed vs 8373 captured edges, 22 differ"
+    ],
+    "nodes": 8861,
+    "feat_missing": 0,
+    "rows": 19680,
+    "pos": 641,
+    "neg": 733,
+    "stock_errors": 14
+  },
+  {
+    "stem": "6bba_87289e13",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 13602 replayed vs 13602 captured edges, 36 differ",
+      "call 1: 13692 replayed vs 13692 captured edges, 38 differ"
+    ],
+    "nodes": 14425,
+    "feat_missing": 0,
+    "rows": 45064,
+    "pos": 691,
+    "neg": 1631,
+    "stock_errors": 37
+  },
+  {
+    "stem": "6bba_907271db",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 6633 replayed vs 6633 captured edges, 12 differ",
+      "call 1: 6705 replayed vs 6705 captured edges, 14 differ"
+    ],
+    "nodes": 7028,
+    "feat_missing": 0,
+    "rows": 11469,
+    "pos": 913,
+    "neg": 565,
+    "stock_errors": 5
+  },
+  {
+    "stem": "6bba_96833384",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 4658 replayed vs 4658 captured edges, 10 differ",
+      "call 1: 4713 replayed vs 4713 captured edges, 10 differ"
+    ],
+    "nodes": 4925,
+    "feat_missing": 0,
+    "rows": 5845,
+    "pos": 714,
+    "neg": 130,
+    "stock_errors": 6
+  },
+  {
+    "stem": "6bba_971fa5e0",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 4828 replayed vs 4828 captured edges, 10 differ",
+      "call 1: 4889 replayed vs 4889 captured edges, 10 differ"
+    ],
+    "nodes": 5144,
+    "feat_missing": 0,
+    "rows": 6772,
+    "pos": 755,
+    "neg": 462,
+    "stock_errors": 10
+  },
+  {
+    "stem": "6bba_9e23430b",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 7138 replayed vs 7138 captured edges, 2 differ",
+      "call 1: 7281 replayed vs 7281 captured edges, 2 differ"
+    ],
+    "nodes": 7634,
+    "feat_missing": 0,
+    "rows": 15270,
+    "pos": 870,
+    "neg": 229,
+    "stock_errors": 25
+  },
+  {
+    "stem": "6bba_a90a0b9c",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 28034 replayed vs 28034 captured edges, 58 differ",
+      "call 1: 28772 replayed vs 28772 captured edges, 58 differ"
+    ],
+    "nodes": 30201,
+    "feat_missing": 0,
+    "rows": 109895,
+    "pos": 962,
+    "neg": 5638,
+    "stock_errors": 206
+  },
+  {
+    "stem": "6bba_acd782a8",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 19128 replayed vs 19128 captured edges, 48 differ",
+      "call 1: 19366 replayed vs 19366 captured edges, 46 differ"
+    ],
+    "nodes": 20313,
+    "feat_missing": 0,
+    "rows": 58987,
+    "pos": 325,
+    "neg": 1568,
+    "stock_errors": 33
+  },
+  {
+    "stem": "6bba_aeee7805",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 4888 replayed vs 4888 captured edges, 4 differ",
+      "call 1: 4921 replayed vs 4921 captured edges, 4 differ"
+    ],
+    "nodes": 5088,
+    "feat_missing": 0,
+    "rows": 6040,
+    "pos": 763,
+    "neg": 173,
+    "stock_errors": 6
+  },
+  {
+    "stem": "6bba_afb141ff",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 5392 replayed vs 5392 captured edges, 14 differ",
+      "call 1: 5484 replayed vs 5484 captured edges, 14 differ"
+    ],
+    "nodes": 5846,
+    "feat_missing": 0,
+    "rows": 9882,
+    "pos": 614,
+    "neg": 591,
+    "stock_errors": 30
+  },
+  {
+    "stem": "6bba_b204cac7",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 5336 replayed vs 5336 captured edges, 10 differ",
+      "call 1: 5392 replayed vs 5392 captured edges, 10 differ"
+    ],
+    "nodes": 5574,
+    "feat_missing": 0,
+    "rows": 7001,
+    "pos": 802,
+    "neg": 371,
+    "stock_errors": 10
+  },
+  {
+    "stem": "6bba_b693381b",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 5905 replayed vs 5905 captured edges, 34 differ",
+      "call 1: 5962 replayed vs 5962 captured edges, 34 differ"
+    ],
+    "nodes": 6308,
+    "feat_missing": 0,
+    "rows": 8966,
+    "pos": 929,
+    "neg": 389,
+    "stock_errors": 21
+  },
+  {
+    "stem": "6bba_bbb708ca",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 6373 replayed vs 6373 captured edges, 6 differ",
+      "call 1: 6456 replayed vs 6456 captured edges, 6 differ"
+    ],
+    "nodes": 6841,
+    "feat_missing": 0,
+    "rows": 10363,
+    "pos": 853,
+    "neg": 489,
+    "stock_errors": 7
+  },
+  {
+    "stem": "6bba_c328f2fd",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 29391 replayed vs 29391 captured edges, 34 differ",
+      "call 1: 29825 replayed vs 29825 captured edges, 34 differ"
+    ],
+    "nodes": 30967,
+    "feat_missing": 0,
+    "rows": 111541,
+    "pos": 456,
+    "neg": 2309,
+    "stock_errors": 37
+  },
+  {
+    "stem": "6bba_cdcfe533",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 27529 replayed vs 27529 captured edges, 64 differ",
+      "call 1: 27717 replayed vs 27717 captured edges, 64 differ"
+    ],
+    "nodes": 28893,
+    "feat_missing": 0,
+    "rows": 89421,
+    "pos": 1348,
+    "neg": 5531,
+    "stock_errors": 12
+  },
+  {
+    "stem": "6bba_cff5865f",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 45531 replayed vs 45531 captured edges, 64 differ",
+      "call 1: 45835 replayed vs 45835 captured edges, 64 differ"
+    ],
+    "nodes": 47508,
+    "feat_missing": 0,
+    "rows": 165959,
+    "pos": 1487,
+    "neg": 7950,
+    "stock_errors": 40
+  },
+  {
+    "stem": "6bba_d1acb6ff",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 15636 replayed vs 15636 captured edges, 54 differ",
+      "call 1: 15777 replayed vs 15777 captured edges, 60 differ"
+    ],
+    "nodes": 16634,
+    "feat_missing": 0,
+    "rows": 44536,
+    "pos": 619,
+    "neg": 1729,
+    "stock_errors": 31
+  },
+  {
+    "stem": "6bba_d3da753b",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 15420 replayed vs 15420 captured edges, 56 differ",
+      "call 1: 15548 replayed vs 15548 captured edges, 58 differ"
+    ],
+    "nodes": 16292,
+    "feat_missing": 0,
+    "rows": 45033,
+    "pos": 842,
+    "neg": 2764,
+    "stock_errors": 33
+  },
+  {
+    "stem": "6bba_d6ecebbb",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 5839 replayed vs 5839 captured edges, 6 differ",
+      "call 1: 5912 replayed vs 5912 captured edges, 6 differ"
+    ],
+    "nodes": 6208,
+    "feat_missing": 0,
+    "rows": 8923,
+    "pos": 850,
+    "neg": 438,
+    "stock_errors": 11
+  },
+  {
+    "stem": "6bba_debd7bfa",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 11370 replayed vs 11370 captured edges, 24 differ",
+      "call 1: 11476 replayed vs 11476 captured edges, 24 differ"
+    ],
+    "nodes": 12145,
+    "feat_missing": 0,
+    "rows": 31286,
+    "pos": 728,
+    "neg": 1385,
+    "stock_errors": 16
+  },
+  {
+    "stem": "6bba_e16ffc58",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 5807 replayed vs 5807 captured edges, 10 differ",
+      "call 1: 5828 replayed vs 5828 captured edges, 10 differ"
+    ],
+    "nodes": 6022,
+    "feat_missing": 0,
+    "rows": 8185,
+    "pos": 935,
+    "neg": 441,
+    "stock_errors": 19
+  },
+  {
+    "stem": "6bba_ebdf3b34",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 56929 replayed vs 56929 captured edges, 60 differ",
+      "call 1: 57486 replayed vs 57486 captured edges, 58 differ"
+    ],
+    "nodes": 59945,
+    "feat_missing": 0,
+    "rows": 274880,
+    "pos": 776,
+    "neg": 5874,
+    "stock_errors": 54
+  },
+  {
+    "stem": "6bba_ed9377fd",
+    "gate_ok": true,
+    "gate": [],
+    "nodes": 4416,
+    "feat_missing": 0,
+    "rows": 5914,
+    "pos": 499,
+    "neg": 254,
+    "stock_errors": 3
+  },
+  {
+    "stem": "6bba_eebc57a5",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 8356 replayed vs 8356 captured edges, 16 differ",
+      "call 1: 8440 replayed vs 8440 captured edges, 16 differ"
+    ],
+    "nodes": 8855,
+    "feat_missing": 0,
+    "rows": 16078,
+    "pos": 967,
+    "neg": 1466,
+    "stock_errors": 98
+  },
+  {
+    "stem": "6bba_f17befbc",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 24542 replayed vs 24542 captured edges, 76 differ",
+      "call 1: 24923 replayed vs 24923 captured edges, 78 differ"
+    ],
+    "nodes": 26591,
+    "feat_missing": 0,
+    "rows": 107687,
+    "pos": 986,
+    "neg": 6685,
+    "stock_errors": 105
+  },
+  {
+    "stem": "6bba_f20478e9",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 5033 replayed vs 5033 captured edges, 10 differ",
+      "call 1: 5090 replayed vs 5090 captured edges, 10 differ"
+    ],
+    "nodes": 5435,
+    "feat_missing": 0,
+    "rows": 6865,
+    "pos": 949,
+    "neg": 344,
+    "stock_errors": 21
+  },
+  {
+    "stem": "6bba_f8ffd5e7",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 30157 replayed vs 30157 captured edges, 12 differ",
+      "call 1: 30489 replayed vs 30489 captured edges, 12 differ"
+    ],
+    "nodes": 32075,
+    "feat_missing": 0,
+    "rows": 109570,
+    "pos": 362,
+    "neg": 1633,
+    "stock_errors": 21
+  },
+  {
+    "stem": "6bba_fc516dc6",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 6776 replayed vs 6776 captured edges, 10 differ",
+      "call 1: 6852 replayed vs 6852 captured edges, 10 differ"
+    ],
+    "nodes": 7281,
+    "feat_missing": 0,
+    "rows": 13044,
+    "pos": 744,
+    "neg": 613,
+    "stock_errors": 28
+  },
+  {
+    "stem": "6bba_fc83837d",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 11038 replayed vs 11038 captured edges, 2 differ",
+      "call 1: 11433 replayed vs 11433 captured edges, 2 differ"
+    ],
+    "nodes": 12218,
+    "feat_missing": 0,
+    "rows": 30953,
+    "pos": 844,
+    "neg": 1980,
+    "stock_errors": 87
+  },
+  {
+    "stem": "44b6_0c582fdc",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 25994 replayed vs 25994 captured edges, 40 differ",
+      "call 1: 26382 replayed vs 26382 captured edges, 42 differ"
+    ],
+    "nodes": 27705,
+    "feat_missing": 0,
+    "rows": 103359,
+    "pos": 70,
+    "neg": 414,
+    "stock_errors": 5
+  },
+  {
+    "stem": "44b6_0db75fae",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 16983 replayed vs 16983 captured edges, 16 differ",
+      "call 1: 17179 replayed vs 17179 captured edges, 16 differ"
+    ],
+    "nodes": 18027,
+    "feat_missing": 0,
+    "rows": 69373,
+    "pos": 149,
+    "neg": 896,
+    "stock_errors": 1
+  },
+  {
+    "stem": "44b6_12dfb391",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 42543 replayed vs 42543 captured edges, 42 differ",
+      "call 1: 42709 replayed vs 42709 captured edges, 42 differ"
+    ],
+    "nodes": 44943,
+    "feat_missing": 0,
+    "rows": 167760,
+    "pos": 760,
+    "neg": 4368,
+    "stock_errors": 46
+  },
+  {
+    "stem": "44b6_144b256d",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 27187 replayed vs 27187 captured edges, 8 differ",
+      "call 1: 27654 replayed vs 27654 captured edges, 8 differ"
+    ],
+    "nodes": 29637,
+    "feat_missing": 0,
+    "rows": 82524,
+    "pos": 119,
+    "neg": 542,
+    "stock_errors": 4
+  },
+  {
+    "stem": "44b6_1574802b",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 18596 replayed vs 18596 captured edges, 8 differ",
+      "call 1: 18857 replayed vs 18857 captured edges, 8 differ"
+    ],
+    "nodes": 19714,
+    "feat_missing": 0,
+    "rows": 71097,
+    "pos": 149,
+    "neg": 590,
+    "stock_errors": 9
+  },
+  {
+    "stem": "44b6_18ced818",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 68852 replayed vs 68852 captured edges, 82 differ",
+      "call 1: 70042 replayed vs 70042 captured edges, 90 differ"
+    ],
+    "nodes": 74037,
+    "feat_missing": 0,
+    "rows": 365391,
+    "pos": 99,
+    "neg": 934,
+    "stock_errors": 15
+  },
+  {
+    "stem": "44b6_1d530831",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 34149 replayed vs 34149 captured edges, 52 differ",
+      "call 1: 34487 replayed vs 34487 captured edges, 52 differ"
+    ],
+    "nodes": 36477,
+    "feat_missing": 0,
+    "rows": 148137,
+    "pos": 261,
+    "neg": 1938,
+    "stock_errors": 33
+  },
+  {
+    "stem": "44b6_24264f12",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 25795 replayed vs 25795 captured edges, 34 differ",
+      "call 1: 25993 replayed vs 25993 captured edges, 34 differ"
+    ],
+    "nodes": 27189,
+    "feat_missing": 0,
+    "rows": 112132,
+    "pos": 218,
+    "neg": 1513,
+    "stock_errors": 12
+  },
+  {
+    "stem": "44b6_267148e4",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 21059 replayed vs 21059 captured edges, 34 differ",
+      "call 1: 21342 replayed vs 21342 captured edges, 32 differ"
+    ],
+    "nodes": 22577,
+    "feat_missing": 0,
+    "rows": 93223,
+    "pos": 268,
+    "neg": 2234,
+    "stock_errors": 38
+  },
+  {
+    "stem": "44b6_2a2eff9f",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 36692 replayed vs 36692 captured edges, 30 differ",
+      "call 1: 37322 replayed vs 37322 captured edges, 28 differ"
+    ],
+    "nodes": 39662,
+    "feat_missing": 0,
+    "rows": 145834,
+    "pos": 208,
+    "neg": 1514,
+    "stock_errors": 20
+  },
+  {
+    "stem": "44b6_2f31fc2f",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 17696 replayed vs 17696 captured edges, 30 differ",
+      "call 1: 18215 replayed vs 18215 captured edges, 30 differ"
+    ],
+    "nodes": 19713,
+    "feat_missing": 0,
+    "rows": 64366,
+    "pos": 83,
+    "neg": 449,
+    "stock_errors": 33
+  },
+  {
+    "stem": "44b6_33b596bf",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 22859 replayed vs 22859 captured edges, 52 differ",
+      "call 1: 22965 replayed vs 22965 captured edges, 50 differ"
+    ],
+    "nodes": 24220,
+    "feat_missing": 0,
+    "rows": 96094,
+    "pos": 47,
+    "neg": 257,
+    "stock_errors": 2
+  },
+  {
+    "stem": "44b6_341df25f",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 8181 replayed vs 8181 captured edges, 2 differ",
+      "call 1: 8245 replayed vs 8245 captured edges, 2 differ"
+    ],
+    "nodes": 8552,
+    "feat_missing": 0,
+    "rows": 18442,
+    "pos": 209,
+    "neg": 382,
+    "stock_errors": 0
+  },
+  {
+    "stem": "44b6_3a861e03",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 35232 replayed vs 35232 captured edges, 40 differ",
+      "call 1: 35306 replayed vs 35306 captured edges, 40 differ"
+    ],
+    "nodes": 36773,
+    "feat_missing": 0,
+    "rows": 128862,
+    "pos": 913,
+    "neg": 4751,
+    "stock_errors": 37
+  },
+  {
+    "stem": "44b6_3bb3690f",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 15366 replayed vs 15366 captured edges, 16 differ",
+      "call 1: 15467 replayed vs 15467 captured edges, 16 differ"
+    ],
+    "nodes": 16347,
+    "feat_missing": 0,
+    "rows": 54061,
+    "pos": 394,
+    "neg": 2005,
+    "stock_errors": 38
+  },
+  {
+    "stem": "44b6_40c45f5a",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 27501 replayed vs 27501 captured edges, 42 differ",
+      "call 1: 28048 replayed vs 28048 captured edges, 42 differ"
+    ],
+    "nodes": 29663,
+    "feat_missing": 0,
+    "rows": 112998,
+    "pos": 198,
+    "neg": 1460,
+    "stock_errors": 10
+  },
+  {
+    "stem": "44b6_415c0a3a",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 31936 replayed vs 31936 captured edges, 18 differ",
+      "call 1: 32298 replayed vs 32298 captured edges, 18 differ"
+    ],
+    "nodes": 34251,
+    "feat_missing": 0,
+    "rows": 111580,
+    "pos": 321,
+    "neg": 1296,
+    "stock_errors": 13
+  },
+  {
+    "stem": "44b6_53f95252",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 29271 replayed vs 29271 captured edges, 24 differ",
+      "call 1: 29750 replayed vs 29750 captured edges, 24 differ"
+    ],
+    "nodes": 31092,
+    "feat_missing": 0,
+    "rows": 88412,
+    "pos": 68,
+    "neg": 289,
+    "stock_errors": 2
+  },
+  {
+    "stem": "44b6_551a5dba",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 29552 replayed vs 29552 captured edges, 12 differ",
+      "call 1: 29887 replayed vs 29887 captured edges, 12 differ"
+    ],
+    "nodes": 31950,
+    "feat_missing": 0,
+    "rows": 116630,
+    "pos": 218,
+    "neg": 1854,
+    "stock_errors": 29
+  },
+  {
+    "stem": "44b6_5740d24b",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 10730 replayed vs 10730 captured edges, 6 differ",
+      "call 1: 10873 replayed vs 10873 captured edges, 6 differ"
+    ],
+    "nodes": 11571,
+    "feat_missing": 0,
+    "rows": 28937,
+    "pos": 170,
+    "neg": 624,
+    "stock_errors": 1
+  },
+  {
+    "stem": "44b6_587a1e22",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 18245 replayed vs 18245 captured edges, 20 differ",
+      "call 1: 18351 replayed vs 18351 captured edges, 20 differ"
+    ],
+    "nodes": 19050,
+    "feat_missing": 0,
+    "rows": 67486,
+    "pos": 368,
+    "neg": 2163,
+    "stock_errors": 10
+  },
+  {
+    "stem": "44b6_5f15d135",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 20497 replayed vs 20497 captured edges, 36 differ",
+      "call 1: 20845 replayed vs 20845 captured edges, 36 differ"
+    ],
+    "nodes": 22300,
+    "feat_missing": 0,
+    "rows": 72848,
+    "pos": 263,
+    "neg": 1493,
+    "stock_errors": 20
+  },
+  {
+    "stem": "44b6_668e0cc7",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 32364 replayed vs 32364 captured edges, 32 differ",
+      "call 1: 32517 replayed vs 32517 captured edges, 32 differ"
+    ],
+    "nodes": 34003,
+    "feat_missing": 0,
+    "rows": 129661,
+    "pos": 624,
+    "neg": 4219,
+    "stock_errors": 23
+  },
+  {
+    "stem": "44b6_66f9292d",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 19836 replayed vs 19836 captured edges, 8 differ",
+      "call 1: 20548 replayed vs 20548 captured edges, 8 differ"
+    ],
+    "nodes": 22000,
+    "feat_missing": 0,
+    "rows": 53191,
+    "pos": 196,
+    "neg": 770,
+    "stock_errors": 1
+  },
+  {
+    "stem": "44b6_706092f0",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 27936 replayed vs 27936 captured edges, 14 differ",
+      "call 1: 28109 replayed vs 28109 captured edges, 14 differ"
+    ],
+    "nodes": 30082,
+    "feat_missing": 0,
+    "rows": 85768,
+    "pos": 112,
+    "neg": 579,
+    "stock_errors": 12
+  },
+  {
+    "stem": "44b6_71a4179f",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 29946 replayed vs 29946 captured edges, 20 differ",
+      "call 1: 30211 replayed vs 30211 captured edges, 18 differ"
+    ],
+    "nodes": 32201,
+    "feat_missing": 0,
+    "rows": 92225,
+    "pos": 119,
+    "neg": 518,
+    "stock_errors": 25
+  },
+  {
+    "stem": "44b6_74d0c52e",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 8219 replayed vs 8219 captured edges, 12 differ",
+      "call 1: 8277 replayed vs 8277 captured edges, 12 differ"
+    ],
+    "nodes": 8810,
+    "feat_missing": 0,
+    "rows": 18050,
+    "pos": 138,
+    "neg": 446,
+    "stock_errors": 6
+  },
+  {
+    "stem": "44b6_7a302da0",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 41207 replayed vs 41207 captured edges, 40 differ",
+      "call 1: 41868 replayed vs 41868 captured edges, 44 differ"
+    ],
+    "nodes": 44485,
+    "feat_missing": 0,
+    "rows": 163755,
+    "pos": 503,
+    "neg": 3583,
+    "stock_errors": 28
+  },
+  {
+    "stem": "44b6_7e557709",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 42830 replayed vs 42830 captured edges, 30 differ",
+      "call 1: 43001 replayed vs 43001 captured edges, 30 differ"
+    ],
+    "nodes": 44801,
+    "feat_missing": 0,
+    "rows": 169993,
+    "pos": 552,
+    "neg": 3013,
+    "stock_errors": 17
+  },
+  {
+    "stem": "44b6_808952d6",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 14451 replayed vs 14451 captured edges, 20 differ",
+      "call 1: 14588 replayed vs 14588 captured edges, 20 differ"
+    ],
+    "nodes": 15171,
+    "feat_missing": 0,
+    "rows": 35963,
+    "pos": 179,
+    "neg": 51,
+    "stock_errors": 0
+  },
+  {
+    "stem": "44b6_81c256f0",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 10912 replayed vs 10912 captured edges, 18 differ",
+      "call 1: 10950 replayed vs 10950 captured edges, 18 differ"
+    ],
+    "nodes": 11298,
+    "feat_missing": 0,
+    "rows": 24808,
+    "pos": 197,
+    "neg": 151,
+    "stock_errors": 0
+  },
+  {
+    "stem": "44b6_87bba6c4",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 27326 replayed vs 27326 captured edges, 44 differ",
+      "call 1: 27795 replayed vs 27795 captured edges, 44 differ"
+    ],
+    "nodes": 29581,
+    "feat_missing": 0,
+    "rows": 115333,
+    "pos": 129,
+    "neg": 943,
+    "stock_errors": 55
+  },
+  {
+    "stem": "44b6_8cc6506c",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 17790 replayed vs 17790 captured edges, 16 differ",
+      "call 1: 17927 replayed vs 17927 captured edges, 16 differ"
+    ],
+    "nodes": 19027,
+    "feat_missing": 0,
+    "rows": 68169,
+    "pos": 394,
+    "neg": 2337,
+    "stock_errors": 21
+  },
+  {
+    "stem": "44b6_8f5ab931",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 26143 replayed vs 26143 captured edges, 14 differ",
+      "call 1: 26446 replayed vs 26446 captured edges, 14 differ"
+    ],
+    "nodes": 27779,
+    "feat_missing": 0,
+    "rows": 114090,
+    "pos": 579,
+    "neg": 4276,
+    "stock_errors": 57
+  },
+  {
+    "stem": "44b6_8f9ecab4",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 38737 replayed vs 38737 captured edges, 20 differ",
+      "call 1: 39001 replayed vs 39001 captured edges, 20 differ"
+    ],
+    "nodes": 41544,
+    "feat_missing": 0,
+    "rows": 149373,
+    "pos": 368,
+    "neg": 3236,
+    "stock_errors": 11
+  },
+  {
+    "stem": "44b6_90724892",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 22253 replayed vs 22253 captured edges, 58 differ",
+      "call 1: 22341 replayed vs 22341 captured edges, 58 differ"
+    ],
+    "nodes": 23512,
+    "feat_missing": 0,
+    "rows": 94042,
+    "pos": 101,
+    "neg": 784,
+    "stock_errors": 14
+  },
+  {
+    "stem": "44b6_949adeb1",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 36308 replayed vs 36308 captured edges, 48 differ",
+      "call 1: 36986 replayed vs 36986 captured edges, 54 differ"
+    ],
+    "nodes": 39072,
+    "feat_missing": 0,
+    "rows": 166177,
+    "pos": 370,
+    "neg": 3027,
+    "stock_errors": 38
+  },
+  {
+    "stem": "44b6_95029e92",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 4713 replayed vs 4713 captured edges, 4 differ",
+      "call 1: 4723 replayed vs 4723 captured edges, 4 differ"
+    ],
+    "nodes": 4862,
+    "feat_missing": 0,
+    "rows": 6203,
+    "pos": 198,
+    "neg": 82,
+    "stock_errors": 0
+  },
+  {
+    "stem": "44b6_97725144",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 31895 replayed vs 31895 captured edges, 52 differ",
+      "call 1: 32371 replayed vs 32371 captured edges, 52 differ"
+    ],
+    "nodes": 33851,
+    "feat_missing": 0,
+    "rows": 84868,
+    "pos": 216,
+    "neg": 662,
+    "stock_errors": 5
+  },
+  {
+    "stem": "44b6_996155de",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 8648 replayed vs 8648 captured edges, 24 differ",
+      "call 1: 8839 replayed vs 8839 captured edges, 26 differ"
+    ],
+    "nodes": 9221,
+    "feat_missing": 0,
+    "rows": 14912,
+    "pos": 369,
+    "neg": 403,
+    "stock_errors": 2
+  },
+  {
+    "stem": "44b6_9be80b04",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 24514 replayed vs 24514 captured edges, 4 differ",
+      "call 1: 24713 replayed vs 24713 captured edges, 4 differ"
+    ],
+    "nodes": 26420,
+    "feat_missing": 0,
+    "rows": 83361,
+    "pos": 215,
+    "neg": 1640,
+    "stock_errors": 9
+  },
+  {
+    "stem": "44b6_9bfa6a0a",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 37509 replayed vs 37509 captured edges, 30 differ",
+      "call 1: 37696 replayed vs 37696 captured edges, 30 differ"
+    ],
+    "nodes": 39878,
+    "feat_missing": 0,
+    "rows": 139679,
+    "pos": 259,
+    "neg": 1643,
+    "stock_errors": 35
+  },
+  {
+    "stem": "44b6_a21120c2",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 21256 replayed vs 21256 captured edges, 20 differ",
+      "call 1: 21317 replayed vs 21317 captured edges, 20 differ"
+    ],
+    "nodes": 22162,
+    "feat_missing": 0,
+    "rows": 84294,
+    "pos": 286,
+    "neg": 2045,
+    "stock_errors": 16
+  },
+  {
+    "stem": "44b6_a2bb48bb",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 42120 replayed vs 42120 captured edges, 22 differ",
+      "call 1: 43407 replayed vs 43407 captured edges, 20 differ"
+    ],
+    "nodes": 46380,
+    "feat_missing": 0,
+    "rows": 178550,
+    "pos": 401,
+    "neg": 3031,
+    "stock_errors": 54
+  },
+  {
+    "stem": "44b6_aaf8b0ea",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 13451 replayed vs 13451 captured edges, 18 differ",
+      "call 1: 13943 replayed vs 13943 captured edges, 20 differ"
+    ],
+    "nodes": 14710,
+    "feat_missing": 0,
+    "rows": 31465,
+    "pos": 202,
+    "neg": 283,
+    "stock_errors": 4
+  },
+  {
+    "stem": "44b6_abf82518",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 24598 replayed vs 24598 captured edges, 24 differ",
+      "call 1: 25096 replayed vs 25096 captured edges, 24 differ"
+    ],
+    "nodes": 26258,
+    "feat_missing": 0,
+    "rows": 98831,
+    "pos": 94,
+    "neg": 321,
+    "stock_errors": 0
+  },
+  {
+    "stem": "44b6_b2c44266",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 35521 replayed vs 35521 captured edges, 48 differ",
+      "call 1: 35856 replayed vs 35856 captured edges, 48 differ"
+    ],
+    "nodes": 37899,
+    "feat_missing": 0,
+    "rows": 120302,
+    "pos": 161,
+    "neg": 486,
+    "stock_errors": 10
+  },
+  {
+    "stem": "44b6_c15fded2",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 18719 replayed vs 18719 captured edges, 24 differ",
+      "call 1: 18762 replayed vs 18762 captured edges, 26 differ"
+    ],
+    "nodes": 19731,
+    "feat_missing": 0,
+    "rows": 70591,
+    "pos": 98,
+    "neg": 933,
+    "stock_errors": 8
+  },
+  {
+    "stem": "44b6_c50204e0",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 34480 replayed vs 34480 captured edges, 32 differ",
+      "call 1: 35543 replayed vs 35543 captured edges, 32 differ"
+    ],
+    "nodes": 37831,
+    "feat_missing": 0,
+    "rows": 141410,
+    "pos": 309,
+    "neg": 2604,
+    "stock_errors": 49
+  },
+  {
+    "stem": "44b6_c771cb04",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 27685 replayed vs 27685 captured edges, 20 differ",
+      "call 1: 28071 replayed vs 28071 captured edges, 20 differ"
+    ],
+    "nodes": 30140,
+    "feat_missing": 0,
+    "rows": 111870,
+    "pos": 213,
+    "neg": 2000,
+    "stock_errors": 48
+  },
+  {
+    "stem": "44b6_c8e2a523",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 27642 replayed vs 27642 captured edges, 24 differ",
+      "call 1: 27737 replayed vs 27737 captured edges, 24 differ"
+    ],
+    "nodes": 28834,
+    "feat_missing": 0,
+    "rows": 108140,
+    "pos": 162,
+    "neg": 1065,
+    "stock_errors": 9
+  },
+  {
+    "stem": "44b6_c96cfa10",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 35917 replayed vs 35917 captured edges, 24 differ",
+      "call 1: 36217 replayed vs 36217 captured edges, 24 differ"
+    ],
+    "nodes": 38159,
+    "feat_missing": 0,
+    "rows": 158095,
+    "pos": 602,
+    "neg": 4381,
+    "stock_errors": 19
+  },
+  {
+    "stem": "44b6_cf2536e8",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 20355 replayed vs 20355 captured edges, 10 differ",
+      "call 1: 20701 replayed vs 20701 captured edges, 10 differ"
+    ],
+    "nodes": 22294,
+    "feat_missing": 0,
+    "rows": 55349,
+    "pos": 75,
+    "neg": 311,
+    "stock_errors": 7
+  },
+  {
+    "stem": "44b6_cf8fed6b",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 39775 replayed vs 39775 captured edges, 60 differ",
+      "call 1: 40188 replayed vs 40188 captured edges, 62 differ"
+    ],
+    "nodes": 42022,
+    "feat_missing": 0,
+    "rows": 160195,
+    "pos": 186,
+    "neg": 1095,
+    "stock_errors": 12
+  },
+  {
+    "stem": "44b6_d29c9ab2",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 35464 replayed vs 35464 captured edges, 38 differ",
+      "call 1: 35507 replayed vs 35507 captured edges, 38 differ"
+    ],
+    "nodes": 36569,
+    "feat_missing": 0,
+    "rows": 128536,
+    "pos": 1318,
+    "neg": 7589,
+    "stock_errors": 56
+  },
+  {
+    "stem": "44b6_d2f34f90",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 14347 replayed vs 14347 captured edges, 22 differ",
+      "call 1: 14517 replayed vs 14517 captured edges, 22 differ"
+    ],
+    "nodes": 15495,
+    "feat_missing": 0,
+    "rows": 50051,
+    "pos": 274,
+    "neg": 1502,
+    "stock_errors": 6
+  },
+  {
+    "stem": "44b6_d5e7d891",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 40397 replayed vs 40397 captured edges, 20 differ",
+      "call 1: 41133 replayed vs 41133 captured edges, 20 differ"
+    ],
+    "nodes": 43342,
+    "feat_missing": 0,
+    "rows": 190636,
+    "pos": 868,
+    "neg": 7035,
+    "stock_errors": 97
+  },
+  {
+    "stem": "44b6_d754aa59",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 5415 replayed vs 5415 captured edges, 4 differ",
+      "call 1: 5455 replayed vs 5455 captured edges, 4 differ"
+    ],
+    "nodes": 5752,
+    "feat_missing": 0,
+    "rows": 8596,
+    "pos": 69,
+    "neg": 63,
+    "stock_errors": 3
+  },
+  {
+    "stem": "44b6_d78e09d9",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 22494 replayed vs 22494 captured edges, 20 differ",
+      "call 1: 22711 replayed vs 22711 captured edges, 20 differ"
+    ],
+    "nodes": 23744,
+    "feat_missing": 0,
+    "rows": 95046,
+    "pos": 435,
+    "neg": 3248,
+    "stock_errors": 32
+  },
+  {
+    "stem": "44b6_db3c847b",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 14739 replayed vs 14739 captured edges, 14 differ",
+      "call 1: 14923 replayed vs 14923 captured edges, 14 differ"
+    ],
+    "nodes": 15665,
+    "feat_missing": 0,
+    "rows": 49935,
+    "pos": 162,
+    "neg": 557,
+    "stock_errors": 7
+  },
+  {
+    "stem": "44b6_ddf577ad",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 35998 replayed vs 35998 captured edges, 28 differ",
+      "call 1: 36273 replayed vs 36273 captured edges, 28 differ"
+    ],
+    "nodes": 38278,
+    "feat_missing": 0,
+    "rows": 154733,
+    "pos": 638,
+    "neg": 5465,
+    "stock_errors": 56
+  },
+  {
+    "stem": "44b6_deabac95",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 15071 replayed vs 15071 captured edges, 30 differ",
+      "call 1: 15173 replayed vs 15173 captured edges, 30 differ"
+    ],
+    "nodes": 15811,
+    "feat_missing": 0,
+    "rows": 49852,
+    "pos": 122,
+    "neg": 562,
+    "stock_errors": 7
+  },
+  {
+    "stem": "44b6_e28840c6",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 25911 replayed vs 25911 captured edges, 2 differ",
+      "call 1: 26021 replayed vs 26021 captured edges, 2 differ"
+    ],
+    "nodes": 27983,
+    "feat_missing": 0,
+    "rows": 86499,
+    "pos": 293,
+    "neg": 2141,
+    "stock_errors": 20
+  },
+  {
+    "stem": "44b6_e29f0176",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 12822 replayed vs 12822 captured edges, 36 differ",
+      "call 1: 12987 replayed vs 12987 captured edges, 36 differ"
+    ],
+    "nodes": 13761,
+    "feat_missing": 0,
+    "rows": 42537,
+    "pos": 46,
+    "neg": 339,
+    "stock_errors": 7
+  },
+  {
+    "stem": "44b6_e31261b4",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 63836 replayed vs 63836 captured edges, 50 differ",
+      "call 1: 64531 replayed vs 64531 captured edges, 48 differ"
+    ],
+    "nodes": 67708,
+    "feat_missing": 0,
+    "rows": 316548,
+    "pos": 110,
+    "neg": 890,
+    "stock_errors": 8
+  },
+  {
+    "stem": "44b6_e35b117d",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 17913 replayed vs 17913 captured edges, 24 differ",
+      "call 1: 18376 replayed vs 18376 captured edges, 24 differ"
+    ],
+    "nodes": 19786,
+    "feat_missing": 0,
+    "rows": 59470,
+    "pos": 242,
+    "neg": 1165,
+    "stock_errors": 16
+  },
+  {
+    "stem": "44b6_e57ff5c6",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 15984 replayed vs 15984 captured edges, 38 differ",
+      "call 1: 16334 replayed vs 16334 captured edges, 38 differ"
+    ],
+    "nodes": 17638,
+    "feat_missing": 0,
+    "rows": 52916,
+    "pos": 171,
+    "neg": 882,
+    "stock_errors": 23
+  },
+  {
+    "stem": "44b6_eb2880fc",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 34676 replayed vs 34676 captured edges, 14 differ",
+      "call 1: 35110 replayed vs 35110 captured edges, 14 differ"
+    ],
+    "nodes": 36996,
+    "feat_missing": 0,
+    "rows": 136334,
+    "pos": 377,
+    "neg": 2400,
+    "stock_errors": 15
+  },
+  {
+    "stem": "44b6_f28707c6",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 20765 replayed vs 20765 captured edges, 36 differ",
+      "call 1: 20881 replayed vs 20881 captured edges, 36 differ"
+    ],
+    "nodes": 21914,
+    "feat_missing": 0,
+    "rows": 78900,
+    "pos": 60,
+    "neg": 327,
+    "stock_errors": 7
+  },
+  {
+    "stem": "zs03_zsns003_z150y1203x267_t240",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 9075 replayed vs 9075 captured edges, 4 differ",
+      "call 1: 9186 replayed vs 9186 captured edges, 4 differ"
+    ],
+    "nodes": 9739,
+    "feat_missing": 0,
+    "rows": 42894,
+    "pos": 7354,
+    "neg": 32117,
+    "stock_errors": 419
+  },
+  {
+    "stem": "zs03_zsns003_z150y1203x519_t240",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 2448 replayed vs 2448 captured edges, 8 differ",
+      "call 1: 2461 replayed vs 2461 captured edges, 8 differ"
+    ],
+    "nodes": 2601,
+    "feat_missing": 0,
+    "rows": 8907,
+    "pos": 1857,
+    "neg": 6255,
+    "stock_errors": 72
+  },
+  {
+    "stem": "zs03_zsns003_z150y1443x1023_t240",
+    "gate_ok": true,
+    "gate": [],
+    "nodes": 2701,
+    "feat_missing": 0,
+    "rows": 7037,
+    "pos": 2106,
+    "neg": 4326,
+    "stock_errors": 87
+  },
+  {
+    "stem": "zs03_zsns003_z150y1443x267_t240",
+    "gate_ok": true,
+    "gate": [],
+    "nodes": 4495,
+    "feat_missing": 0,
+    "rows": 20083,
+    "pos": 3281,
+    "neg": 15208,
+    "stock_errors": 175
+  },
+  {
+    "stem": "zs03_zsns003_z150y1443x519_t240",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 11505 replayed vs 11505 captured edges, 6 differ",
+      "call 1: 11648 replayed vs 11648 captured edges, 8 differ"
+    ],
+    "nodes": 12336,
+    "feat_missing": 0,
+    "rows": 59331,
+    "pos": 9424,
+    "neg": 44901,
+    "stock_errors": 386
+  },
+  {
+    "stem": "zs03_zsns003_z150y1443x771_t240",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 5912 replayed vs 5912 captured edges, 4 differ",
+      "call 1: 5971 replayed vs 5971 captured edges, 4 differ"
+    ],
+    "nodes": 6307,
+    "feat_missing": 0,
+    "rows": 22956,
+    "pos": 4916,
+    "neg": 16268,
+    "stock_errors": 151
+  },
+  {
+    "stem": "zs03_zsns003_z150y1683x771_t240",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 3795 replayed vs 3795 captured edges, 10 differ",
+      "call 1: 3858 replayed vs 3858 captured edges, 10 differ"
+    ],
+    "nodes": 4106,
+    "feat_missing": 0,
+    "rows": 17572,
+    "pos": 2383,
+    "neg": 11463,
+    "stock_errors": 190
+  },
+  {
+    "stem": "zs03_zsns003_z150y723x267_t240",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 3459 replayed vs 3459 captured edges, 4 differ",
+      "call 1: 3496 replayed vs 3496 captured edges, 4 differ"
+    ],
+    "nodes": 3714,
+    "feat_missing": 0,
+    "rows": 12637,
+    "pos": 2235,
+    "neg": 7274,
+    "stock_errors": 162
+  },
+  {
+    "stem": "zs03_zsns003_z150y963x267_t240",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 5832 replayed vs 5832 captured edges, 4 differ",
+      "call 1: 5869 replayed vs 5869 captured edges, 4 differ"
+    ],
+    "nodes": 6224,
+    "feat_missing": 0,
+    "rows": 23743,
+    "pos": 5073,
+    "neg": 17802,
+    "stock_errors": 312
+  },
+  {
+    "stem": "zs03_zsns003_z22y1203x1527_t240",
+    "gate_ok": true,
+    "gate": [],
+    "nodes": 3927,
+    "feat_missing": 0,
+    "rows": 10759,
+    "pos": 2610,
+    "neg": 6530,
+    "stock_errors": 141
+  },
+  {
+    "stem": "zs03_zsns003_z22y243x1023_t240",
+    "gate_ok": true,
+    "gate": [],
+    "nodes": 3828,
+    "feat_missing": 0,
+    "rows": 9574,
+    "pos": 2352,
+    "neg": 5538,
+    "stock_errors": 308
+  },
+  {
+    "stem": "zs03_zsns003_z22y243x267_t240",
+    "gate_ok": true,
+    "gate": [],
+    "nodes": 2945,
+    "feat_missing": 0,
+    "rows": 10175,
+    "pos": 1868,
+    "neg": 7065,
+    "stock_errors": 189
+  },
+  {
+    "stem": "zs03_zsns003_z22y243x519_t240",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 8288 replayed vs 8288 captured edges, 8 differ",
+      "call 1: 8494 replayed vs 8494 captured edges, 8 differ"
+    ],
+    "nodes": 9192,
+    "feat_missing": 0,
+    "rows": 35402,
+    "pos": 3654,
+    "neg": 17255,
+    "stock_errors": 555
+  },
+  {
+    "stem": "zs03_zsns003_z22y483x267_t240",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 7746 replayed vs 7746 captured edges, 14 differ",
+      "call 1: 7991 replayed vs 7991 captured edges, 14 differ"
+    ],
+    "nodes": 8661,
+    "feat_missing": 0,
+    "rows": 28995,
+    "pos": 3108,
+    "neg": 13462,
+    "stock_errors": 446
+  },
+  {
+    "stem": "zs03_zsns003_z22y723x1527_t240",
+    "gate_ok": true,
+    "gate": [],
+    "nodes": 2506,
+    "feat_missing": 0,
+    "rows": 4370,
+    "pos": 1715,
+    "neg": 1882,
+    "stock_errors": 108
+  },
+  {
+    "stem": "zs03_zsns003_z22y963x1527_t240",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 4082 replayed vs 4082 captured edges, 4 differ",
+      "call 1: 4153 replayed vs 4153 captured edges, 4 differ"
+    ],
+    "nodes": 4407,
+    "feat_missing": 0,
+    "rows": 11247,
+    "pos": 3230,
+    "neg": 7024,
+    "stock_errors": 181
+  },
+  {
+    "stem": "zs04_zsns004_z150y243x1033_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 4505 replayed vs 4505 captured edges, 16 differ",
+      "call 1: 4562 replayed vs 4562 captured edges, 16 differ"
+    ],
+    "nodes": 4948,
+    "feat_missing": 0,
+    "rows": 14304,
+    "pos": 2043,
+    "neg": 7499,
+    "stock_errors": 799
+  },
+  {
+    "stem": "zs04_zsns004_z150y243x1287_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 3797 replayed vs 3797 captured edges, 6 differ",
+      "call 1: 3863 replayed vs 3863 captured edges, 6 differ"
+    ],
+    "nodes": 4150,
+    "feat_missing": 0,
+    "rows": 12083,
+    "pos": 2122,
+    "neg": 6975,
+    "stock_errors": 538
+  },
+  {
+    "stem": "zs04_zsns004_z150y243x1541_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 1: 2836 replayed vs 2836 captured edges, 2 differ"
+    ],
+    "nodes": 3026,
+    "feat_missing": 0,
+    "rows": 7992,
+    "pos": 1929,
+    "neg": 4953,
+    "stock_errors": 377
+  },
+  {
+    "stem": "zs04_zsns004_z150y243x779_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 8205 replayed vs 8205 captured edges, 8 differ",
+      "call 1: 8391 replayed vs 8391 captured edges, 8 differ"
+    ],
+    "nodes": 9073,
+    "feat_missing": 0,
+    "rows": 25788,
+    "pos": 3718,
+    "neg": 13183,
+    "stock_errors": 1333
+  },
+  {
+    "stem": "zs04_zsns004_z150y3x1033_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 6944 replayed vs 6944 captured edges, 8 differ",
+      "call 1: 7193 replayed vs 7193 captured edges, 10 differ"
+    ],
+    "nodes": 7778,
+    "feat_missing": 0,
+    "rows": 23358,
+    "pos": 2044,
+    "neg": 7572,
+    "stock_errors": 842
+  },
+  {
+    "stem": "zs04_zsns004_z150y3x1287_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 4750 replayed vs 4750 captured edges, 4 differ",
+      "call 1: 4981 replayed vs 4981 captured edges, 4 differ"
+    ],
+    "nodes": 5417,
+    "feat_missing": 0,
+    "rows": 15237,
+    "pos": 1579,
+    "neg": 5485,
+    "stock_errors": 602
+  },
+  {
+    "stem": "zs04_zsns004_z150y3x1541_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 2449 replayed vs 2449 captured edges, 2 differ",
+      "call 1: 2471 replayed vs 2471 captured edges, 2 differ"
+    ],
+    "nodes": 2703,
+    "feat_missing": 0,
+    "rows": 7128,
+    "pos": 827,
+    "neg": 3040,
+    "stock_errors": 404
+  },
+  {
+    "stem": "zs04_zsns004_z150y483x525_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 9916 replayed vs 9916 captured edges, 8 differ",
+      "call 1: 10128 replayed vs 10128 captured edges, 8 differ"
+    ],
+    "nodes": 10937,
+    "feat_missing": 0,
+    "rows": 38149,
+    "pos": 6606,
+    "neg": 26253,
+    "stock_errors": 1732
+  },
+  {
+    "stem": "zs04_zsns004_z150y723x271_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 5192 replayed vs 5192 captured edges, 2 differ",
+      "call 1: 5297 replayed vs 5297 captured edges, 2 differ"
+    ],
+    "nodes": 5707,
+    "feat_missing": 0,
+    "rows": 21447,
+    "pos": 3675,
+    "neg": 15528,
+    "stock_errors": 781
+  },
+  {
+    "stem": "zs04_zsns004_z150y723x525_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 10344 replayed vs 10344 captured edges, 22 differ",
+      "call 1: 10497 replayed vs 10497 captured edges, 22 differ"
+    ],
+    "nodes": 11242,
+    "feat_missing": 0,
+    "rows": 48086,
+    "pos": 7541,
+    "neg": 36058,
+    "stock_errors": 1293
+  },
+  {
+    "stem": "zs04_zsns004_z150y963x525_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 10555 replayed vs 10555 captured edges, 8 differ",
+      "call 1: 10628 replayed vs 10628 captured edges, 8 differ"
+    ],
+    "nodes": 11287,
+    "feat_missing": 0,
+    "rows": 52758,
+    "pos": 8183,
+    "neg": 39884,
+    "stock_errors": 839
+  },
+  {
+    "stem": "zs04_zsns004_z22y1203x1541_t300",
+    "gate_ok": true,
+    "gate": [],
+    "nodes": 1193,
+    "feat_missing": 0,
+    "rows": 1450,
+    "pos": 824,
+    "neg": 413,
+    "stock_errors": 106
+  },
+  {
+    "stem": "zs04_zsns004_z22y1203x525_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 8367 replayed vs 8367 captured edges, 10 differ",
+      "call 1: 8556 replayed vs 8556 captured edges, 10 differ"
+    ],
+    "nodes": 9262,
+    "feat_missing": 0,
+    "rows": 34018,
+    "pos": 5537,
+    "neg": 23457,
+    "stock_errors": 1096
+  },
+  {
+    "stem": "zs04_zsns004_z22y1203x779_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 4319 replayed vs 4319 captured edges, 8 differ",
+      "call 1: 4431 replayed vs 4431 captured edges, 6 differ"
+    ],
+    "nodes": 4751,
+    "feat_missing": 0,
+    "rows": 16767,
+    "pos": 3237,
+    "neg": 11774,
+    "stock_errors": 412
+  },
+  {
+    "stem": "zs04_zsns004_z22y243x1795_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 5156 replayed vs 5156 captured edges, 14 differ",
+      "call 1: 5480 replayed vs 5480 captured edges, 14 differ"
+    ],
+    "nodes": 6024,
+    "feat_missing": 0,
+    "rows": 16772,
+    "pos": 2292,
+    "neg": 8519,
+    "stock_errors": 832
+  },
+  {
+    "stem": "zs04_zsns004_z22y3x1795_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 4200 replayed vs 4200 captured edges, 2 differ",
+      "call 1: 4450 replayed vs 4450 captured edges, 2 differ"
+    ],
+    "nodes": 4916,
+    "feat_missing": 0,
+    "rows": 14796,
+    "pos": 1190,
+    "neg": 5244,
+    "stock_errors": 519
+  },
+  {
+    "stem": "zs05_zsns005_z150y1191x1795_t300",
+    "gate_ok": true,
+    "gate": [],
+    "nodes": 2962,
+    "feat_missing": 0,
+    "rows": 5789,
+    "pos": 2317,
+    "neg": 3055,
+    "stock_errors": 90
+  },
+  {
+    "stem": "zs05_zsns005_z150y1191x525_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 11171 replayed vs 11171 captured edges, 6 differ",
+      "call 1: 11301 replayed vs 11301 captured edges, 6 differ"
+    ],
+    "nodes": 11980,
+    "feat_missing": 0,
+    "rows": 58988,
+    "pos": 8756,
+    "neg": 44795,
+    "stock_errors": 713
+  },
+  {
+    "stem": "zs05_zsns005_z150y1191x779_t300",
+    "gate_ok": true,
+    "gate": [],
+    "nodes": 3618,
+    "feat_missing": 0,
+    "rows": 10537,
+    "pos": 2733,
+    "neg": 6883,
+    "stock_errors": 135
+  },
+  {
+    "stem": "zs05_zsns005_z150y1429x1795_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 4267 replayed vs 4267 captured edges, 6 differ",
+      "call 1: 4295 replayed vs 4295 captured edges, 6 differ"
+    ],
+    "nodes": 4585,
+    "feat_missing": 0,
+    "rows": 18170,
+    "pos": 3199,
+    "neg": 12913,
+    "stock_errors": 206
+  },
+  {
+    "stem": "zs05_zsns005_z150y1429x525_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 7941 replayed vs 7941 captured edges, 4 differ",
+      "call 1: 8138 replayed vs 8138 captured edges, 4 differ"
+    ],
+    "nodes": 8811,
+    "feat_missing": 0,
+    "rows": 35745,
+    "pos": 6659,
+    "neg": 26954,
+    "stock_errors": 561
+  },
+  {
+    "stem": "zs05_zsns005_z150y1429x779_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 9544 replayed vs 9544 captured edges, 4 differ",
+      "call 1: 9686 replayed vs 9686 captured edges, 4 differ"
+    ],
+    "nodes": 10412,
+    "feat_missing": 0,
+    "rows": 45757,
+    "pos": 7948,
+    "neg": 35094,
+    "stock_errors": 677
+  },
+  {
+    "stem": "zs05_zsns005_z150y1667x779_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 3539 replayed vs 3539 captured edges, 14 differ",
+      "call 1: 3585 replayed vs 3585 captured edges, 14 differ"
+    ],
+    "nodes": 3886,
+    "feat_missing": 0,
+    "rows": 15267,
+    "pos": 2379,
+    "neg": 10675,
+    "stock_errors": 304
+  },
+  {
+    "stem": "zs05_zsns005_z150y953x525_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 6439 replayed vs 6439 captured edges, 4 differ",
+      "call 1: 6474 replayed vs 6474 captured edges, 4 differ"
+    ],
+    "nodes": 6854,
+    "feat_missing": 0,
+    "rows": 27867,
+    "pos": 5069,
+    "neg": 20058,
+    "stock_errors": 324
+  },
+  {
+    "stem": "zs05_zsns005_z22y1191x2049_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 9971 replayed vs 9971 captured edges, 10 differ",
+      "call 1: 10297 replayed vs 10297 captured edges, 10 differ"
+    ],
+    "nodes": 11121,
+    "feat_missing": 0,
+    "rows": 38057,
+    "pos": 4111,
+    "neg": 17585,
+    "stock_errors": 926
+  },
+  {
+    "stem": "zs05_zsns005_z22y1429x1541_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 8543 replayed vs 8543 captured edges, 4 differ",
+      "call 1: 8848 replayed vs 8848 captured edges, 4 differ"
+    ],
+    "nodes": 9640,
+    "feat_missing": 0,
+    "rows": 32416,
+    "pos": 3731,
+    "neg": 15975,
+    "stock_errors": 1019
+  },
+  {
+    "stem": "zs05_zsns005_z22y1429x1795_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 11509 replayed vs 11509 captured edges, 10 differ",
+      "call 1: 11958 replayed vs 11958 captured edges, 10 differ"
+    ],
+    "nodes": 12994,
+    "feat_missing": 0,
+    "rows": 45034,
+    "pos": 4699,
+    "neg": 21055,
+    "stock_errors": 1136
+  },
+  {
+    "stem": "zs05_zsns005_z22y1429x2049_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 5705 replayed vs 5705 captured edges, 14 differ",
+      "call 1: 5979 replayed vs 5979 captured edges, 14 differ"
+    ],
+    "nodes": 6475,
+    "feat_missing": 0,
+    "rows": 19203,
+    "pos": 3000,
+    "neg": 10081,
+    "stock_errors": 499
+  },
+  {
+    "stem": "zs05_zsns005_z22y239x779_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 5511 replayed vs 5511 captured edges, 4 differ",
+      "call 1: 5691 replayed vs 5691 captured edges, 4 differ"
+    ],
+    "nodes": 6131,
+    "feat_missing": 0,
+    "rows": 23606,
+    "pos": 4506,
+    "neg": 17354,
+    "stock_errors": 458
+  },
+  {
+    "stem": "zs05_zsns005_z22y477x525_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 10264 replayed vs 10264 captured edges, 6 differ",
+      "call 1: 10482 replayed vs 10482 captured edges, 6 differ"
+    ],
+    "nodes": 11259,
+    "feat_missing": 0,
+    "rows": 46959,
+    "pos": 8169,
+    "neg": 35867,
+    "stock_errors": 1171
+  },
+  {
+    "stem": "zs05_zsns005_z22y477x779_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 4177 replayed vs 4177 captured edges, 14 differ",
+      "call 1: 4304 replayed vs 4304 captured edges, 14 differ"
+    ],
+    "nodes": 4672,
+    "feat_missing": 0,
+    "rows": 14119,
+    "pos": 2492,
+    "neg": 8738,
+    "stock_errors": 309
+  },
+  {
+    "stem": "zs05_zsns005_z22y953x2049_t300",
+    "gate_ok": false,
+    "gate": [
+      "call 0: 6425 replayed vs 6425 captured edges, 2 differ",
+      "call 1: 6551 replayed vs 6551 captured edges, 2 differ"
+    ],
+    "nodes": 7093,
+    "feat_missing": 0,
+    "rows": 17207,
+    "pos": 3319,
+    "neg": 8057,
+    "stock_errors": 475
+  }
+]

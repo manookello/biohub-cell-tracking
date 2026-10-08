@@ -1,0 +1,223 @@
+{
+  "bonus": null,
+  "films": {},
+  "fallbacks": {},
+  "det": {
+    "44b6_0113de3b": {
+      "free_peaks": 2060,
+      "rewritten": 2060,
+      "admit_0.965_stock": 715,
+      "admit_0.965_head": 715
+    },
+    "44b6_0b24845f": {
+      "free_peaks": 31587,
+      "rewritten": 31587,
+      "admit_0.965_stock": 13130,
+      "admit_0.965_head": 13130
+    },
+    "6bba_05b6850b": {
+      "free_peaks": 2279,
+      "rewritten": 2279,
+      "admit_0.965_stock": 1131,
+      "admit_0.965_head": 1131
+    },
+    "6bba_05db0fb1": {
+      "free_peaks": 11806,
+      "rewritten": 11806,
+      "admit_0.965_stock": 6881,
+      "admit_0.965_head": 6881
+    },
+    "44b6_12dfb391": {
+      "free_peaks": 16364,
+      "rewritten": 16364,
+      "admit_0.965_stock": 5494,
+      "admit_0.965_head": 5494
+    },
+    "44b6_267148e4": {
+      "free_peaks": 6669,
+      "rewritten": 6669,
+      "admit_0.965_stock": 4264,
+      "admit_0.965_head": 4264
+    },
+    "44b6_2a2eff9f": {
+      "free_peaks": 20344,
+      "rewritten": 20344,
+      "admit_0.965_stock": 7644,
+      "admit_0.965_head": 7644
+    },
+    "44b6_341df25f": {
+      "free_peaks": 1787,
+      "rewritten": 1787,
+      "admit_0.965_stock": 723,
+      "admit_0.965_head": 723
+    },
+    "44b6_0c582fdc": {
+      "free_peaks": 7614,
+      "rewritten": 7614,
+      "admit_0.965_stock": 4405,
+      "admit_0.965_head": 4405
+    },
+    "44b6_0db75fae": {
+      "free_peaks": 3038,
+      "rewritten": 3038,
+      "admit_0.965_stock": 1864,
+      "admit_0.965_head": 1864
+    },
+    "44b6_144b256d": {
+      "free_peaks": 36225,
+      "rewritten": 36225,
+      "admit_0.965_stock": 8532,
+      "admit_0.965_head": 8532
+    },
+    "44b6_1574802b": {
+      "free_peaks": 3343,
+      "rewritten": 3343,
+      "admit_0.965_stock": 2243,
+      "admit_0.965_head": 2243
+    },
+    "44b6_18ced818": {
+      "free_peaks": 26874,
+      "rewritten": 26874,
+      "admit_0.965_stock": 14949,
+      "admit_0.965_head": 14949
+    },
+    "44b6_1d530831": {
+      "free_peaks": 11319,
+      "rewritten": 11319,
+      "admit_0.965_stock": 5075,
+      "admit_0.965_head": 5075
+    },
+    "44b6_24264f12": {
+      "free_peaks": 4062,
+      "rewritten": 4062,
+      "admit_0.965_stock": 2037,
+      "admit_0.965_head": 2037
+    },
+    "44b6_2f31fc2f": {
+      "free_peaks": 14746,
+      "rewritten": 14746,
+      "admit_0.965_stock": 8172,
+      "admit_0.965_head": 8172
+    },
+    "44b6_33b596bf": {
+      "free_peaks": 3615,
+      "rewritten": 3615,
+      "admit_0.965_stock": 1699,
+      "admit_0.965_head": 1699
+    },
+    "44b6_3a861e03": {
+      "free_peaks": 5867,
+      "rewritten": 5867,
+      "admit_0.965_stock": 2102,
+      "admit_0.965_head": 2102
+    },
+    "44b6_3bb3690f": {
+      "free_peaks": 11877,
+      "rewritten": 11877,
+      "admit_0.965_stock": 3332,
+      "admit_0.965_head": 3332
+    },
+    "44b6_40c45f5a": {
+      "free_peaks": 14671,
+      "rewritten": 14671,
+      "admit_0.965_stock": 7787,
+      "admit_0.965_head": 7787
+    },
+    "6bba_062c8d37": {
+      "free_peaks": 1632,
+      "rewritten": 1632,
+      "admit_0.965_stock": 627,
+      "admit_0.965_head": 627
+    },
+    "6bba_07e24132": {
+      "free_peaks": 20274,
+      "rewritten": 20274,
+      "admit_0.965_stock": 8412,
+      "admit_0.965_head": 8412
+    },
+    "6bba_09961292": {
+      "free_peaks": 4436,
+      "rewritten": 4436,
+      "admit_0.965_stock": 2805,
+      "admit_0.965_head": 2805
+    },
+    "6bba_0e7c0d07": {
+      "free_peaks": 6128,
+      "rewritten": 6128,
+      "admit_0.965_stock": 4900,
+      "admit_0.965_head": 4900
+    },
+    "6bba_1d0d8384": {
+      "free_peaks": 6513,
+      "rewritten": 6513,
+      "admit_0.965_stock": 3742,
+      "admit_0.965_head": 3742
+    },
+    "6bba_20852818": {
+      "free_peaks": 2478,
+      "rewritten": 2478,
+      "admit_0.965_stock": 1242,
+      "admit_0.965_head": 1242
+    },
+    "6bba_2819ca14": {
+      "free_peaks": 1024,
+      "rewritten": 1024,
+      "admit_0.965_stock": 500,
+      "admit_0.965_head": 500
+    },
+    "6bba_337b1b3a": {
+      "free_peaks": 2343,
+      "rewritten": 2343,
+      "admit_0.965_stock": 796,
+      "admit_0.965_head": 796
+    },
+    "6bba_3c5691b6": {
+      "free_peaks": 2486,
+      "rewritten": 2486,
+      "admit_0.965_stock": 1290,
+      "admit_0.965_head": 1290
+    },
+    "6bba_3fda6b25": {
+      "free_peaks": 6711,
+      "rewritten": 6711,
+      "admit_0.965_stock": 2411,
+      "admit_0.965_head": 2411
+    },
+    "6bba_13f19531": {
+      "free_peaks": 1814,
+      "rewritten": 1814,
+      "admit_0.965_stock": 750,
+      "admit_0.965_head": 750
+    },
+    "6bba_1f58c2f6": {
+      "free_peaks": 8811,
+      "rewritten": 8811,
+      "admit_0.965_stock": 5611,
+      "admit_0.965_head": 5611
+    },
+    "6bba_23af9eeb": {
+      "free_peaks": 2438,
+      "rewritten": 2438,
+      "admit_0.965_stock": 880,
+      "admit_0.965_head": 880
+    },
+    "6bba_2646afc7": {
+      "free_peaks": 1521,
+      "rewritten": 1521,
+      "admit_0.965_stock": 647,
+      "admit_0.965_head": 647
+    },
+    "6bba_312f0dc3": {
+      "free_peaks": 2095,
+      "rewritten": 2095,
+      "admit_0.965_stock": 1234,
+      "admit_0.965_head": 1234
+    },
+    "6bba_3a1849c2": {
+      "free_peaks": 3782,
+      "rewritten": 3782,
+      "admit_0.965_stock": 2128,
+      "admit_0.965_head": 2128
+    }
+  }
+}

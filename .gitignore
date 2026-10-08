@@ -19,3 +19,12 @@ __pycache__/
 # Model checkpoints — fetched from the support pack, never committed
 *.pth
 *.ckpt
+
+# Bulk feature dumps (3.6 GB) — stored as GitHub Release assets, not in git. See ARCHIVE.md.
+kaggle_out/headtrain_v3/**/*.npz
+kaggle_out/cap2_a/**/*.npz
+kaggle_out/cap2_a/**/*.gz
+kaggle_out/cap2_b/**/*.npz
+kaggle_out/cap2_b/**/*.gz
+kaggle_out/coordcap_44b6x/**/*.npz
+kaggle_out/coordcap_6bba/**/*.npz

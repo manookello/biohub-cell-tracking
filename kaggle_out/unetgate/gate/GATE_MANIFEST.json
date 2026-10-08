@@ -1,0 +1,73 @@
+{
+  "generator": "build_unetgate_notebook.py",
+  "arms": [
+    {
+      "name": "control",
+      "kernel": "amosokello451/biohub-unetft",
+      "path": "unetft/control/unet_transformer_ft_control/split_0/edge_predictor_best.pth",
+      "sha256": "0deb56d44c28740bd34f6eae40a5cf042d7f39ce7271b32d68ae97afb46061fb"
+    },
+    {
+      "name": "zebrahub_frozen",
+      "kernel": "amosokello451/biohub-unetft-d2-zebrahub-frozen",
+      "path": "unetft/zebrahub_frozen/unet_transformer_ft_zebrahub_frozen/split_0/edge_predictor_best.pth",
+      "sha256": "592f3c09b31264d9a9103ceb9e39e768d4e9eb3ede091af6fd12e3f8b9babf12"
+    },
+    {
+      "name": "base",
+      "kernel": null,
+      "path": null,
+      "sha256": "9bac2fa0dadc4a6fc1899e0caf187f4b553e0a7cd90ba1261a68b35ffe9e305f"
+    }
+  ],
+  "checkpoints": {
+    "control": "/kaggle/input/notebooks/amosokello451/biohub-unetft/unetft/control/unet_transformer_ft_control/split_0/edge_predictor_best.pth",
+    "zebrahub_frozen": "/kaggle/input/notebooks/amosokello451/biohub-unetft-d2-zebrahub-frozen/unetft/zebrahub_frozen/unet_transformer_ft_zebrahub_frozen/split_0/edge_predictor_best.pth",
+    "base": "/kaggle/working/secondary_seed_weights/unet_transformer/split_0/edge_predictor_best.pth"
+  },
+  "sets": {
+    "44b6": [
+      "44b6_12dfb391",
+      "44b6_267148e4",
+      "44b6_2a2eff9f",
+      "44b6_341df25f",
+      "44b6_587a1e22",
+      "44b6_5f15d135",
+      "44b6_706092f0",
+      "44b6_74d0c52e",
+      "44b6_7a302da0",
+      "44b6_996155de",
+      "44b6_9be80b04",
+      "44b6_a21120c2",
+      "44b6_aaf8b0ea",
+      "44b6_c50204e0",
+      "44b6_c8e2a523",
+      "44b6_d2f34f90",
+      "44b6_d5e7d891",
+      "44b6_d754aa59",
+      "44b6_deabac95",
+      "44b6_e28840c6",
+      "44b6_eb2880fc"
+    ],
+    "zs05": [
+      "zs05_zsns005_z150y1191x1795_t300",
+      "zs05_zsns005_z150y1191x525_t300",
+      "zs05_zsns005_z150y1191x779_t300",
+      "zs05_zsns005_z150y1429x1795_t300",
+      "zs05_zsns005_z150y1429x525_t300",
+      "zs05_zsns005_z150y1429x779_t300",
+      "zs05_zsns005_z150y1667x779_t300",
+      "zs05_zsns005_z150y953x525_t300",
+      "zs05_zsns005_z22y1191x2049_t300",
+      "zs05_zsns005_z22y1429x1541_t300",
+      "zs05_zsns005_z22y1429x1795_t300",
+      "zs05_zsns005_z22y1429x2049_t300",
+      "zs05_zsns005_z22y239x779_t300",
+      "zs05_zsns005_z22y477x525_t300",
+      "zs05_zsns005_z22y477x779_t300",
+      "zs05_zsns005_z22y953x2049_t300"
+    ]
+  },
+  "failures": {},
+  "minutes": 226.86059809525807
+}

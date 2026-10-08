@@ -1,0 +1,63 @@
+{
+  "bonus": 8.0,
+  "films": {
+    "44b6_0113de3b": [
+      {
+        "rows": 85994,
+        "edges": 24940,
+        "changed_vs_stock": 162,
+        "feat_missing": 0
+      },
+      {
+        "rows": 86534,
+        "edges": 25034,
+        "changed_vs_stock": 171,
+        "feat_missing": 0
+      }
+    ],
+    "44b6_0b24845f": [
+      {
+        "rows": 50686,
+        "edges": 18286,
+        "changed_vs_stock": 44,
+        "feat_missing": 0
+      },
+      {
+        "rows": 53422,
+        "edges": 18979,
+        "changed_vs_stock": 58,
+        "feat_missing": 0
+      }
+    ],
+    "6bba_05b6850b": [
+      {
+        "rows": 9108,
+        "edges": 5978,
+        "changed_vs_stock": 18,
+        "feat_missing": 0
+      },
+      {
+        "rows": 9317,
+        "edges": 6063,
+        "changed_vs_stock": 14,
+        "feat_missing": 0
+      }
+    ],
+    "6bba_05db0fb1": [
+      {
+        "rows": 364094,
+        "edges": 66967,
+        "changed_vs_stock": 622,
+        "feat_missing": 0
+      },
+      {
+        "rows": 368119,
+        "edges": 67499,
+        "changed_vs_stock": 568,
+        "feat_missing": 0
+      }
+    ]
+  },
+  "fallbacks": {},
+  "det": {}
+}

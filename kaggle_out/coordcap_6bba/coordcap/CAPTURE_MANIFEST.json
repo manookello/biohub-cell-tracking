@@ -1,0 +1,17 @@
+{
+  "generator": "build_coordcap_notebook.py",
+  "variant": "6bba",
+  "pair_radius_um": 4.0,
+  "downsample": [
+    1.0,
+    4.0,
+    4.0
+  ],
+  "det_threshold": 0.965,
+  "films_planned": 126,
+  "crops_planned": 0,
+  "films_done": 126,
+  "pairs": 104501,
+  "failures": {},
+  "minutes": 254.4366147796313
+}

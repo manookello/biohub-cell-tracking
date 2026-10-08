@@ -1,0 +1,81 @@
+{
+  "generator": "build_headtrain_notebook.py",
+  "steps": {
+    "assoccap": {
+      "rc": 1,
+      "minutes": 42.8,
+      "tail": [
+        "{\"stem\": \"zs05_zsns005_z150y1429x779_t300\", \"gate_ok\": false, \"gate\": [\"call 0: 9544 replayed vs 9544 captured edges, 4 differ\", \"call 1: 9686 replayed vs 9686 captured edges, 4 differ\"], \"nodes\": 10412, \"feat_missing\": 0, \"rows\": 45757, \"pos\": 7948, \"neg\": 35094, \"stock_errors\": 677}",
+        "{\"stem\": \"zs05_zsns005_z150y1667x779_t300\", \"gate_ok\": false, \"gate\": [\"call 0: 3539 replayed vs 3539 captured edges, 14 differ\", \"call 1: 3585 replayed vs 3585 captured edges, 14 differ\"], \"nodes\": 3886, \"feat_missing\": 0, \"rows\": 15267, \"pos\": 2379, \"neg\": 10675, \"stock_errors\": 304}",
+        "{\"stem\": \"zs05_zsns005_z150y953x525_t300\", \"gate_ok\": false, \"gate\": [\"call 0: 6439 replayed vs 6439 captured edges, 4 differ\", \"call 1: 6474 replayed vs 6474 captured edges, 4 differ\"], \"nodes\": 6854, \"feat_missing\": 0, \"rows\": 27867, \"pos\": 5069, \"neg\": 20058, \"stock_errors\": 324}",
+        "{\"stem\": \"zs05_zsns005_z22y1191x2049_t300\", \"gate_ok\": false, \"gate\": [\"call 0: 9971 replayed vs 9971 captured edges, 10 differ\", \"call 1: 10297 replayed vs 10297 captured edges, 10 differ\"], \"nodes\": 11121, \"feat_missing\": 0, \"rows\": 38057, \"pos\": 4111, \"neg\": 17585, \"stock_errors\": 926}",
+        "{\"stem\": \"zs05_zsns005_z22y1429x1541_t300\", \"gate_ok\": false, \"gate\": [\"call 0: 8543 replayed vs 8543 captured edges, 4 differ\", \"call 1: 8848 replayed vs 8848 captured edges, 4 differ\"], \"nodes\": 9640, \"feat_missing\": 0, \"rows\": 32416, \"pos\": 3731, \"neg\": 15975, \"stock_errors\": 1019}",
+        "{\"stem\": \"zs05_zsns005_z22y1429x1795_t300\", \"gate_ok\": false, \"gate\": [\"call 0: 11509 replayed vs 11509 captured edges, 10 differ\", \"call 1: 11958 replayed vs 11958 captured edges, 10 differ\"], \"nodes\": 12994, \"feat_missing\": 0, \"rows\": 45034, \"pos\": 4699, \"neg\": 21055, \"stock_errors\": 1136}",
+        "{\"stem\": \"zs05_zsns005_z22y1429x2049_t300\", \"gate_ok\": false, \"gate\": [\"call 0: 5705 replayed vs 5705 captured edges, 14 differ\", \"call 1: 5979 replayed vs 5979 captured edges, 14 differ\"], \"nodes\": 6475, \"feat_missing\": 0, \"rows\": 19203, \"pos\": 3000, \"neg\": 10081, \"stock_errors\": 499}",
+        "{\"stem\": \"zs05_zsns005_z22y239x779_t300\", \"gate_ok\": false, \"gate\": [\"call 0: 5511 replayed vs 5511 captured edges, 4 differ\", \"call 1: 5691 replayed vs 5691 captured edges, 4 differ\"], \"nodes\": 6131, \"feat_missing\": 0, \"rows\": 23606, \"pos\": 4506, \"neg\": 17354, \"stock_errors\": 458}",
+        "{\"stem\": \"zs05_zsns005_z22y477x525_t300\", \"gate_ok\": false, \"gate\": [\"call 0: 10264 replayed vs 10264 captured edges, 6 differ\", \"call 1: 10482 replayed vs 10482 captured edges, 6 differ\"], \"nodes\": 11259, \"feat_missing\": 0, \"rows\": 46959, \"pos\": 8169, \"neg\": 35867, \"stock_errors\": 1171}",
+        "{\"stem\": \"zs05_zsns005_z22y477x779_t300\", \"gate_ok\": false, \"gate\": [\"call 0: 4177 replayed vs 4177 captured edges, 14 differ\", \"call 1: 4304 replayed vs 4304 captured edges, 14 differ\"], \"nodes\": 4672, \"feat_missing\": 0, \"rows\": 14119, \"pos\": 2492, \"neg\": 8738, \"stock_errors\": 309}",
+        "{\"stem\": \"zs05_zsns005_z22y953x2049_t300\", \"gate_ok\": false, \"gate\": [\"call 0: 6425 replayed vs 6425 captured edges, 2 differ\", \"call 1: 6551 replayed vs 6551 captured edges, 2 differ\"], \"nodes\": 7093, \"feat_missing\": 0, \"rows\": 17207, \"pos\": 3319, \"neg\": 8057, \"stock_errors\": 475}",
+        "180 films; exact-replay gate failed on 167: ['6bba_062c8d37', '6bba_07e24132', '6bba_09961292', '6bba_0e7c0d07', '6bba_13f19531']"
+      ]
+    },
+    "assochead": {
+      "rc": 0,
+      "minutes": 126.4,
+      "tail": [
+        "{\"fold\": \"6bba+crops->44b6\", \"train_films\": 95, \"test_films\": 69, \"bonus\": 12.0, \"stock_jaccard\": 0.8823361823361824, \"head_jaccard\": 0.882950928696974, \"delta\": 0.0006147463607916182, \"films_better\": 15, \"films_worse\": 16, \"scored_fp_stock_head\": [1333, 1324], \"per_bonus\": {\"0.75\": 0.8816214163660527, \"3.0\": 0.8816326530612245, \"8.0\": 0.8827776194547354, \"12.0\": 0.882950928696974, \"20.0\": 0.883040380047506, \"40.0\": 0.8830292664386165}}",
+        "{\"fold\": \"44b6+crops->6bba\", \"train_films\": 101, \"test_films\": 63, \"bonus\": 8.0, \"stock_jaccard\": 0.9228126894322085, \"head_jaccard\": 0.9241686122396455, \"delta\": 0.0013559228074370155, \"films_better\": 29, \"films_worse\": 9, \"scored_fp_stock_head\": [2056, 2014], \"per_bonus\": {\"0.75\": 0.9224623973848047, \"3.0\": 0.9234981715272801, \"8.0\": 0.9241686122396455, \"12.0\": 0.9246427980360787, \"20.0\": 0.9248537904145364, \"40.0\": 0.9247489793666557}}",
+        "{\"fold\": \"comp+crops->zs05\", \"train_films\": 164, \"test_films\": 16, \"bonus\": 12.0, \"stock_jaccard\": 0.6290410214615594, \"head_jaccard\": 0.6290933130478882, \"delta\": 5.229158632880093e-05, \"films_better\": 7, \"films_worse\": 5, \"scored_fp_stock_head\": [9003, 8997], \"per_bonus\": {\"0.75\": 0.6291499882269838, \"3.0\": 0.6290557733928588, \"8.0\": 0.6290943338132884, \"12.0\": 0.6290933130478882, \"20.0\": 0.6289991035126006, \"40.0\": 0.6289139607743711}}",
+        "saved /kaggle/working/headtrain/heads/assochead_v2.pt: 439725 rows, bonus 12.0"
+      ]
+    },
+    "detcap": {
+      "rc": 0,
+      "minutes": 3.5,
+      "tail": [
+        "{\"stem\": \"zs05_zsns005_z150y1429x525_t300\", \"free_peaks\": 7080, \"pos\": 2879, \"neg\": 4201, \"unjudged\": 0}",
+        "{\"stem\": \"zs05_zsns005_z150y1429x779_t300\", \"free_peaks\": 4384, \"pos\": 1387, \"neg\": 2997, \"unjudged\": 0}",
+        "{\"stem\": \"zs05_zsns005_z150y1667x779_t300\", \"free_peaks\": 2906, \"pos\": 625, \"neg\": 2281, \"unjudged\": 0}",
+        "{\"stem\": \"zs05_zsns005_z150y953x525_t300\", \"free_peaks\": 1189, \"pos\": 76, \"neg\": 1113, \"unjudged\": 0}",
+        "{\"stem\": \"zs05_zsns005_z22y1191x2049_t300\", \"free_peaks\": 7822, \"pos\": 310, \"neg\": 7512, \"unjudged\": 0}",
+        "{\"stem\": \"zs05_zsns005_z22y1429x1541_t300\", \"free_peaks\": 9595, \"pos\": 1478, \"neg\": 8117, \"unjudged\": 0}",
+        "{\"stem\": \"zs05_zsns005_z22y1429x1795_t300\", \"free_peaks\": 12931, \"pos\": 1917, \"neg\": 11014, \"unjudged\": 0}",
+        "{\"stem\": \"zs05_zsns005_z22y1429x2049_t300\", \"free_peaks\": 7083, \"pos\": 944, \"neg\": 6139, \"unjudged\": 0}",
+        "{\"stem\": \"zs05_zsns005_z22y239x779_t300\", \"free_peaks\": 4606, \"pos\": 1448, \"neg\": 3158, \"unjudged\": 0}",
+        "{\"stem\": \"zs05_zsns005_z22y477x525_t300\", \"free_peaks\": 7442, \"pos\": 1903, \"neg\": 5539, \"unjudged\": 0}",
+        "{\"stem\": \"zs05_zsns005_z22y477x779_t300\", \"free_peaks\": 3933, \"pos\": 714, \"neg\": 3219, \"unjudged\": 0}",
+        "{\"stem\": \"zs05_zsns005_z22y953x2049_t300\", \"free_peaks\": 7233, \"pos\": 217, \"neg\": 7016, \"unjudged\": 0}"
+      ]
+    },
+    "dethead": {
+      "rc": 0,
+      "minutes": 0.5,
+      "tail": [
+        "{\"fold\": \"6bba+crops->44b6\", \"stock_auc\": 0.4001794204718758, \"head_auc\": 0.8107741993361443, \"labelled\": 867, \"positives\": 157, \"T0.5\": {\"admitted\": 875861, \"stock_precision\": 0.18108419838523646, \"head_precision\": 0.18601895734597157, \"stock_real_cells\": 157, \"head_real_cells\": 157}, \"T0.965\": {\"admitted\": 355952, \"stock_precision\": 0.16545893719806765, \"head_precision\": 0.3416370106761566, \"stock_real_cells\": 137, \"head_real_cells\": 96}}",
+        "{\"fold\": \"44b6+crops->6bba\", \"stock_auc\": 0.27976281269066505, \"head_auc\": 0.6524430547081553, \"labelled\": 1503, \"positives\": 447, \"T0.5\": {\"admitted\": 256278, \"stock_precision\": 0.29451137884872824, \"head_precision\": 0.2911825017088175, \"stock_real_cells\": 440, \"head_real_cells\": 426}, \"T0.965\": {\"admitted\": 151481, \"stock_precision\": 0.26142857142857145, \"head_precision\": 0.3023255813953488, \"stock_real_cells\": 366, \"head_real_cells\": 299}}",
+        "{\"fold\": \"comp+crops->zs05\", \"stock_auc\": 0.4858524646804021, \"head_auc\": 0.8524433010593742, \"labelled\": 82728, \"positives\": 15616, \"T0.5\": {\"admitted\": 77852, \"stock_precision\": 0.19124749524739248, \"head_precision\": 0.20012331089760058, \"stock_real_cells\": 14889, \"head_real_cells\": 15580}, \"T0.965\": {\"admitted\": 48305, \"stock_precision\": 0.1783666287133837, \"head_precision\": 0.2864299761929407, \"stock_real_cells\": 8616, \"head_real_cells\": 13836}}",
+        "saved /kaggle/working/headtrain/heads/dethead_v2.pt: 127441 rows (20668 positive)"
+      ]
+    }
+  },
+  "failures": {
+    "assoccap": [
+      "{\"stem\": \"zs05_zsns005_z150y1429x779_t300\", \"gate_ok\": false, \"gate\": [\"call 0: 9544 replayed vs 9544 captured edges, 4 differ\", \"call 1: 9686 replayed vs 9686 captured edges, 4 differ\"], \"nodes\": 10412, \"feat_missing\": 0, \"rows\": 45757, \"pos\": 7948, \"neg\": 35094, \"stock_errors\": 677}",
+      "{\"stem\": \"zs05_zsns005_z150y1667x779_t300\", \"gate_ok\": false, \"gate\": [\"call 0: 3539 replayed vs 3539 captured edges, 14 differ\", \"call 1: 3585 replayed vs 3585 captured edges, 14 differ\"], \"nodes\": 3886, \"feat_missing\": 0, \"rows\": 15267, \"pos\": 2379, \"neg\": 10675, \"stock_errors\": 304}",
+      "{\"stem\": \"zs05_zsns005_z150y953x525_t300\", \"gate_ok\": false, \"gate\": [\"call 0: 6439 replayed vs 6439 captured edges, 4 differ\", \"call 1: 6474 replayed vs 6474 captured edges, 4 differ\"], \"nodes\": 6854, \"feat_missing\": 0, \"rows\": 27867, \"pos\": 5069, \"neg\": 20058, \"stock_errors\": 324}",
+      "{\"stem\": \"zs05_zsns005_z22y1191x2049_t300\", \"gate_ok\": false, \"gate\": [\"call 0: 9971 replayed vs 9971 captured edges, 10 differ\", \"call 1: 10297 replayed vs 10297 captured edges, 10 differ\"], \"nodes\": 11121, \"feat_missing\": 0, \"rows\": 38057, \"pos\": 4111, \"neg\": 17585, \"stock_errors\": 926}",
+      "{\"stem\": \"zs05_zsns005_z22y1429x1541_t300\", \"gate_ok\": false, \"gate\": [\"call 0: 8543 replayed vs 8543 captured edges, 4 differ\", \"call 1: 8848 replayed vs 8848 captured edges, 4 differ\"], \"nodes\": 9640, \"feat_missing\": 0, \"rows\": 32416, \"pos\": 3731, \"neg\": 15975, \"stock_errors\": 1019}",
+      "{\"stem\": \"zs05_zsns005_z22y1429x1795_t300\", \"gate_ok\": false, \"gate\": [\"call 0: 11509 replayed vs 11509 captured edges, 10 differ\", \"call 1: 11958 replayed vs 11958 captured edges, 10 differ\"], \"nodes\": 12994, \"feat_missing\": 0, \"rows\": 45034, \"pos\": 4699, \"neg\": 21055, \"stock_errors\": 1136}",
+      "{\"stem\": \"zs05_zsns005_z22y1429x2049_t300\", \"gate_ok\": false, \"gate\": [\"call 0: 5705 replayed vs 5705 captured edges, 14 differ\", \"call 1: 5979 replayed vs 5979 captured edges, 14 differ\"], \"nodes\": 6475, \"feat_missing\": 0, \"rows\": 19203, \"pos\": 3000, \"neg\": 10081, \"stock_errors\": 499}",
+      "{\"stem\": \"zs05_zsns005_z22y239x779_t300\", \"gate_ok\": false, \"gate\": [\"call 0: 5511 replayed vs 5511 captured edges, 4 differ\", \"call 1: 5691 replayed vs 5691 captured edges, 4 differ\"], \"nodes\": 6131, \"feat_missing\": 0, \"rows\": 23606, \"pos\": 4506, \"neg\": 17354, \"stock_errors\": 458}",
+      "{\"stem\": \"zs05_zsns005_z22y477x525_t300\", \"gate_ok\": false, \"gate\": [\"call 0: 10264 replayed vs 10264 captured edges, 6 differ\", \"call 1: 10482 replayed vs 10482 captured edges, 6 differ\"], \"nodes\": 11259, \"feat_missing\": 0, \"rows\": 46959, \"pos\": 8169, \"neg\": 35867, \"stock_errors\": 1171}",
+      "{\"stem\": \"zs05_zsns005_z22y477x779_t300\", \"gate_ok\": false, \"gate\": [\"call 0: 4177 replayed vs 4177 captured edges, 14 differ\", \"call 1: 4304 replayed vs 4304 captured edges, 14 differ\"], \"nodes\": 4672, \"feat_missing\": 0, \"rows\": 14119, \"pos\": 2492, \"neg\": 8738, \"stock_errors\": 309}",
+      "{\"stem\": \"zs05_zsns005_z22y953x2049_t300\", \"gate_ok\": false, \"gate\": [\"call 0: 6425 replayed vs 6425 captured edges, 2 differ\", \"call 1: 6551 replayed vs 6551 captured edges, 2 differ\"], \"nodes\": 7093, \"feat_missing\": 0, \"rows\": 17207, \"pos\": 3319, \"neg\": 8057, \"stock_errors\": 475}",
+      "180 films; exact-replay gate failed on 167: ['6bba_062c8d37', '6bba_07e24132', '6bba_09961292', '6bba_0e7c0d07', '6bba_13f19531']"
+    ]
+  },
+  "cap2_dirs": [
+    "/kaggle/input/notebooks/amosokello451/biohub-cap2-a/cap2",
+    "/kaggle/input/notebooks/amosokello451/biohub-cap2-b/cap2"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "generator": "build_unetgate_notebook.py",
+  "arms": [
+    {
+      "name": "base",
+      "kernel": null,
+      "path": null,
+      "sha256": "9bac2fa0dadc4a6fc1899e0caf187f4b553e0a7cd90ba1261a68b35ffe9e305f",
+      "det_threshold": null
+    },
+    {
+      "name": "base_t950",
+      "kernel": null,
+      "path": null,
+      "sha256": "9bac2fa0dadc4a6fc1899e0caf187f4b553e0a7cd90ba1261a68b35ffe9e305f",
+      "det_threshold": 0.95
+    },
+    {
+      "name": "base_t920",
+      "kernel": null,
+      "path": null,
+      "sha256": "9bac2fa0dadc4a6fc1899e0caf187f4b553e0a7cd90ba1261a68b35ffe9e305f",
+      "det_threshold": 0.92
+    },
+    {
+      "name": "base_t880",
+      "kernel": null,
+      "path": null,
+      "sha256": "9bac2fa0dadc4a6fc1899e0caf187f4b553e0a7cd90ba1261a68b35ffe9e305f",
+      "det_threshold": 0.88
+    },
+    {
+      "name": "base_t800",
+      "kernel": null,
+      "path": null,
+      "sha256": "9bac2fa0dadc4a6fc1899e0caf187f4b553e0a7cd90ba1261a68b35ffe9e305f",
+      "det_threshold": 0.8
+    }
+  ],
+  "checkpoints": {
+    "base": "/kaggle/working/secondary_seed_weights/unet_transformer/split_0/edge_predictor_best.pth",
+    "base_t950": "/kaggle/working/secondary_seed_weights/unet_transformer/split_0/edge_predictor_best.pth",
+    "base_t920": "/kaggle/working/secondary_seed_weights/unet_transformer/split_0/edge_predictor_best.pth",
+    "base_t880": "/kaggle/working/secondary_seed_weights/unet_transformer/split_0/edge_predictor_best.pth",
+    "base_t800": "/kaggle/working/secondary_seed_weights/unet_transformer/split_0/edge_predictor_best.pth"
+  },
+  "sets": {
+    "zs05": [
+      "zs05_zsns005_z150y1191x1795_t300",
+      "zs05_zsns005_z150y1191x525_t300",
+      "zs05_zsns005_z150y1191x779_t300",
+      "zs05_zsns005_z150y1429x1795_t300",
+      "zs05_zsns005_z150y1429x525_t300",
+      "zs05_zsns005_z150y1429x779_t300",
+      "zs05_zsns005_z150y1667x779_t300",
+      "zs05_zsns005_z150y953x525_t300",
+      "zs05_zsns005_z22y1191x2049_t300",
+      "zs05_zsns005_z22y1429x1541_t300",
+      "zs05_zsns005_z22y1429x1795_t300",
+      "zs05_zsns005_z22y1429x2049_t300",
+      "zs05_zsns005_z22y239x779_t300",
+      "zs05_zsns005_z22y477x525_t300",
+      "zs05_zsns005_z22y477x779_t300",
+      "zs05_zsns005_z22y953x2049_t300"
+    ]
+  },
+  "failures": {},
+  "minutes": 66.40945281982422
+}

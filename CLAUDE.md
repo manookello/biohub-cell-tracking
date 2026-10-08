@@ -6,6 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A Kaggle **code-competition** workspace for *Biohub Cell Tracking During Development*.
 
+> **Archived 2026-10-08 — the competition is over.** Bulk data (feature dumps, checkpoints,
+> `archive.zip`) is on the GitHub Release `competition-archive`, not in git; see `ARCHIVE.md`.
+
 > **Baseline changed again 2026-09-13 — `baselines/baseline-0947-harmonic-fusion.ipynb`
 > (public LB 0.947) is the notebook to fork; see `baselines/README.md`.** Two facts govern every
 > number since then: the pilkwang U-Net weights were trained on all 199 train films *including
